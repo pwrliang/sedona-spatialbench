@@ -28,10 +28,12 @@
   },
   {
     "query": "q4",
-    "status": "TIMEOUT",
+    "status": "SUCCESS",
     "iterations": 1,
-    "mean": null,
-    "error": "Query timed out after 600 seconds"
+    "run_1": 1739.927,
+    "mean": 1739.927,
+    "min": 1739.927,
+    "max": 1739.927
   },
   {
     "query": "q5",

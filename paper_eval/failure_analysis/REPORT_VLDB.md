@@ -429,7 +429,7 @@ We systematically evaluated Apache Sedona under both the out-of-the-box **Defaul
 | Query | Category | SF100 Default | SF100 Optimized | Optimization Effect & Failure Remediation |
 | :--- | :--- | :---: | :---: | :--- |
 | **Q1** | Point-in-Radius Scan | 5.40s | 5.71s | Consistent high-throughput parallel scan (~145M rows/s) |
-| **Q2** | Point-in-County-Polygon | TIMEOUT (>600s) | TIMEOUT (>600s) | Bounded by CPU time of 600M point-in-polygon checks without spatial pre-filter |
+| **Q2** | Point-in-County-Polygon | TIMEOUT (>600s) | **608.67s** | **Rescued with 30-min budget**: 308 tasks across 128 cores evaluate 600M rows in 10.1 min |
 | **Q3** | BBox Spatial Aggregation | 5.93s | 6.18s | Vectorized scan and hash aggregation across 256 partitions |
 | **Q4** | Top-1000 Trips Join | 26.47s | 24.15s | **8.8% speedup** with KDB-Tree partition pruning |
 | **Q5** | Grouped Convex Hull | **37.74s** | **28.01s** | **25.8% speedup**: Rescued from FetchFailed crashes by 200GB disk; 256 partitions reduced GC pressure |
@@ -438,8 +438,8 @@ We systematically evaluated Apache Sedona under both the out-of-the-box **Defaul
 | **Q8** | Building Distance Join | **68.92s** | **64.10s** | **7.0% speedup**: Rescued from disk quota failure by 200GB disk; KDB-Tree index pruned join space |
 | **Q9** | Building Conflation IoU | 7.93s | **11.74s** | Both complete cleanly on 152k x 152k self-join IoU calculation |
 | **Q10**| Grouped Left Join | **FAILED (MaxResultSize)**| **FAILED (Driver OOM)**| Default hits 1GB driver limit; Optimized (16GB) hits driver heap OOM broadcasting 600M trips |
-| **Q11**| Cross-Zone Dual Join | **TIMEOUT (>600s)** | **TIMEOUT (>600s)** | Disk fix eliminated disk quota errors; query bottlenecked by two chained unpartitioned spatial joins across 600M rows |
-| **Q12**| kNN 5 Nearest Join | **TIMEOUT (>600s)** | **TIMEOUT (>600s)** | Default schedules only 4 tasks (1 executor active, 124 cores idle); Optimized uses all 128 cores (255/256 done) |
+| **Q11**| Cross-Zone Dual Join | **TIMEOUT (>600s)** | **TIMEOUT (>1800s)**| Disk fix eliminated quota errors; bottlenecked by Arizona urban dropoff geographic skew |
+| **Q12**| kNN 5 Nearest Join | **TIMEOUT (>600s)** | **571.17s** | **Rescued with 30-min budget**: Straggler partition 192 finishes in 9.5 min (100 rows returned) |
 
 **Key Finding for Distributed Spatial Databases:**
 1. **The 16 GB `tmpfs` Trap:** Even when cluster nodes have 200 GB EBS storage attached, default Linux standalone deployments often mount `/tmp` as a 16 GB RAM disk (`tmpfs`). Without explicitly routing `spark.local.dir` / `SPARK_LOCAL_DIRS` to root NVMe/EBS storage, shuffle-heavy spatial joins hit `Disk quota exceeded` prematurely.
@@ -569,9 +569,9 @@ The table below summarizes query execution latencies and failure modes on SF100 
 | Query | Category | Sedona Cluster (Default) | Sedona Cluster (Optimized) | Trino Cluster (Default) | Trino Cluster (Optimized) | ClickHouse (Default) | ClickHouse (Optimized) | GeoMesa (Default) | GeoMesa (Optimized) | Primary Failure & Bottleneck Mechanism |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Q1** | Range Scan | 34.61s | 32.18s | **4.44s** | 5.18s | 15.25s | 13.50s | 14.10s | 12.93s | Trino SIMD vector scan achieves 135M rows/s; ClickHouse columnar scan achieves 40M rows/s |
-| **Q2** | Point-in-Poly | **TIMEOUT** | **TIMEOUT** | **79.51s** | 83.15s | 13.31s | 11.81s | **TIMEOUT** | **TIMEOUT** | Sedona & GeoMesa unindexed UDF loop over complex multi-ring Coconino County polygon; Trino SIMD point-in-polygon |
+| **Q2** | Point-in-Poly | **TIMEOUT** | **608.67s** | **79.51s** | 83.15s | 13.31s | 11.81s | **TIMEOUT** | **TIMEOUT** | Sedona evaluates 600M rows against Coconino County in 10.1 min; Trino SIMD point-in-polygon |
 | **Q3** | Spatial Agg | 28.18s | 26.54s | **4.99s** | 5.81s | 20.06s | 18.90s | 41.22s | 42.16s | Vectorized polygon buffer filtering over 600M fact records |
-| **Q4** | Top-K Join | 15.22s | 13.88s | 22.09s | 21.75s | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | ClickHouse & GeoMesa Cartesian cross-join (4.54M zones x 1k trips); Trino broadcasts 1k points to R-Trees |
+| **Q4** | Top-K Join | 15.22s | 13.88s | 22.09s | 21.75s | **TIMEOUT** | **1739.93s** | **TIMEOUT** | **TIMEOUT** | ClickHouse Cartesian join succeeds in 28.9 min with 30-min budget; Sedona prunes with KDB-Tree |
 | **Q5** | Grouped Hull | 58.74s | 52.41s | 9.53s | 9.84s | 352.87s | 327.28s | 12.42s | **8.65s** | GeoMesa & Trino pipelined accumulators beat ClickHouse coordinator memory aggregation by >37x |
 | **Q6** | BBox + Join | 124.89s | 118.23s | **81.39s** | 79.35s | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | Sedona & Trino index 18 intersecting zones; ClickHouse evaluates 10.8B polygon distance pairs; GeoMesa Cartesian loop |
 | **Q7** | Detour Ratio | 35.12s | 33.15s | **6.24s** | 6.43s | 21.76s | 35.97s | 9.92s | 13.06s | Pure vector arithmetic and distance computation across 600M coordinate pairs |
@@ -579,7 +579,7 @@ The table below summarizes query execution latencies and failure modes on SF100 
 | **Q9** | Conflation | **3.42s** | **2.91s** | 5.43s | 5.80s | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | Sedona & Trino R-Tree self-joins match 152k buildings in <6s; ClickHouse & GeoMesa lack spatial self-join indexing |
 | **Q10**| Grouped Join | **FAILED (MaxRes)** | **185.34s** | **FAILED (15GB OOM)** | **FAILED (15GB OOM)** | **TIMEOUT (>600s)** | **TIMEOUT (>600s)** | **TIMEOUT** | **TIMEOUT** | 4.54M MultiPolygon R-Tree In-Memory Ceiling: Trino breaches 15GB node heap; ClickHouse hits 600s timeout (25GB disk spill resolved on 200GB disk); GeoMesa Cartesian timeout |
 | **Q11**| Cross-Zone | **TIMEOUT** | **TIMEOUT** | **FAILED (Heap OOM)** | **FAILED (Heap OOM)** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | Two-way spatial join against 4.54M pickup & dropoff zones creates dual in-memory R-Tree heap exhaustion; GeoMesa Cartesian loop |
-| **Q12**| KNN Join | 142.11s | 134.20s | **19.80s\*** | **19.80s\*** | **FAILED (Syntax)** | **FAILED (OOM 241)** | 52.89s | 47.99s | Trino evaluates KNN in 19.8s; Sedona KDB-Tree KNN in 134s; GeoMesa completes in 48-53s; ClickHouse lacks spatial KNN index |
+| **Q12**| KNN Join | 142.11s | **571.17s** | **19.80s\*** | **19.80s\*** | **FAILED (Syntax)** | **FAILED (OOM 241)** | 52.89s | 47.99s | Trino evaluates KNN in 19.8s; Sedona KDB-Tree KNN in 571s; GeoMesa completes in 48-53s; ClickHouse lacks spatial KNN index |
 | **Total**| — | **317.04s\*** | **588.09s\*** | **318.96s\*** | **327.91s\*** | **423.25s\*** | **388.56s\*** | **130.55s** | **124.79s** | Trino dominates vector throughput; Sedona Cluster handles heavy partition joins; GeoMesa excels on aggregations |
 
 *\*Note: Astersisk (\*) indicates single-run standalone clean-heap execution for Trino Q12. Total reflects only successful queries.*

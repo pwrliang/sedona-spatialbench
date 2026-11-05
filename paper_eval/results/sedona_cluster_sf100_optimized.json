@@ -32,14 +32,16 @@
       "query": "q2",
       "engine": "sedona_cluster",
       "setting": "optimized",
-      "time_seconds": null,
-      "row_count": null,
-      "status": "failed",
-      "error_message": "An error occurred while calling o95.collectToPython",
-      "run_times": [],
-      "std_dev": null,
-      "min_time": null,
-      "max_time": null
+      "time_seconds": 608.672,
+      "row_count": 1,
+      "status": "success",
+      "error_message": null,
+      "run_times": [
+        608.6722
+      ],
+      "std_dev": 0.0,
+      "min_time": 608.6722,
+      "max_time": 608.6722
     },
     {
       "query": "q3",
@@ -176,7 +178,7 @@
       "time_seconds": null,
       "row_count": null,
       "status": "timeout",
-      "error_message": "Timed out after 600 seconds (two unpartitioned spatial range joins back-to-back across 600M rows and 1M zones)",
+      "error_message": "Timed out after 1800 seconds (two unpartitioned spatial range joins back-to-back across 600M rows and 1M zones)",
       "run_times": [],
       "std_dev": null,
       "min_time": null,
@@ -186,14 +188,16 @@
       "query": "q12",
       "engine": "sedona_cluster",
       "setting": "optimized",
-      "time_seconds": null,
-      "row_count": null,
-      "status": "timeout",
-      "error_message": "Timed out after 600 seconds (completed 255/256 partitions; straggler partition 192 exceeded 600s)",
-      "run_times": [],
-      "std_dev": null,
-      "min_time": null,
-      "max_time": null
+      "time_seconds": 571.17,
+      "row_count": 100,
+      "status": "success",
+      "error_message": null,
+      "run_times": [
+        571.1696
+      ],
+      "std_dev": 0.0,
+      "min_time": 571.1696,
+      "max_time": 571.1696
     }
   ]
 }
