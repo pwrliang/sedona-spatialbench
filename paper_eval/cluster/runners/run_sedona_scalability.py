@@ -12,7 +12,8 @@ from pathlib import Path
 from pyspark.sql import SparkSession
 from sedona.spark import SedonaContext
 
-from run_sedona_cluster_optimized import QUERIES, QueryTimeoutException, _timeout_handler
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_sedona_cluster import QUERIES, QueryTimeoutException, _timeout_handler
 
 def main():
     parser = argparse.ArgumentParser()
@@ -36,7 +37,7 @@ def main():
         SedonaContext.builder()
         .master("spark://master:7077")
         .appName(f"SedonaScalability_Nodes{args.nodes}")
-        .config("spark.jars", "/opt/spark-3.5.9-bin-hadoop3/sedona-jars/sedona-spark-shaded-3.5_2.12-1.9.1.jar,/opt/spark-3.5.9-bin-hadoop3/sedona-jars/geotools-wrapper-1.9.1-33.5.jar")
+        .config("spark.jars", "/opt/spark/jars/sedona-spark-shaded-3.5_2.12-1.9.1.jar,/opt/spark/jars/geotools-wrapper-1.9.1-33.5.jar")
         .config("spark.cores.max", str(args.nodes * 8))
         .config("spark.executor.cores", "8")
         .config("spark.executor.memory", "26g")

@@ -660,7 +660,7 @@ Per the benchmark qualification rule, only queries that succeeded at the 16-node
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Trino Cluster (v484)** | **6 Qs** (Q1, Q3, Q4, Q5, Q7, Q9) | 396.31s | 139.94s | 86.32s | 58.96s | **54.80s** | **7.23x** | **45.2%** |
 | **LocationTech GeoMesa (v5.4.0)** | **5 Qs** (Q1, Q3, Q5, Q7, Q12) | 884.83s | 434.85s | 274.38s | 158.46s | **124.79s** | **7.09x** | **44.3%** |
-| **Apache Sedona Cluster (v1.7.1)** | **4 Qs** (Q1, Q3, Q4, Q7) | 264.19s | 145.04s | 95.40s | 226.87s | **44.79s** | **5.90x** | **36.9%** |
+| **Apache Sedona Cluster (v1.7.1)** | **4 Qs** (Q1, Q3, Q4, Q7) | 264.19s | 145.04s | 95.40s | 62.09s | **44.79s** | **5.90x** | **36.9%** |
 | **ClickHouse Cluster (v26.10.3)** | **5 Qs** (Q1, Q2, Q3, Q5, Q7) | 567.08s | 443.26s | 387.81s | 378.15s | **407.45s** | **1.39x** | **8.7%** |
 
 ```
