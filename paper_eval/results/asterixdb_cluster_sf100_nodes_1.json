@@ -1,0 +1,98 @@
+[
+  {
+    "query": "q1",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q2",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q3",
+    "nodes": 1,
+    "status": "FAILED",
+    "mean": 323.8951,
+    "run_1": 323.8951,
+    "error": "java.lang.OutOfMemoryError: Java heap space"
+  },
+  {
+    "query": "q4",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q5",
+    "nodes": 1,
+    "status": "SUCCESS",
+    "mean": 361.9502,
+    "run_1": 361.9502,
+    "error": null
+  },
+  {
+    "query": "q6",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q7",
+    "nodes": 1,
+    "status": "FAILED",
+    "mean": 239.3576,
+    "run_1": 239.3576,
+    "error": "java.lang.OutOfMemoryError: Java heap space"
+  },
+  {
+    "query": "q8",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q9",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q10",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q11",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q12",
+    "nodes": 1,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  }
+]

@@ -1,116 +1,151 @@
-# Sedona SpatialBench: Section 5 Benchmark Reproduction Suite
+# Sedona SpatialBench: Experimental Evaluation Suite (PVLDB 2027)
 
-This directory contains the automated evaluation scripts, documentation, and plotting utilities to reproduce the empirical results presented in **Section 5 (Benchmark Results)** of the paper *Sedona SpatialBench: A Modern Benchmark for Spatial Analytical Engines* (PVLDB 2027).
-
----
-
-## 1. Experimental Platform Specification
-
-* **Node / Host:** DL190 Workstation (`cse-dnc196862d.coeit.osu.edu`)
-* **Processor:** 12th Gen Intel Core i9-12900 (16 physical cores, 24 hardware threads, up to 5.1 GHz)
-* **Memory:** 62 GiB RAM
-* **Storage:** High-throughput NVMe Solid-State Drive
-* **Operating System:** Ubuntu 20.04.1 LTS (Linux Kernel 5.15)
+This directory contains the automated evaluation benchmarks, cluster deployment scripts, failure diagnostics, plotting utilities, and raw results for **Sedona SpatialBench: A Modern Benchmark for Spatial Analytical Engines** (PVLDB 2027).
 
 ---
 
-## 2. Supported Single-Node Engines
+## 1. Directory Structure Overview
 
-| Engine | Version | Language / Core | Spatial Model |
-| :--- | :---: | :--- | :--- |
-| **SedonaDB** | 0.3.0 | Rust / Apache Arrow | Native columnar vectorization, Arrow buffers |
-| **DuckDB** | 1.4.4 | C++ / Vectorized Morsel | Native `spatial` extension, OGC binary |
-| **Polaris (Spatial Polars)** | 0.2.3 | Rust / Polars | Lock-free multi-threading, GeoArrow layouts |
-| **GeoPandas** | 1.1.2 | Python / Shapely | Interpreted dataframe baseline, GEOS engine |
+The `paper_eval` workspace is organized into modular directories:
+
+```
+paper_eval/
+├── README.md                      # This comprehensive navigation guide
+├── EXPERIMENT_PLAN.md             # 7-thrust experimental enhancement plan (VLDB 2027)
+├── CHECKPOINT.md                  # Milestone checkpoints & hardware specifications
+├── run_me.sh                      # Unified wrapper script for single-node reproduction
+│
+├── single_node/                   # Workstation Single-Node Benchmarks (SF1 & SF10)
+│   ├── run_benchmarks.sh          # Master driver for single-node baselines
+│   ├── run_me.sh                  # One-command full reproduction runner
+│   ├── setup_env.sh               # Conda environment initialization & verification
+│   ├── download_data.sh           # SF1 & SF10 Parquet data retrieval script
+│   ├── config.env                 # Engine paths, timeout, and thread settings
+│   ├── run_mysql.py / load_mysql.py           # MySQL Spatial benchmark runner & loader
+│   ├── run_spatialite.py / load_spatialite.py # SpatiaLite benchmark runner & loader
+│   └── run_dask_geopandas.py                  # Dask + GeoPandas distributed-on-node runner
+│
+├── cluster/                       # Distributed AWS Cluster Benchmarks (SF100, 1–16 Nodes)
+│   ├── setup/                     # Automated cluster deployment scripts
+│   │   ├── 01_setup_ssh_and_hosts.py    # Inter-node passwordless SSH & /etc/hosts setup
+│   │   ├── 02_install_base_packages.py  # Java 17, build tools, Python packages
+│   │   ├── 03_deploy_hadoop_hdfs.py     # Hadoop 3.4.0 HDFS cluster configuration
+│   │   ├── 04_deploy_spark_sedona.py    # Apache Spark 3.5.3 + Sedona 1.7.0 deployment
+│   │   ├── 05_download_sf100_data.py    # SF100 data download & HDFS ingestion
+│   │   ├── 06_deploy_clickhouse.py      # ClickHouse Cluster deployment
+│   │   ├── 07_deploy_trino.py           # Trino 468 Cluster deployment
+│   │   └── 08_deploy_geomesa.py         # LocationTech GeoMesa 5.4.0 deployment
+│   ├── runners/                   # Distributed query & scalability execution scripts
+│   │   ├── run_sedona_cluster.py / run_sedona_scalability.py
+│   │   ├── run_trino_cluster.py / run_trino_scalability.py
+│   │   ├── run_geomesa_cluster.py / run_geomesa_scalability.py
+│   │   ├── run_clickhouse_cluster.py / run_clickhouse_scalability.py
+│   │   ├── run_citus_cluster.py
+│   │   └── run_asterixdb_cluster.py / run_asterixdb_scalability.py
+│   ├── orchestrators/             # Cluster-wide scalability pipelines
+│   │   ├── orchestrate_scalability.py            # Sedona, Trino, GeoMesa, ClickHouse
+│   │   ├── orchestrate_asterixdb_scalability.py  # Apache AsterixDB (16 -> 1 nodes)
+│   │   └── monitor_and_finalize_scalability.py   # Background monitor & healthchecker
+│   ├── sql/                       # DDL & Table registration scripts
+│   │   └── create_tables_asterixdb.sql           # AsterixDB Parquet HDFS external datasets
+│   └── utils/                     # Cluster verification & utility scripts
+│       ├── test_cluster.py                       # Cluster connectivity & health check
+│       └── dist_download_hdfs.py                 # Multi-threaded HDFS downloader
+│
+├── advanced_thrusts/              # Experimental Thrusts (VLDB 2027 Research Extensions)
+│   ├── thrust1_weak_scaling/      # Constant workload per node (37.5M rows/worker)
+│   │   ├── orchestrate_weak_scalability.py
+│   │   ├── remote_weak_scaling.py
+│   │   └── generate_weak_scalability_plots.py
+│   ├── thrust2_spatial_skew/      # Spatial clustering & distribution robustness (Zipfian, Hotspots)
+│   │   └── profile_spatial_skew.py
+│   ├── thrust3_storage_pushdown/  # OGC GeoParquet metadata vs. Z-Ordering pruning
+│   │   ├── benchmark_storage_pushdown.py
+│   │   └── data/                  # Spatially partitioned & sorted Parquet test datasets
+│   ├── thrust4_index_tradeoffs/   # Secondary index build cost, memory footprint & speedup
+│   │   └── benchmark_index_build.py
+│   ├── thrust5_polygon_complexity/# Performance vs. vertex density (10 to 10,000 vertices)
+│   │   └── benchmark_polygon_complexity.py
+│   └── thrust6_concurrency/       # Multi-tenant concurrent throughput (1 to 32 clients)
+│       └── benchmark_concurrency.py
+│
+├── failure_analysis/              # In-depth Single-Node Failure & Bottleneck Profiling
+│   ├── 01_dataset/ to 08_correctness/ # Per-engine isolated testbeds & plans
+│   ├── original_run/              # Raw traces, plans, and profiles
+│   ├── plot_failures.py           # Breakdown plots for OOMs, timeouts, and errors
+│   ├── REPORT_VLDB.md             # Formal VLDB failure taxonomy report
+│   └── reproduce_all.sh           # Automated failure reproduction script
+│
+├── visualization/                 # Plot Generation & Result Aggregation
+│   ├── generate_scalability_plots.py  # Multi-engine strong scalability speedup & latency curves
+│   └── summarize_and_plot.py          # Single-node runtime & category breakdown plots
+│
+├── results/                       # Benchmark JSON Outputs
+│   ├── cluster_raw/               # Raw per-query run files from distributed AWS cluster
+│   ├── weak_scaling/              # Weak scaling measurement results
+│   ├── concurrency/               # Throughput & latency percentile results
+│   └── *.json                     # Standardized SF10, SF100, and node scalability runs
+│
+└── plots/                         # Generated Camera-Ready Figures & Reports
+    ├── scalability_speedup.pdf / .png # Scalability speedup vs. linear
+    ├── scalability_latency.pdf / .png # Execution time vs. node count
+    ├── scalability_summary.md         # Markdown summary table for paper
+    └── *.pdf / *.png                  # Single-node & failure analysis figures
+```
 
 ---
 
-## 3. Environment Isolation & Setup
+## 2. Single-Node Workstation Benchmarks (`single_node/`)
 
-All experiments run in an isolated Conda environment ensuring reproducible dependencies without system contamination.
-
-### Step 3.1: Activate or Verify Existing Environment
-The environment is pre-configured on DL190 at `/local/storage/liang/.anaconda3/envs/spatialbench`. Run the automated verification script:
+Evaluates single-node spatial analytical engines (**SedonaDB, DuckDB, Polaris / Spatial Polars, GeoPandas, MySQL, SpatiaLite**) on **Scale Factor 10 (SF10, 60M fact rows)** on the 24-thread DL190 workstation.
 
 ```bash
-./setup_env.sh
-```
+# Quick reproduction via top-level forwarding runner:
+./paper_eval/run_me.sh --sf 10 --engines sedonadb,duckdb,spatial_polars,geopandas --mode default
 
-### Step 3.2: Recreating the Environment from Scratch (Optional)
-If setting up on a fresh machine:
-```bash
-conda create -n spatialbench python=3.11 -y
-conda activate spatialbench
-pip install duckdb==1.4.4 geopandas==1.1.2 spatial-polars==0.2.3 pyarrow shapely matplotlib pandas
-# Install sedonadb Python bindings:
-pip install "sedonadb[geopandas]" --pre --index-url https://repo.fury.io/sedona-nightlies/ --extra-index-url https://pypi.org/simple/
+# Direct execution via single_node/:
+cd paper_eval/single_node
+./run_benchmarks.sh --sf 10 --engines sedonadb,duckdb --mode optimized
 ```
 
 ---
 
-## 4. Benchmark Datasets
+## 3. Distributed AWS Cluster Benchmarks (`cluster/`)
 
-The evaluation uses standard Sedona SpatialBench parquet datasets:
-* **Scale Factor 1 (SF1):** Located at `/local/storage/liang/sedona-spatialbench/paper/benchmark-data-sf1` (approx. 4 MB sample or full SF1).
-* **Scale Factor 10 (SF10):** Located at `/local/storage/liang/sf10` (approx. 5.6 GB, 60M fact trip records).
+Evaluates distributed engines (**Apache Sedona on Spark, Trino, LocationTech GeoMesa, ClickHouse Cluster, Apache AsterixDB**) on **Scale Factor 100 (SF100, 600M fact rows)** across 1, 2, 4, 8, and 16 worker nodes (128 vCPUs, 477 GB RAM).
 
-Table schemas: `trip` (fact table), `building`, `customer`, `driver`, `vehicle`, and `zone`.
-
----
-
-## 5. Running the Experiments
-
-The unified driver script `run_benchmarks.sh` manages execution, timing, repetition, timeouts, and result logging.
-
-### 5.1 Out-of-the-Box (Default Mode)
-Runs each engine with standard factory defaults:
 ```bash
-# Run all single-node engines on SF10 for queries Q1 through Q12:
-./run_benchmarks.sh --sf 10 --engines sedonadb,duckdb,spatial_polars,geopandas --mode default
+# Run AsterixDB 0.9.9 scalability pipeline across 16 -> 8 -> 4 -> 2 -> 1 nodes:
+python3 paper_eval/cluster/orchestrators/orchestrate_asterixdb_scalability.py
 
-# Fast smoke test on Q1, Q2 with 1 repetition:
-./run_benchmarks.sh --sf 10 --engines sedonadb,duckdb --queries q1,q2 --runs 1 --mode default
-```
-
-### 5.2 Optimized Mode
-Tunes thread concurrency to saturate the 24 hardware threads and configures memory parameters according to product best practices:
-```bash
-./run_benchmarks.sh --sf 10 --engines sedonadb,duckdb,spatial_polars,geopandas --mode optimized
+# Run standard distributed baselines (Sedona, Trino, GeoMesa, ClickHouse):
+python3 paper_eval/cluster/orchestrators/orchestrate_scalability.py
 ```
 
 ---
 
-## 6. Summarizing Results & Generating Figures
+## 4. Advanced Experimental Thrusts (`advanced_thrusts/`)
 
-The runner automatically invokes `summarize_and_plot.py` upon completion. You can also run it manually to regenerate tables and charts:
+Implements the experimental extensions described in `EXPERIMENT_PLAN.md`:
 
-```bash
-python summarize_and_plot.py \
-    --results-dir ./results \
-    --output-dir ./plots \
-    --sf 10 \
-    --mode default
-```
-
-### Generated Artifacts in `plots/`:
-1. `summary_sf10_default.md`: Markdown summary table with execution times per query, total execution time, and geometric means.
-2. `runtimes_sf10_default.pdf` and `.png`: Camera-ready grouped bar chart on a log-scale comparing runtimes for Q1–Q12.
-3. `categories_sf10.pdf` and `.png`: Runtime breakdown across the four functional benchmark categories:
-   * **Filtering & Scans (Q1–Q3)**
-   * **Join Planning (Q4, Q6)**
-   * **Geometric Compute (Q5, Q7, Q9)**
-   * **Heavy Spatial Joins (Q8, Q10–Q12)**
+* **Thrust 1 (Weak Scaling)**: `advanced_thrusts/thrust1_weak_scaling/orchestrate_weak_scalability.py`
+* **Thrust 2 (Spatial Skew)**: `advanced_thrusts/thrust2_spatial_skew/profile_spatial_skew.py`
+* **Thrust 3 (Storage Pushdown)**: `advanced_thrusts/thrust3_storage_pushdown/benchmark_storage_pushdown.py`
+* **Thrust 4 (Index Trade-offs)**: `advanced_thrusts/thrust4_index_tradeoffs/benchmark_index_build.py`
+* **Thrust 5 (Polygon Complexity)**: `advanced_thrusts/thrust5_polygon_complexity/benchmark_polygon_complexity.py`
+* **Thrust 6 (Concurrency)**: `advanced_thrusts/thrust6_concurrency/benchmark_concurrency.py`
 
 ---
 
-## 7. Incorporating into the Paper
+## 5. Visualizations & Paper Figures (`visualization/`)
 
-Figures generated in `plots/*.pdf` can be directly copied to the LaTeX project's `figures/` directory and referenced in Section 5 of `main.tex`:
-```latex
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/runtimes_sf10_default.pdf}
-\caption{Single-Node Query Runtimes on Workstation (SF10).}
-\label{fig:sf10_runtimes}
-\end{figure}
+To regenerate the multi-engine distributed scalability figures and summary markdown table:
+
+```bash
+python3 paper_eval/visualization/generate_scalability_plots.py
 ```
+
+Outputs generated:
+* `paper_eval/plots/scalability_speedup.pdf` & `.png`
+* `paper_eval/plots/scalability_latency.pdf` & `.png`
+* `paper_eval/plots/scalability_summary.md`

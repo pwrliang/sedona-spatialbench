@@ -1,0 +1,98 @@
+[
+  {
+    "query": "q1",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q2",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q3",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 255.0526,
+    "run_1": 255.0526,
+    "error": null
+  },
+  {
+    "query": "q4",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q5",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 192.0688,
+    "run_1": 192.0688,
+    "error": null
+  },
+  {
+    "query": "q6",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q7",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 214.3868,
+    "run_1": 214.3868,
+    "error": null
+  },
+  {
+    "query": "q8",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q9",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q10",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q11",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Skipped: timed out or failed at 16 nodes"
+  },
+  {
+    "query": "q12",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 316.9306,
+    "run_1": 316.9306,
+    "error": null
+  }
+]

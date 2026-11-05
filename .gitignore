@@ -10,4 +10,5 @@ __pycache__/
 *.pyo
 .tmp/
 paper_eval/data_storage_pushdown/
+paper_eval/advanced_thrusts/thrust3_storage_pushdown/data/
 

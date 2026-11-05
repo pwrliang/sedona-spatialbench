@@ -1,0 +1,98 @@
+[
+  {
+    "query": "q1",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q2",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q3",
+    "nodes": 16,
+    "status": "SUCCESS",
+    "mean": 37.1281,
+    "run_1": 37.1281,
+    "error": null
+  },
+  {
+    "query": "q4",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q5",
+    "nodes": 16,
+    "status": "SUCCESS",
+    "mean": 26.955,
+    "run_1": 26.955,
+    "error": null
+  },
+  {
+    "query": "q6",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q7",
+    "nodes": 16,
+    "status": "SUCCESS",
+    "mean": 32.3665,
+    "run_1": 32.3665,
+    "error": null
+  },
+  {
+    "query": "q8",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q9",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q10",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q11",
+    "nodes": 16,
+    "status": "TIMEOUT",
+    "mean": null,
+    "run_1": null,
+    "error": "Query timed out after 600 seconds"
+  },
+  {
+    "query": "q12",
+    "nodes": 16,
+    "status": "SUCCESS",
+    "mean": 46.7436,
+    "run_1": 46.7436,
+    "error": null
+  }
+]

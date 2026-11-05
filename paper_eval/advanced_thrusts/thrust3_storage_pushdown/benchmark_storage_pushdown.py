@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 
 RESULTS_DIR = Path("paper_eval/results")
 PLOTS_DIR = Path("paper_eval/plots")
-DATA_DIR = Path("paper_eval/data_storage_pushdown")
+DATA_DIR = Path("paper_eval/advanced_thrusts/thrust3_storage_pushdown/data")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 PLOTS_DIR.mkdir(parents=True, exist_ok=True)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
