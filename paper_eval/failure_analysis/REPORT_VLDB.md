@@ -432,14 +432,14 @@ We systematically evaluated Apache Sedona under both the out-of-the-box **Defaul
 | **Q2** | Point-in-County-Polygon | TIMEOUT (>600s) | TIMEOUT (>600s) | Bounded by CPU time of 600M point-in-polygon checks without spatial pre-filter |
 | **Q3** | BBox Spatial Aggregation | 5.93s | 6.18s | Vectorized scan and hash aggregation across 256 partitions |
 | **Q4** | Top-1000 Trips Join | 26.47s | 24.15s | **8.8% speedup** with KDB-Tree partition pruning |
-| **Q5** | Grouped Convex Hull | **FAILED (FetchFailed)** | **28.01s (SUCCESS)** | **Rescued from failure**: 256 shuffle partitions eliminated executor OOM and retry death |
+| **Q5** | Grouped Convex Hull | **37.74s** | **28.01s** | **25.8% speedup**: Rescued from FetchFailed crashes by 200GB disk; 256 partitions reduced GC pressure |
 | **Q6** | Zone BBox + Join | 217.45s | 250.55s | Full multi-stage spatial join across 600M rows and filtered polygons |
 | **Q7** | Detour Ratio | 8.51s | 8.76s | Sustained ~70M point-pair distance calculations/sec |
-| **Q8** | Building Distance Join | **FAILED (Disk Quota)** | **64.10s (SUCCESS)** | **Rescued from failure**: Setting `SPARK_LOCAL_DIRS` on 200GB disk allowed 600M x 152k join to complete cleanly |
-| **Q9** | Building Conflation IoU | 7.93s | **11.74s (SUCCESS)** | **Rescued from failure**: 152k x 152k self-join IoU succeeded without disk quota errors |
-| **Q10**| Grouped Left Join | **FAILED (MaxResultSize)**| **FAILED (Driver OOM)**| Catalyst optimizer forces `BroadcastNestedLoopJoin (BuildRight)` on LEFT JOIN, attempting to broadcast 600M trips to driver |
-| **Q11**| Cross-Zone Dual Join | **FAILED (Disk Quota)** | **TIMEOUT (>600s)** | Disk fix eliminated disk quota errors; query bottlenecked by two chained unpartitioned spatial joins across 600M rows |
-| **Q12**| kNN 5 Nearest Join | **FAILED (Disk Quota)** | **TIMEOUT (>600s)** | Disk fix enabled 255/256 partitions to finish without disk errors; single dense urban partition straggler timed out at 600s |
+| **Q8** | Building Distance Join | **68.92s** | **64.10s** | **7.0% speedup**: Rescued from disk quota failure by 200GB disk; KDB-Tree index pruned join space |
+| **Q9** | Building Conflation IoU | 7.93s | **11.74s** | Both complete cleanly on 152k x 152k self-join IoU calculation |
+| **Q10**| Grouped Left Join | **FAILED (MaxResultSize)**| **FAILED (Driver OOM)**| Default hits 1GB driver limit; Optimized (16GB) hits driver heap OOM broadcasting 600M trips |
+| **Q11**| Cross-Zone Dual Join | **TIMEOUT (>600s)** | **TIMEOUT (>600s)** | Disk fix eliminated disk quota errors; query bottlenecked by two chained unpartitioned spatial joins across 600M rows |
+| **Q12**| kNN 5 Nearest Join | **TIMEOUT (>600s)** | **TIMEOUT (>600s)** | Default schedules only 4 tasks (1 executor active, 124 cores idle); Optimized uses all 128 cores (255/256 done) |
 
 **Key Finding for Distributed Spatial Databases:**
 1. **The 16 GB `tmpfs` Trap:** Even when cluster nodes have 200 GB EBS storage attached, default Linux standalone deployments often mount `/tmp` as a 16 GB RAM disk (`tmpfs`). Without explicitly routing `spark.local.dir` / `SPARK_LOCAL_DIRS` to root NVMe/EBS storage, shuffle-heavy spatial joins hit `Disk quota exceeded` prematurely.
