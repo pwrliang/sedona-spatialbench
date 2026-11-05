@@ -18,7 +18,7 @@ This document provides full technical context for the distributed **Apache Sedon
 
 | Alias / Hostname | Instance ID | Role | Private IP | Public IP | Cores | Memory | Disk |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `master` / `liang-master` | `i-004752a9074863cad` | Spark/HDFS/Trino Master | `172.31.15.123` | `3.133.121.223` | 8 | 32 GB | 191 GB |
+| `master` / `liang-master` | `i-004752a9074863cad` | Spark/HDFS/Trino Master | `172.31.15.123` | `3.128.171.252` | 8 | 32 GB | 191 GB |
 | `worker-01` | `i-0bfd342629b1ea096` | Worker | `172.31.9.155` | `18.226.180.205` | 8 | 30.5 GB | 191 GB |
 | `worker-02` | `i-0b77ad0b4b9bcf264` | Worker | `172.31.8.126` | `18.191.208.92` | 8 | 30.5 GB | 191 GB |
 | `worker-03` | `i-0df817506ce838284` | Worker | `172.31.6.176` | `18.227.107.176` | 8 | 30.5 GB | 191 GB |
@@ -45,7 +45,7 @@ This document provides full technical context for the distributed **Apache Sedon
 - **Sudo Permissions**: Full passwordless `sudo` on all nodes.
 - **SSH Command from Local**:
   ```bash
-  ssh -i ~/.ssh/liang_aws.pem ubuntu@3.133.121.223
+  ssh -i ~/.ssh/liang_aws.pem ubuntu@3.128.171.252
   ```
 - **Internal Passwordless SSH Mesh**:
   - The private key is installed on every node at `/home/ubuntu/.ssh/id_rsa` (`0600`).
@@ -113,7 +113,7 @@ The external development machine **`dl190`** (`cse-dnc196862d.coeit.osu.edu`, us
 - **SSH Config Entry (`~/.ssh/config` on `dl190`)**:
   ```ssh-config
   Host sedona-master liang-master liang-spatialbench-master
-      HostName 3.133.121.223
+      HostName 3.128.171.252
       User ubuntu
       IdentityFile ~/.ssh/liang_aws.pem
       IdentityFile ~/.ssh/id_rsa
@@ -165,7 +165,7 @@ From the master node (`ubuntu@master`):
 - **Web UI URL**: `http://172.31.15.123:8080` (or `http://master:8080`)
 - **To view Web UI in local browser**:
   ```bash
-  ssh -N -L 8080:localhost:8080 -i ~/.ssh/liang_aws.pem ubuntu@3.133.121.223
+  ssh -N -L 8080:localhost:8080 -i ~/.ssh/liang_aws.pem ubuntu@3.128.171.252
   ```
   Then open `http://localhost:8080` in your browser.
 

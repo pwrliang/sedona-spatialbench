@@ -200,8 +200,8 @@ LIMIT 100
 
 def run_benchmark():
     parser = argparse.ArgumentParser(description="Run SpatialBench on Sedona Spark Cluster")
-    parser.add_argument("--data-dir", default="/home/ubuntu/data/sf1", help="Path to data directory on cluster nodes")
-    parser.add_argument("--sf", type=str, default="1", help="Scale factor (1 or 10)")
+    parser.add_argument("--data-dir", default="hdfs://master:9000/data/sf100", help="Path to data directory on cluster nodes")
+    parser.add_argument("--sf", type=str, default="100", help="Scale factor (1, 10, or 100)")
     parser.add_argument("--runs", type=int, default=3, help="Number of repetitions per query")
     parser.add_argument("--timeout", type=int, default=600, help="Per-run timeout in seconds (default 600)")
     parser.add_argument("--queries", default="all", help="Comma-separated query names or 'all'")
@@ -235,12 +235,14 @@ def run_benchmark():
     print(f"Connected to Master: {sc.master}, Cores: {sc.defaultParallelism}")
 
     # Register all tables as temporary views
-    data_path = Path(args.data_dir)
     tables = ["building", "customer", "driver", "trip", "vehicle", "zone"]
     print("Registering Parquet tables as Spark views...")
     t_load = time.time()
     for tbl in tables:
-        tbl_path = str(data_path / tbl)
+        if args.data_dir.startswith("hdfs://") or args.data_dir.startswith("s3a://"):
+            tbl_path = f"{args.data_dir.rstrip('/')}/{tbl}"
+        else:
+            tbl_path = str(Path(args.data_dir) / tbl)
         df = spark.read.parquet(tbl_path)
         df.createOrReplaceTempView(tbl)
     print(f"All tables registered in {time.time() - t_load:.2f}s")

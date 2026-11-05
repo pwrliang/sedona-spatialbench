@@ -7,7 +7,7 @@ import sys
 PEM_PATH = os.path.expanduser("~/.ssh/liang_aws.pem")
 
 ALL_NODES = [
-    ("master",    "3.133.121.223"),
+    ("master",    "3.128.171.252"),
     ("worker-01", "18.226.180.205"),
     ("worker-02", "18.191.208.92"),
     ("worker-03", "18.227.107.176"),

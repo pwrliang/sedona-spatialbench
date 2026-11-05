@@ -8,7 +8,7 @@ from pathlib import Path
 PEM_PATH = os.path.expanduser("~/.ssh/liang_aws.pem")
 DL190_PUB_KEY = Path("~/.ssh/id_rsa.pub").expanduser().read_text().strip()
 
-MASTER_PUBLIC = "3.133.121.223"
+MASTER_PUBLIC = "3.128.171.252"
 MASTER_PRIVATE = "172.31.15.123"
 
 WORKERS = [
