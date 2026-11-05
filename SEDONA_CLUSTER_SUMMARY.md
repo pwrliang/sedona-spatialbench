@@ -16,25 +16,25 @@ This document provides full technical context for the distributed **Apache Sedon
 
 ## 2. Complete Node Inventory
 
-| Alias / Hostname | Instance ID | Role | Private IP | Public IP | Cores | Memory |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `master` / `liang-spatialbench-master` | `i-002698c50f470a889` | Spark Master | `172.31.0.26` | `3.149.230.198` | 8 | 32 GB |
-| `worker-01` | `i-0445259963aa20ba8` | Spark Worker | `172.31.10.184` | `16.59.135.156` | 8 | 30.5 GB |
-| `worker-02` | `i-01e14e1b1062497ec` | Spark Worker | `172.31.9.222` | `13.58.233.156` | 8 | 30.5 GB |
-| `worker-03` | `i-0dc78ca484f0c0ca0` | Spark Worker | `172.31.14.179` | `3.148.204.104` | 8 | 30.5 GB |
-| `worker-04` | `i-02b9f792a396a5beb` | Spark Worker | `172.31.13.178` | `3.148.217.252` | 8 | 30.5 GB |
-| `worker-05` | `i-01266f39e69f1eb56` | Spark Worker | `172.31.11.180` | `3.148.243.232` | 8 | 30.5 GB |
-| `worker-06` | `i-02acab1c43dc721c6` | Spark Worker | `172.31.13.211` | `3.133.150.200` | 8 | 30.5 GB |
-| `worker-07` | `i-02fd44e01d66822b4` | Spark Worker | `172.31.11.10` | `3.148.170.116` | 8 | 30.5 GB |
-| `worker-08` | `i-0135e43b8fb2440d5` | Spark Worker | `172.31.1.231` | `18.222.168.8` | 8 | 30.5 GB |
-| `worker-09` | `i-046c37d91aa61ab42` | Spark Worker | `172.31.3.78` | `18.226.133.76` | 8 | 30.5 GB |
-| `worker-10` | `i-0502ee59edea1ed83` | Spark Worker | `172.31.0.45` | `3.15.6.226` | 8 | 30.5 GB |
-| `worker-11` | `i-0b83b6d7b4c794ea6` | Spark Worker | `172.31.2.99` | `18.189.189.72` | 8 | 30.5 GB |
-| `worker-12` | `i-0f7cde90706b13dfc` | Spark Worker | `172.31.7.33` | `3.17.181.153` | 8 | 30.5 GB |
-| `worker-13` | `i-0ccf5379c01dbada3` | Spark Worker | `172.31.11.70` | `13.59.129.193` | 8 | 30.5 GB |
-| `worker-14` | `i-01ea14ea29fa38971` | Spark Worker | `172.31.14.133` | `3.143.3.187` | 8 | 30.5 GB |
-| `worker-15` | `i-0da4c5e532813f93a` | Spark Worker | `172.31.12.65` | `3.147.61.206` | 8 | 30.5 GB |
-| `worker-16` | `i-0e520e3882f125744` | Spark Worker | `172.31.9.32` | `13.184.164.75` | 8 | 30.5 GB |
+| Alias / Hostname | Instance ID | Role | Private IP | Public IP | Cores | Memory | Disk |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `master` / `liang-master` | `i-004752a9074863cad` | Spark/HDFS/Trino Master | `172.31.15.123` | `3.133.121.223` | 8 | 32 GB | 191 GB |
+| `worker-01` | `i-0bfd342629b1ea096` | Worker | `172.31.9.155` | `18.226.180.205` | 8 | 30.5 GB | 191 GB |
+| `worker-02` | `i-0b77ad0b4b9bcf264` | Worker | `172.31.8.126` | `18.191.208.92` | 8 | 30.5 GB | 191 GB |
+| `worker-03` | `i-0df817506ce838284` | Worker | `172.31.6.176` | `18.227.107.176` | 8 | 30.5 GB | 191 GB |
+| `worker-04` | `i-0bb89d8382e31d27b` | Worker | `172.31.8.51` | `3.23.92.134` | 8 | 30.5 GB | 191 GB |
+| `worker-05` | `i-0ed121705717591f4` | Worker | `172.31.10.85` | `3.21.93.67` | 8 | 30.5 GB | 191 GB |
+| `worker-06` | `i-06997a36ae3c5c7b7` | Worker | `172.31.4.56` | `3.149.235.12` | 8 | 30.5 GB | 191 GB |
+| `worker-07` | `i-09fe61d1a8aed4718` | Worker | `172.31.5.57` | `3.140.196.198` | 8 | 30.5 GB | 191 GB |
+| `worker-08` | `i-08181e6f4e34dd26d` | Worker | `172.31.0.186` | `3.147.65.183` | 8 | 30.5 GB | 191 GB |
+| `worker-09` | `i-0bd1cfb9edf7fe455` | Worker | `172.31.2.90` | `3.140.188.163` | 8 | 30.5 GB | 191 GB |
+| `worker-10` | `i-0d14ba3cb9a6528a7` | Worker | `172.31.2.219` | `3.135.186.111` | 8 | 30.5 GB | 191 GB |
+| `worker-11` | `i-03634a792f2e5b53c` | Worker | `172.31.8.193` | `3.149.12.164` | 8 | 30.5 GB | 191 GB |
+| `worker-12` | `i-0885cb115dcf3cb45` | Worker | `172.31.2.3` | `3.133.127.82` | 8 | 30.5 GB | 191 GB |
+| `worker-13` | `i-0634656fa29e8812a` | Worker | `172.31.5.67` | `16.59.32.53` | 8 | 30.5 GB | 191 GB |
+| `worker-14` | `i-02cd402ba73e66d95` | Worker | `172.31.2.228` | `3.144.116.157` | 8 | 30.5 GB | 191 GB |
+| `worker-15` | `i-0e7b7319914612b73` | Worker | `172.31.9.138` | `18.216.138.143` | 8 | 30.5 GB | 191 GB |
+| `worker-16` | `i-0dc5ba7a19b080f0f` | Worker | `172.31.8.78` | `18.217.144.249` | 8 | 30.5 GB | 191 GB |
 
 ---
 
@@ -45,7 +45,7 @@ This document provides full technical context for the distributed **Apache Sedon
 - **Sudo Permissions**: Full passwordless `sudo` on all nodes.
 - **SSH Command from Local**:
   ```bash
-  ssh -i ~/.ssh/liang_aws.pem ubuntu@3.149.230.198
+  ssh -i ~/.ssh/liang_aws.pem ubuntu@3.133.121.223
   ```
 - **Internal Passwordless SSH Mesh**:
   - The private key is installed on every node at `/home/ubuntu/.ssh/id_rsa` (`0600`).
@@ -112,8 +112,8 @@ The external development machine **`dl190`** (`cse-dnc196862d.coeit.osu.edu`, us
 - **Mutual Authorization**: `dl190`'s public key (`~/.ssh/id_rsa.pub`) is added to `/home/ubuntu/.ssh/authorized_keys` on `master`.
 - **SSH Config Entry (`~/.ssh/config` on `dl190`)**:
   ```ssh-config
-  Host sedona-master liang-spatialbench-master
-      HostName 3.149.230.198
+  Host sedona-master liang-master liang-spatialbench-master
+      HostName 3.133.121.223
       User ubuntu
       IdentityFile ~/.ssh/liang_aws.pem
       IdentityFile ~/.ssh/id_rsa
@@ -162,10 +162,10 @@ From the master node (`ubuntu@master`):
 
 ### 7.2 Monitoring & Web UI
 - **Spark Master URL**: `spark://master:7077`
-- **Web UI URL**: `http://172.31.0.26:8080` (or `http://master:8080`)
+- **Web UI URL**: `http://172.31.15.123:8080` (or `http://master:8080`)
 - **To view Web UI in local browser**:
   ```bash
-  ssh -N -L 8080:localhost:8080 -i ~/.ssh/liang_aws.pem ubuntu@3.149.230.198
+  ssh -N -L 8080:localhost:8080 -i ~/.ssh/liang_aws.pem ubuntu@3.133.121.223
   ```
   Then open `http://localhost:8080` in your browser.
 
