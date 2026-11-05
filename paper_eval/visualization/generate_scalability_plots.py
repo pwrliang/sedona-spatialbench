@@ -23,7 +23,6 @@ ENGINES = {
     "trino": "Trino Cluster",
     "geomesa": "LocationTech GeoMesa",
     "clickhouse": "ClickHouse Cluster",
-    "asterixdb": "Apache AsterixDB",
 }
 
 COLORS = {
@@ -31,7 +30,6 @@ COLORS = {
     "trino": "#e6550d",
     "geomesa": "#31a354",
     "clickhouse": "#756bb1",
-    "asterixdb": "#e7298a",
 }
 
 MARKERS = {
@@ -39,7 +37,6 @@ MARKERS = {
     "trino": "s",
     "geomesa": "^",
     "clickhouse": "D",
-    "asterixdb": "v",
 }
 
 def load_data():

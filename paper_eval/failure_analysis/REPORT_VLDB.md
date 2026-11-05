@@ -435,14 +435,16 @@ We systematically evaluated Apache Sedona under both the out-of-the-box **Defaul
 | **Q5** | Grouped Convex Hull | **FAILED (FetchFailed)** | **28.01s (SUCCESS)** | **Rescued from failure**: 256 shuffle partitions eliminated executor OOM and retry death |
 | **Q6** | Zone BBox + Join | 217.45s | 250.55s | Full multi-stage spatial join across 600M rows and filtered polygons |
 | **Q7** | Detour Ratio | 8.51s | 8.76s | Sustained ~70M point-pair distance calculations/sec |
-| **Q8** | Building Distance Join | **FAILED (Disk Quota)** | **FAILED (Disk Quota)** | Unindexed join spilled intermediate blocks exceeding worker 31GB EBS capacity |
-| **Q9** | Building Conflation IoU | 7.93s | **FAILED (MaxResultSize)**| 256-partition shuffle serialized outputs exceeded driver memory cap |
-| **Q10**| Grouped Left Join | **FAILED (MaxResultSize)**| **FAILED (MaxResultSize)**| Catalyst broadcast of 4.5M zone table exceeded driver collection thresholds |
-| **Q11**| Cross-Zone Dual Join | **FAILED (Disk Quota)** | **FAILED (Disk Quota)** | Chained unindexed spatial joins exhausted worker scratch storage |
-| **Q12**| kNN 5 Nearest Join | **FAILED (Disk Quota)** | **FAILED (Disk Quota)** | Unindexed kNN cross product exceeded worker disk quota |
+| **Q8** | Building Distance Join | **FAILED (Disk Quota)** | **64.10s (SUCCESS)** | **Rescued from failure**: Setting `SPARK_LOCAL_DIRS` on 200GB disk allowed 600M x 152k join to complete cleanly |
+| **Q9** | Building Conflation IoU | 7.93s | **11.74s (SUCCESS)** | **Rescued from failure**: 152k x 152k self-join IoU succeeded without disk quota errors |
+| **Q10**| Grouped Left Join | **FAILED (MaxResultSize)**| **FAILED (Driver OOM)**| Catalyst optimizer forces `BroadcastNestedLoopJoin (BuildRight)` on LEFT JOIN, attempting to broadcast 600M trips to driver |
+| **Q11**| Cross-Zone Dual Join | **FAILED (Disk Quota)** | **TIMEOUT (>600s)** | Disk fix eliminated disk quota errors; query bottlenecked by two chained unpartitioned spatial joins across 600M rows |
+| **Q12**| kNN 5 Nearest Join | **FAILED (Disk Quota)** | **TIMEOUT (>600s)** | Disk fix enabled 255/256 partitions to finish without disk errors; single dense urban partition straggler timed out at 600s |
 
 **Key Finding for Distributed Spatial Databases:**
-While increasing partition granularity and enabling KDB-Tree indexing completely fixed complex multi-table analytical joins like **Q5** (rescuing it from total failure to completing cleanly in **28.01s**), distributed spatial engines operating at SF100 require hardware storage capacity aligned with intermediate shuffle sizes when processing unindexed Cartesian joins across hundreds of millions of spatial records.
+1. **The 16 GB `tmpfs` Trap:** Even when cluster nodes have 200 GB EBS storage attached, default Linux standalone deployments often mount `/tmp` as a 16 GB RAM disk (`tmpfs`). Without explicitly routing `spark.local.dir` / `SPARK_LOCAL_DIRS` to root NVMe/EBS storage, shuffle-heavy spatial joins hit `Disk quota exceeded` prematurely.
+2. **Rescuing Q8 and Q9:** Directing scratch storage to the 200 GB volume completely resolved shuffle spill errors, enabling Sedona to succeed on **Q8 (64.10s)** and **Q9 (11.74s)** at SF100 (600M rows).
+3. **Catalyst Left-Outer Join Optimizer Limitation (Q10):** Spark SQL's Catalyst optimizer lacks spatial indexing support for `LEFT OUTER JOIN` predicates, falling back to `BroadcastNestedLoopJoin` and attempting to broadcast the entire 600M right-side `trip` table to the driver, resulting in driver heap exhaustion.
 
 ---
 

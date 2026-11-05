@@ -204,6 +204,7 @@ def run_benchmark():
     parser.add_argument("--sf", type=str, default="100", help="Scale factor (1, 10, or 100)")
     parser.add_argument("--runs", type=int, default=3, help="Number of repetitions per query")
     parser.add_argument("--timeout", type=int, default=600, help="Per-run timeout in seconds (default 600)")
+    parser.add_argument("--setting", choices=["default", "optimized"], default="optimized", help="Engine configuration setting")
     parser.add_argument("--queries", default="all", help="Comma-separated query names or 'all'")
     parser.add_argument("--output", default="/home/ubuntu/sedona_cluster_results.json", help="Output JSON path")
     args = parser.parse_args()
@@ -212,24 +213,42 @@ def run_benchmark():
     print(" Sedona Spark Cluster Benchmark (AWS EC2 16 Workers, 128 Cores)")
     print(f" Data Directory : {args.data_dir}")
     print(f" Scale Factor   : SF{args.sf}")
+    print(f" Setting        : {args.setting}")
     print(f" Repetitions    : {args.runs}")
     print(f" Timeout        : {args.timeout}s")
     print(f" Queries        : {args.queries}")
     print("=" * 70)
 
     # Initialize Sedona SparkSession targeting the standalone cluster
-    config = (
+    builder = (
         SedonaContext.builder()
         .master("spark://master:7077")
-        .appName(f"SedonaSpatialBench_SF{args.sf}")
+        .appName(f"SedonaSpatialBench_SF{args.sf}_{args.setting}")
         .config("spark.executor.cores", "8")
         .config("spark.executor.memory", "26g")
         .config("spark.driver.memory", "16g")
         .config("spark.driver.host", "master")
+        .config("spark.local.dir", "/home/ubuntu/spark-local")
         .config("spark.sql.adaptive.enabled", "true")
-        .config("spark.sql.shuffle.partitions", "128")
-        .getOrCreate()
     )
+    if args.setting == "optimized":
+        builder = (
+            builder
+            .config("spark.sql.shuffle.partitions", "256")
+            .config("spark.sedona.join.gridtype", "kdbtree")
+            .config("spark.sedona.join.index", "true")
+            .config("spark.sedona.join.numpartition", "256")
+            .config("spark.sedona.join.spatrans", "true")
+            .config("spark.driver.maxResultSize", "16g")
+        )
+    else:
+        builder = (
+            builder
+            .config("spark.sql.shuffle.partitions", "128")
+            .config("spark.driver.maxResultSize", "1g")
+        )
+
+    config = builder.getOrCreate()
     spark = SedonaContext.create(config)
     sc = spark.sparkContext
     print(f"Connected to Master: {sc.master}, Cores: {sc.defaultParallelism}")
