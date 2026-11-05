@@ -258,6 +258,7 @@ def main():
     parser.add_argument("--iterations", type=int, default=1)
     parser.add_argument("--setting", choices=["default", "optimized"], default="default")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--queries", default="all", help="Comma-separated query names or 'all'")
     parser.add_argument("--output-dir", default="results")
     parser.add_argument("--log-dir", default="logs")
     args = parser.parse_args()
@@ -311,7 +312,12 @@ def main():
 
     results = []
 
-    for q_name in [f"q{i}" for i in range(1, 13)]:
+    if args.queries == "all":
+        target_queries = [f"q{i}" for i in range(1, 13)]
+    else:
+        target_queries = [q.strip().lower() for q in args.queries.split(",") if q.strip()]
+
+    for q_name in target_queries:
         sql = queries[q_name]
         logging.info(f"--- Running {q_name.upper()} ({args.setting}) ---")
 

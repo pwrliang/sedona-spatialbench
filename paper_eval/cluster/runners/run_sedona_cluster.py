@@ -310,9 +310,15 @@ def run_benchmark():
             except Exception as e:
                 signal.alarm(0)
                 sc.cancelJobGroup(job_group_id)
-                print(f"  Run {run_idx + 1}/{args.runs}: FAILED - {e}")
-                error_msg = str(e)
-                status = "failed"
+                elapsed = time.perf_counter() - t0
+                if elapsed >= args.timeout or isinstance(e, QueryTimeoutException) or "timeout" in str(e).lower():
+                    print(f"  Run {run_idx + 1}/{args.runs}: TIMEOUT (> {args.timeout}s)")
+                    status = "timeout"
+                    error_msg = f"Timed out after {args.timeout} seconds"
+                else:
+                    print(f"  Run {run_idx + 1}/{args.runs}: FAILED - {e}")
+                    error_msg = str(e)
+                    status = "failed"
                 break
 
         if status == "success" and run_times:

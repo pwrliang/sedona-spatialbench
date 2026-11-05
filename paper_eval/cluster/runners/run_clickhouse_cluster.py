@@ -119,6 +119,7 @@ def main():
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--setting", choices=["default", "optimized"], default="default")
     parser.add_argument("--port", type=int, default=9010)
+    parser.add_argument("--queries", default="all", help="Comma-separated query names or 'all'")
     parser.add_argument("--output-dir", type=str, default="paper_eval/results")
     parser.add_argument("--log-dir", type=str, default="paper_eval/logs")
     args = parser.parse_args()
@@ -180,7 +181,12 @@ def main():
 
     results = []
 
-    for q_name in [f"q{i}" for i in range(1, 13)]:
+    if args.queries == "all":
+        target_queries = [f"q{i}" for i in range(1, 13)]
+    else:
+        target_queries = [q.strip().lower() for q in args.queries.split(",") if q.strip()]
+
+    for q_name in target_queries:
         sql = queries[q_name].strip().rstrip(";") + ";"
         logging.info(f"--- Running {q_name.upper()} ({args.setting}) ---")
 
