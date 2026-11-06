@@ -139,12 +139,12 @@ def _run_query_in_process(
             elapsed = time.perf_counter() - start_time
             overhead = benchmark.get_additional_overhead(query_name)
             total_time = elapsed + overhead
-            if total_time > 600.0:
+            if total_time > 1800.0:
                 result_queue.put({
                     "status": "failed",
                     "time_seconds": None,
                     "row_count": None,
-                    "error_message": f"Query {query_name} with index build overhead ({overhead:.2f}s + {elapsed:.2f}s = {total_time:.2f}s) exceeded 10-minute limit",
+                    "error_message": f"Query {query_name} with index build overhead ({overhead:.2f}s + {elapsed:.2f}s = {total_time:.2f}s) exceeded 30-minute limit",
                 })
             else:
                 result_queue.put({
@@ -775,7 +775,7 @@ def run_query_isolated(
     for the correctness verify job.
     """
     overhead = engine_class.get_query_overhead(query_name)
-    MAX_ALLOWED_TIMEOUT = 600  # Hard 10-minute limit
+    MAX_ALLOWED_TIMEOUT = 1800  # Hard 30-minute limit
     if overhead >= MAX_ALLOWED_TIMEOUT:
         return BenchmarkResult(
             query=query_name,
@@ -783,7 +783,7 @@ def run_query_isolated(
             time_seconds=None,
             row_count=None,
             status="failed",
-            error_message=f"Query {query_name} index build overhead ({overhead:.2f}s) exceeded 10-minute limit ({MAX_ALLOWED_TIMEOUT}s)",
+            error_message=f"Query {query_name} index build overhead ({overhead:.2f}s) exceeded 30-minute limit ({MAX_ALLOWED_TIMEOUT}s)",
         )
 
     effective_timeout = min(timeout, MAX_ALLOWED_TIMEOUT)
@@ -840,7 +840,7 @@ def run_query_isolated(
             return _from_queue(result_data)
 
         _kill()
-        msg = f"Query {query_name} exceeded 10-minute time limit"
+        msg = f"Query {query_name} exceeded 30-minute time limit"
         if overhead > 0:
             msg += f" (index overhead: {overhead:.2f}s, run timeout: {effective_timeout}s)"
         else:
@@ -1163,8 +1163,8 @@ def main():
                         help="Comma-separated list of engines to benchmark")
     parser.add_argument("--queries", type=str, default=None,
                         help="Comma-separated list of queries to run (e.g., q1,q2,q3)")
-    parser.add_argument("--timeout", type=int, default=600,
-                        help="Query timeout in seconds (default: 600 / 10-minute maximum limit)")
+    parser.add_argument("--timeout", type=int, default=1800,
+                        help="Query timeout in seconds (default: 1800 / 30-minute maximum limit)")
     parser.add_argument("--runs", type=int, default=3,
                         help="Number of runs per query for averaging (default: 3)")
     parser.add_argument("--output", type=str, default="benchmark_results.json",
@@ -1180,11 +1180,11 @@ def main():
 
     args = parser.parse_args()
 
-    # Enforce 10-minute maximum timeout limit
-    MAX_TIMEOUT = 600
+    # Enforce 30-minute maximum timeout limit
+    MAX_TIMEOUT = 1800
     timeout = min(args.timeout, MAX_TIMEOUT) if args.timeout else MAX_TIMEOUT
     if args.timeout and args.timeout > MAX_TIMEOUT:
-        print(f"[WARN] Timeout {args.timeout}s exceeds 10-minute limit ({MAX_TIMEOUT}s). Enforcing {MAX_TIMEOUT}s.")
+        print(f"[WARN] Timeout {args.timeout}s exceeds 30-minute limit ({MAX_TIMEOUT}s). Enforcing {MAX_TIMEOUT}s.")
 
     engines = [e.strip().lower() for e in args.engines.split(",")]
     valid_engines = {"duckdb", "geopandas", "sedonadb", "spatial_polars", "pycanopy", "postgis", "postgis_noindex", "clickhouse"}

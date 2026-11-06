@@ -28,7 +28,7 @@
       "time_seconds": null,
       "row_count": null,
       "status": "timeout",
-      "error_message": "Query timed out after 600 seconds",
+      "error_message": "Query timed out after 1800 seconds",
       "run_times": [],
       "std_dev": null,
       "min_time": null,

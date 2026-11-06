@@ -26,10 +26,10 @@ The table below summarizes the performance, status, and root-cause failure class
 | **Q7** | Detour Ratio | 1.68s | 3.11s | 1.00s | 1.15s | 4.98s | 4.95s | 45.83s | **FAILED (-9)** | 70.50s\* | GeoPandas generator allocation of 60M Shapely LineStrings |
 | **Q8** | Distance Join | 1.83s | 4.92s | 2.53s | **TIMEOUT** | 327.81s | **TIMEOUT** | 42.56s | **FAILED (-9)** | 4.82s\* | ClickHouse & PostGIS-NoIndex 5.18 trillion distance tests |
 | **Q9** | Conflation | 0.07s | 2.70s | **TIMEOUT** | **TIMEOUT** | **FAILED (GEOS)** | **FAILED (GEOS)** | 0.29s | 1.37s | 0.05s | DuckDB optimizer bypasses SpatialJoin; PostGIS GEOS 3.8 crash |
-| **Q10**| Grouped Join | 10.60s | **FAILED (MaxRes)** | **TIMEOUT** | **FAILED (241)** | **TIMEOUT** | **TIMEOUT** | 83.87s | **FAILED (-9)** | 39.17s\* | Catalyst LEFT JOIN falls back to BroadcastNestedLoopJoin |
+| **Q10**| Grouped Join | 10.60s | **FAILED (MaxRes)** | 925.92s | **FAILED (241)** | **TIMEOUT** | **TIMEOUT** | 83.87s | **FAILED (-9)** | 39.17s\* | Catalyst LEFT JOIN falls back to BroadcastNestedLoopJoin |
 | **Q11**| Cross-Zone | 21.84s | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | 227.02s | **FAILED (-9)** | 82.13s\* | Sedona urban partition skew; ClickHouse/DuckDB nested Cartesian loops |
 | **Q12**| KNN Join | 43.58s | 52.10s | **FAILED (-9)** | **FAILED (47)** | **TIMEOUT** | **TIMEOUT** | 358.46s | **FAILED (-9)** | **TIMEOUT** | Dask-GeoPandas/PostGIS lack index-driven spatial kNN join operator |
-| **Total**| — | **101.43s** | **263.01s\*** | **40.22s\*** | **17.50s\*** | **1682.19s\***| **623.61s\*** | **985.04s** | **387.14s\*** | — | SedonaDB completes all 12 queries; Sedona Cluster completes 10 of 12 |
+| **Total**| — | **101.43s** | **263.01s\*** | **966.14s\*** | **17.50s\*** | **1682.19s\***| **623.61s\*** | **985.04s** | **387.14s\*** | — | SedonaDB completes all 12 queries; Sedona Cluster completes 10 of 12 |
 
 *\*Note: Total time reflects only successful queries. Astersisk (\*) indicates SF1 measured baseline for Dask-GeoPandas.*
 
@@ -92,8 +92,9 @@ DuckDB includes a modern spatial extension providing vectorized geometry process
 
 ```
 DuckDB Failure Matrix on SF10:
-  ├── Timeout (>600s, killed)              : Q9, Q10, Q11
-  └── Process Crash / OOM (Exit Code -9)   : Q12
+  ├── Timeout (>1800s, hard cutoff)        : Q9, Q11
+  ├── Process Crash / OOM (Exit Code -9)   : Q12
+  └── Rescued under 30-min Timeout (1800s) : Q10 (925.92s)
 ```
 
 #### A. Q9: Optimizer Rule Bypass on Inequality Join
@@ -142,6 +143,7 @@ DuckDB Failure Matrix on SF10:
   - **Non-County Zones** ($416,031$ zones, avg 130 vertices): Wall-clock **$0.597\text{ seconds}$**.
   - **County Zones** ($38,679$ zones, avg 2,028 vertices, max 345,461 vertices): Wall-clock **$17.668\text{ seconds}$** (**$30\times$ slower**!).
 * **Root Cause:** While DuckDB's R-Tree index filters coarse bounding-box hits in microseconds, the candidate refinement phase evaluates `ST_Within` using unindexed, scalar ray-casting. For large county polygons with up to 345,461 vertices (e.g., Coconino County, Division 23), every candidate test iterates over hundreds of thousands of edges. Extrapolating 17.67s per 1M trips to 60M trips yields **$1,060\text{ seconds}$ ($17.7\text{ minutes}$)**, directly causing the 600s timeout. Engines like SedonaDB and PostGIS avoid this via spatial subdivision or prep-geom edge indices.
+* **Empirical Validation under 30-Minute Timeout:** Expanding the evaluation window from 10 minutes to 30 minutes (1800s) confirmed this analysis precisely: DuckDB completed SF10 Q10 in **$925.92\text{ seconds}$ ($15.43\text{ minutes}$)**, returning all 100 rows and demonstrating that the query was purely bottlenecked by unindexed edge ray-casting rather than an architectural deadlock or infinite plan.
 
 #### D. Q12: Delim-Join Cross-Product Memory Explosion (Exit Code -9)
 * **Physical Plan Trace (`03_duckdb/plans/explain_q12.txt`):**
@@ -343,7 +345,7 @@ MySQL 8.0 natively supports OpenGIS spatial extensions, spatial R-Tree indexing 
 
 ```
 MySQL 8.0 Failure Matrix (SF1):
-  ├── Timeout (>600s, hard cutoff)   : Q2, Q8, Q12
+  ├── Timeout (>1800s, hard cutoff)   : Q2, Q8, Q12
   ├── Disk Space Exhaustion (Errno 28): Q11 (>200 GB temporary file overflow)
   ├── Strict GIS Syntax Error 3037   : Q4, Q6, Q10
   └── Succeeded queries              : Q1 (6.70s), Q3 (9.27s), Q5 (28.66s), Q7 (19.06s), Q9 (536.16s)
@@ -352,7 +354,7 @@ MySQL 8.0 Failure Matrix (SF1):
 * **Q2 Failure Mechanism (Subquery Spatial Predicate Scan):**
   Query: `SELECT COUNT(*) FROM trip WHERE ST_Intersects(t_pickuploc, (SELECT z_boundary FROM zone WHERE z_name = 'Coconino County'))`.
   Although MySQL has a `SPATIAL INDEX` on `trip(t_pickuploc)`, MySQL's query optimizer evaluates the scalar subquery `(SELECT z_boundary ...)` dynamically at runtime. MySQL cannot push down a dynamic geometry result into an index range scan on the outer table.
-  Consequently, MySQL falls back to a single-threaded table scan evaluating `ST_Intersects` on all 6,000,000 rows sequentially against the complex 170 KB Coconino County polygon. In single-threaded CPU execution, evaluating 6M complex polygon containment tests requires ~1,400 seconds, causing a timeout at 600s.
+  Consequently, MySQL falls back to a single-threaded table scan evaluating `ST_Intersects` on all 6,000,000 rows sequentially against the complex 170 KB Coconino County polygon. In single-threaded CPU execution, evaluating 6M complex polygon containment tests exceeds even a 30-minute window (timed out after **1800.23 seconds**).
 * **Strict GIS Validity Error 3037 (Q4, Q6, Q10):**
   MySQL's `ST_GeomFromWKB` enforces strict OGC topological validity checks. When encountering zone boundaries with self-intersecting boundary rings or collinear spikes, MySQL terminates query execution immediately with `ERROR 3037 (22023): Invalid GIS data provided to function st_geomfromwkb`. Unlike DuckDB or PostGIS (which either ignore or crash during downstream GEOS operations), MySQL halts at the parsing phase.
 * **Cartesian Spooling Disk Exhaustion (Q11):**

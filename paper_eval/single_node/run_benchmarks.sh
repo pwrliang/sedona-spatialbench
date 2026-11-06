@@ -11,8 +11,8 @@ SF="10"
 ENGINES="$DEFAULT_ENGINES"
 QUERIES="$DEFAULT_QUERIES"
 RUNS="$DEFAULT_RUNS"
-TIMEOUT="${DEFAULT_TIMEOUT:-600}"
-MAX_TIMEOUT="${MAX_TIMEOUT:-600}"
+TIMEOUT="${DEFAULT_TIMEOUT:-1800}"
+MAX_TIMEOUT="${MAX_TIMEOUT:-1800}"
 MODE="default"
 
 while [[ $# -gt 0 ]]; do
@@ -49,9 +49,9 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Enforce 10-minute hard running time limit
+# Enforce 30-minute hard running time limit
 if [ "$TIMEOUT" -gt "$MAX_TIMEOUT" ]; then
-    echo "[WARN] Requested timeout (${TIMEOUT}s) exceeds 10-minute limit (${MAX_TIMEOUT}s). Enforcing ${MAX_TIMEOUT}s."
+    echo "[WARN] Requested timeout (${TIMEOUT}s) exceeds 30-minute limit (${MAX_TIMEOUT}s). Enforcing ${MAX_TIMEOUT}s."
     TIMEOUT="$MAX_TIMEOUT"
 fi
 

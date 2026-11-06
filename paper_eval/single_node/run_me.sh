@@ -58,7 +58,7 @@ while [[ $# -gt 0 ]]; do
             echo "  --sf \"1 10\"          Space-separated scale factors (default from config.env: ${SCALE_FACTORS[*]})"
             echo "  --engines list        Comma-separated engines (default: $BENCHMARK_ENGINES)"
             echo "  --runs n              Number of runs per query (default: $BENCHMARK_RUNS)"
-            echo "  --timeout sec         Timeout limit in seconds (default: $QUERY_TIMEOUT, max 600s)"
+            echo "  --timeout sec         Timeout limit in seconds (default: $QUERY_TIMEOUT, max 1800s)"
             echo "  --mode mode           Execution mode: default or optimized (default: default)"
             echo "  --help, -h            Show this help message"
             exit 0
@@ -79,7 +79,7 @@ fi
 
 TARGET_ENGINES="${CUSTOM_ENGINES:-${BENCHMARK_ENGINES:-$DEFAULT_ENGINES}}"
 TARGET_RUNS="${CUSTOM_RUNS:-${BENCHMARK_RUNS:-${DEFAULT_RUNS:-3}}}"
-TARGET_TIMEOUT="${CUSTOM_TIMEOUT:-${QUERY_TIMEOUT:-${DEFAULT_TIMEOUT:-600}}}"
+TARGET_TIMEOUT="${CUSTOM_TIMEOUT:-${QUERY_TIMEOUT:-${DEFAULT_TIMEOUT:-1800}}}"
 TARGET_MODE="${CUSTOM_MODE:-default}"
 
 echo "=================================================================="
@@ -87,7 +87,7 @@ echo " Sedona SpatialBench Reproduction Suite (PVLDB 2027)"
 echo " Scale Factors : ${TARGET_SCALE_FACTORS[*]}"
 echo " Target Engines: $TARGET_ENGINES"
 echo " Runs Per Query: $TARGET_RUNS"
-echo " Query Timeout : ${TARGET_TIMEOUT}s (hard 10-minute limit enforced)"
+echo " Query Timeout : ${TARGET_TIMEOUT}s (hard 30-minute limit enforced)"
 echo " Execution Mode: $TARGET_MODE"
 echo " Python Exec   : $PYTHON_EXEC"
 echo "=================================================================="

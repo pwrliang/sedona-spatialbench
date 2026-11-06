@@ -8,7 +8,7 @@
       "version": "1.4.4",
       "scale_factor": 10.0,
       "timestamp": "2026-10-27T21:02:08.419015+00:00",
-      "total_time": 40.22,
+      "total_time": 966.14,
       "results": [
         {
           "query": "q1",
@@ -143,14 +143,16 @@
         },
         {
           "query": "q10",
-          "time_seconds": null,
-          "row_count": null,
-          "status": "failed",
-          "error_message": "Query q10 exceeded 10-minute time limit (600s) and was killed",
-          "run_times": null,
-          "std_dev": null,
-          "min_time": null,
-          "max_time": null
+          "time_seconds": 925.92,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "run_times": [
+            925.92
+          ],
+          "std_dev": 0.0,
+          "min_time": 925.92,
+          "max_time": 925.92
         },
         {
           "query": "q11",
