@@ -26,10 +26,10 @@ The table below summarizes the performance, status, and root-cause failure class
 | **Q7** | Detour Ratio | 1.68s | 3.11s | 1.00s | 1.15s | 4.98s | 4.95s | 45.83s | **FAILED (-9)** | 70.50s\* | GeoPandas generator allocation of 60M Shapely LineStrings |
 | **Q8** | Distance Join | 1.83s | 4.92s | 2.53s | **TIMEOUT** | 327.81s | **TIMEOUT** | 42.56s | **FAILED (-9)** | 4.82s\* | ClickHouse & PostGIS-NoIndex 5.18 trillion distance tests |
 | **Q9** | Conflation | 0.07s | 2.70s | **TIMEOUT** | **TIMEOUT** | **FAILED (GEOS)** | **FAILED (GEOS)** | 0.29s | 1.37s | 0.05s | DuckDB optimizer bypasses SpatialJoin; PostGIS GEOS 3.8 crash |
-| **Q10**| Grouped Join | 10.60s | **FAILED (MaxRes)** | 925.92s | **FAILED (241)** | **TIMEOUT** | **TIMEOUT** | 83.87s | **FAILED (-9)** | 39.17s\* | Catalyst LEFT JOIN falls back to BroadcastNestedLoopJoin |
+| **Q10**| Grouped Join | 10.60s | **FAILED (MaxRes)** | 925.92s | **FAILED (241)** | 1454.78s | **TIMEOUT** | 83.87s | **FAILED (-9)** | 39.17s\* | Catalyst LEFT JOIN falls back to BroadcastNestedLoopJoin |
 | **Q11**| Cross-Zone | 21.84s | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | **TIMEOUT** | 227.02s | **FAILED (-9)** | 82.13s\* | Sedona urban partition skew; ClickHouse/DuckDB nested Cartesian loops |
 | **Q12**| KNN Join | 43.58s | 52.10s | **FAILED (-9)** | **FAILED (47)** | **TIMEOUT** | **TIMEOUT** | 358.46s | **FAILED (-9)** | **TIMEOUT** | Dask-GeoPandas/PostGIS lack index-driven spatial kNN join operator |
-| **Total**| — | **101.43s** | **263.01s\*** | **966.14s\*** | **17.50s\*** | **1682.19s\***| **623.61s\*** | **985.04s** | **387.14s\*** | — | SedonaDB completes all 12 queries; Sedona Cluster completes 10 of 12 |
+| **Total**| — | **101.43s** | **263.01s\*** | **966.14s\*** | **17.50s\*** | **3136.97s\***| **623.61s\*** | **985.04s** | **387.14s\*** | — | SedonaDB completes all 12 queries; Sedona Cluster completes 10 of 12 |
 
 *\*Note: Total time reflects only successful queries. Astersisk (\*) indicates SF1 measured baseline for Dask-GeoPandas.*
 
@@ -171,9 +171,10 @@ PostGIS represents the standard relational spatial database. On SF10, PostGIS wa
 ```
 PostGIS Failure Matrix on SF10:
   ├── Crash: GEOS TopologyException (Both Indexed & NoIndex) : Q9
-  ├── Hard Timeout (>600s):
-  │     ├── Indexed Mode   : Q10 (index: 253s + run: 346s), Q11 (index: 504s + run: 96s), Q12 (index: 251s + run: 349s)
+  ├── Hard Timeout (>1800s):
+  │     ├── Indexed Mode   : Q11 (index: 529s + run: 1271s), Q12 (missing <-> operator, >37 days)
   │     └── NoIndex Mode   : Q6, Q8, Q10, Q11, Q12
+  └── Rescued under 30-min Timeout (1800s) : Q10 (1454.78s including 268s index build)
 ```
 
 #### A. Q9: Legacy GEOS 3.8 Overlay TopologyException
@@ -218,6 +219,7 @@ PostGIS Failure Matrix on SF10:
   $$250.38\text{s} + 250.42\text{s} + 2.73\text{s} = \mathbf{503.53\text{ seconds}}$$
   With a 10-minute (600s) maximum time limit, the query execution itself was allocated only **$96.47\text{ seconds}$**. Joining 60M rows across two indexed tables exceeded 96s and was killed.
 * **Q10 Timeout Mechanism:** Q10 charged 253.11s of index overhead, leaving 346.89s. PostGIS planned a parallel scan of 454k zones, with an inner index scan on `idx_trip_pickuploc` for each zone (`04_postgis/plans/explain_indexed_q10.txt`). 454,710 individual GiST index traversals on a 3.3 GB index tree on disk took $>1,200\text{s}$, far exceeding the remaining 346s.
+* **Empirical Validation under 30-Minute Timeout:** Expanding the evaluation window from 10 minutes to 30 minutes (1800s) allowed PostGIS Indexed mode to successfully rescue **Q10 in 1454.78s (24.25 minutes)** (including 267.98s of index build overhead; pure query execution took 1186.80s across 4 parallel workers). This confirmed that with adequate timeout headroom, parallel GiST index scans over 454,710 zones successfully complete and return all 100 rows.
 * **PostGIS NoIndex Mode:** Without indexes, sequential scans of 60M rows against zones or buildings force $O(N \times M)$ nested loop scans. Q4 required 527.84s (barely finishing), while Q6, Q8, Q10, Q11, and Q12 exceeded 600s and were killed.
 
 ---

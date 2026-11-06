@@ -1,0 +1,29 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-06T01:08:13.927140+00:00",
+  "results": [
+    {
+      "engine": "postgis",
+      "version": "3.0.0",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-06T00:48:26.491155+00:00",
+      "total_time": 1454.78,
+      "results": [
+        {
+          "query": "q10",
+          "time_seconds": 1454.78,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "run_times": [
+            1454.78
+          ],
+          "std_dev": 0.0,
+          "min_time": 1454.78,
+          "max_time": 1454.78
+        }
+      ]
+    }
+  ]
+}
