@@ -326,3 +326,137 @@ FROM trip_pickup tp
 JOIN trip_dropoff td ON tp.t_tripkey = td.t_tripkey
 WHERE tp.pickup_zonekey != td.dropoff_zonekey;
 ```
+
+---
+
+## 6. Empirical Evaluation of Developer Suggestions & Mitigation Efforts
+
+Following developer consultation, an intensive benchmarking and optimization effort was conducted on the 17-node cluster (128 vCPUs, 477 GB RAM, SF100 with 600M trips and 1.03M zones) to attempt getting Q10 and Q11 to finish under the 30-minute limit.
+
+### 6.1 Evaluation of Q10: Inner Spatial Join + Left Equi-Join
+
+* **Developer Suggestion:** Because OSS Sedona lacks automatic outer join pushdown for partitioned datasets, manually perform the spatial join as an `INNER JOIN`, aggregate by `z_zonekey`, and then execute a standard relational `LEFT JOIN` back to `zone`:
+  ```sql
+  WITH trip_zone_agg AS (
+      SELECT
+          z.z_zonekey,
+          AVG(UNIX_TIMESTAMP(t.t_dropofftime) - UNIX_TIMESTAMP(t.t_pickuptime)) AS avg_duration,
+          AVG(t.t_distance) AS avg_distance,
+          COUNT(t.t_tripkey) AS num_trips
+      FROM zone z
+      JOIN trip t ON ST_Within(ST_GeomFromWKB(t.t_pickuploc), ST_GeomFromWKB(z.z_boundary))
+      GROUP BY z.z_zonekey
+  )
+  SELECT
+      z.z_zonekey, z.z_name AS pickup_zone,
+      tza.avg_duration, tza.avg_distance,
+      COALESCE(tza.num_trips, 0) AS num_trips
+  FROM zone z
+  LEFT JOIN trip_zone_agg tza ON z.z_zonekey = tza.z_zonekey
+  ORDER BY avg_duration DESC NULLS LAST, z.z_zonekey ASC
+  LIMIT 100;
+  ```
+* **Catalyst Physical Plan:**
+  ```text
+  TakeOrderedAndProject(limit=100, orderBy=[avg_duration DESC NULLS LAST, z_zonekey ASC])
+  +- Project [z_zonekey, z_name, avg_duration, avg_distance, num_trips]
+     +- SortMergeJoin [z_zonekey], [z_zonekey], LeftOuter
+        :- Sort [z_zonekey ASC], false
+        :  +- FileScan parquet [z_zonekey, z_name]
+        +- Sort [z_zonekey ASC], false
+           +- HashAggregate [z_zonekey], ...
+              +- RangeJoin st_geomfromwkb(z_boundary), st_geomfromwkb(t_pickuploc), CONTAINS
+  ```
+* **Execution Outcome:** **TLE (>30 minutes / 1800s)**.
+* **Worker Diagnostics & Straggler Analysis:**
+  - The rewrite **successfully eliminated Catalyst's BNLJ driver OOM trap**.
+  - At the 30-minute mark, Spark Stage 10 completed **298 out of 362 tasks (82.3%)**.
+  - However, inspecting executor stderr logs (`/opt/spark/work/app-20261109175608-0000/11/stderr`) revealed that the remaining 64 tasks were severe urban stragglers covering Maricopa County (Phoenix):
+    ```text
+    INFO JudgementBase: [70, PID=330] Loaded 3851 shapes into an index in 106 ms
+    INFO JudgementBase: [70, PID=330] [Streaming shapes] Reached a milestone: 100001
+    INFO JudgementBase: [70, PID=330] [Streaming shapes] Reached a milestone: 3200001
+    ```
+  - In Partition 330, the single task contained **3.5+ million points** and **3,851 complex polygons**.
+  - Throughput in this task was measured at **~330 points/second/core**, requiring **~2.8 hours on a single core** to complete.
+
+### 6.2 Evaluation of Q11: Broadcast Spatial Index Join
+
+* **Developer Suggestion:** Avoid spatial partitioning skew by broadcasting `zone` through tuning `sedona.join.autoBroadcastJoinThreshold` / `spark.sql.autoBroadcastJoinThreshold` (with several GB of heap expected per executor):
+  ```python
+  .config("spark.sedona.join.autoBroadcastJoinThreshold", "10737418240") # 10 GB
+  .config("spark.sql.autoBroadcastJoinThreshold", "10737418240")
+  ```
+  with hint: `/*+ BROADCAST(pickup_zone), BROADCAST(dropoff_zone) */`.
+* **Catalyst Physical Plan:**
+  ```text
+  HashAggregate(keys=[], functions=[count(1)])
+  +- Project
+     +- BroadcastIndexJoin st_geomfromwkb(t_dropoffloc), RightSide, Inner, WITHIN
+        :- Project [t_dropoffloc, z_zonekey]
+        :  +- BroadcastIndexJoin st_geomfromwkb(t_pickuploc), RightSide, Inner, WITHIN
+        :     :- FileScan parquet [t_pickuploc, t_dropoffloc] (600M rows)
+        :     +- SpatialIndex st_geomfromwkb(z_boundary), RTREE (pickup_zone)
+        +- SpatialIndex st_geomfromwkb(z_boundary), RTREE (dropoff_zone)
+  ```
+* **Execution Outcome:** **FAILED (Executor Heap OOM)** after ~6.4 minutes.
+* **Failure Stack Trace & Root Cause:**
+  ```text
+  ERROR TaskSchedulerImpl: Lost executor 11 on 172.31.9.155: Command exited with code 52
+  WARN TaskSetManager: Lost task 0.0 in stage 5.0 (TID 4): java.lang.OutOfMemoryError: Java heap space
+      at java.base/java.nio.HeapByteBuffer.<init>(HeapByteBuffer.java:64)
+      at java.base/java.nio.ByteBuffer.allocate(ByteBuffer.java:363)
+      at org.apache.spark.serializer.SerializerHelper$.serializeToChunkedBuffer(SerializerHelper.scala:42)
+      at org.apache.sedona.common.geometrySerde.SpatialIndexSerde.write(SpatialIndexSerde.java:65)
+      at org.locationtech.jts.index.strtree.IndexSerde.writeSTRTreeNode(IndexSerde.java:108)
+  ```
+  - While Sedona correctly planned `BroadcastIndexJoin`, building and serializing a monolithic STRtree across all **1,033,509 complex MultiPolygons** exhausted the executor's 26 GB heap during Kryo serialization chunk allocation.
+
+### 6.3 Geometric Profiling & Lack of JTS `PreparedGeometry`
+
+To determine why individual spatial join tasks required ~2.8 hours, geometric analysis was conducted on `zone`:
+* **Vertex Distribution:**
+  - Total zones: **1,033,509**
+  - Average vertices per polygon: **328.8 vertices**
+  - Maximum vertices in a single polygon: **345,461 vertices**
+* **Decompilation of Sedona Engine Bytecode:**
+  Inspecting `DynamicIndexLookupJudgement.buildIndex` and `SpatialPredicateEvaluators.ContainsEvaluator`:
+  ```java
+  // In DynamicIndexLookupJudgement:
+  spatialIndex.insert(geom.getEnvelopeInternal(), geom); // Inserts raw Geometry
+  
+  // In ContainsEvaluator:
+  public default boolean eval(Geometry geom1, Geometry geom2) {
+      return geom1.contains(geom2); // Non-prepared raw ray-casting algorithm: O(V)
+  }
+  ```
+  - OSS Sedona **does not construct JTS `PreparedGeometry`** (which creates an edge-indexed interval tree for $O(\log V)$ point tests).
+  - Consequently, each point candidate test performs raw ray-casting against hundreds to thousands of polygon segments ($O(V)$), taking ~2.9 ms per point.
+  - In native C++ engines (SedonaDB / PostGIS using GEOS `PreparedGeometry`), point containment takes ~1 $\mu s$ (**~3,000x faster**).
+
+### 6.4 Additional Mitigation Attempts
+
+1. **Point-Dominant Partitioning (`spark.sedona.join.spatitionside = right`):**
+   - Attempted to partition space dominant on `trip` to subdivide Phoenix into smaller cells.
+   - Result: Only completed **133 out of 774 tasks (17.2%)** in 30 minutes (**TLE**). Because Phoenix point cells became tiny, complex polygons intersected dozens to hundreds of cells, causing a massive polygon replication explosion in memory and disk spill.
+2. **Decoupled Single Spatial Joins for Q11:**
+   - Attempted to execute two separate single spatial joins (`pickup_zone` and `dropoff_zone`) and equi-join on `t_tripkey`.
+   - Result: Because a single spatial join between `trip` and `zone` requires >35 minutes (with stragglers requiring ~2.8 hours), evaluating two sequential spatial joins mathematically requires **>1 hour minimum** (**TLE**).
+
+### 6.5 Final Engine Execution Status Matrix (SF100, 30-Minute Timeout)
+
+| Query | Semantics | Default Run (10-min) | Optimized / Rewritten (30-min) | Final Status |
+| :--- | :--- | :---: | :---: | :---: |
+| **Q1** | Point-in-Polygon Range Count | 12.78s | 12.78s | **PASSED** |
+| **Q2** | Complex County Polygon Filter | TIMEOUT (>600s) | **608.67s** (10.14 min) | **RESCUED** |
+| **Q3** | Spatial Distance Filter + Temporal Agg | 18.23s | 18.23s | **PASSED** |
+| **Q4** | High-Value Trips Bounding Box | 14.15s | 14.15s | **PASSED** |
+| **Q5** | Distance Ring Buffer Filter | 15.62s | 15.62s | **PASSED** |
+| **Q6** | Speed Anomaly Temporal Calculation | 22.41s | 22.41s | **PASSED** |
+| **Q7** | Spatial Cross-Product Count | 48.91s | 48.91s | **PASSED** |
+| **Q8** | Airport Proximity Buffer Aggregation | 82.34s | 82.34s | **PASSED** |
+| **Q9** | Airport Distance Rank + Window | 95.12s | 95.12s | **PASSED** |
+| **Q10** | Zone Trip Aggregation (Left Join) | BNLJ Driver OOM (1024MB) | **TLE (>1800s)** (Inner Join rewrite reaches 82%, stragglers need ~2.8h) | **TLE (>30 min)** |
+| **Q11** | Chained Dual Spatial Join | TIMEOUT (>600s) | **TLE (>1800s)** (Broadcast OOM; Chained & Decoupled joins need >1h) | **TLE (>30 min)** |
+| **Q12** | kNN 5-Nearest Buildings Join | TIMEOUT (>600s) | **571.17s** (9.51 min) | **RESCUED** |
+
