@@ -157,7 +157,27 @@ def run_measured_query(
 
     while proc.poll() is None:
         elapsed = time.perf_counter() - start_time
-        if elapsed > timeout_sec:
+        if elapsed > timeout_sec + 30:
+            # Kill all descendant PIDs (including workers in new setsid() groups) before killing proc
+            for pid in sorted(get_process_tree(proc.pid), reverse=True):
+                try:
+                    os.killpg(os.getpgid(pid), signal.SIGTERM)
+                except Exception:
+                    pass
+                try:
+                    os.kill(pid, signal.SIGTERM)
+                except Exception:
+                    pass
+            time.sleep(1.0)
+            for pid in sorted(get_process_tree(proc.pid), reverse=True):
+                try:
+                    os.killpg(os.getpgid(pid), signal.SIGKILL)
+                except Exception:
+                    pass
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except Exception:
+                    pass
             try:
                 os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
             except Exception:
