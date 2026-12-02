@@ -7,6 +7,7 @@ Evaluates LocationTech GeoMesa 5.4.0 on Apache Spark 3.5.9 cluster
 
 import argparse
 import json
+import statistics
 import logging
 import os
 import signal
@@ -255,9 +256,11 @@ def run_geomesa_query(spark, sql, timeout=600, job_group="geomesa_query"):
 def main():
     parser = argparse.ArgumentParser(description="SpatialBench Runner for GeoMesa on Spark")
     parser.add_argument("--scale-factor", type=int, default=100)
-    parser.add_argument("--iterations", type=int, default=1)
+    parser.add_argument("--warmup", type=int, default=1, help="Warmup runs per query")
+    parser.add_argument("--iterations", type=int, default=5, help="Timed benchmark iterations per query")
     parser.add_argument("--setting", choices=["default", "optimized"], default="default")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--data-dir", default=os.environ.get("BENCHMARK_DATA_DIR", None))
     parser.add_argument("--queries", default="all", help="Comma-separated query names or 'all'")
     parser.add_argument("--output-dir", default="results")
     parser.add_argument("--log-dir", default="logs")
@@ -298,7 +301,10 @@ def main():
     # Register HDFS Parquet tables
     tables = ["building", "customer", "driver", "trip", "vehicle", "zone"]
     for t in tables:
-        path = f"hdfs://master:9000/data/sf{args.scale_factor}/{t}"
+        if args.data_dir:
+            path = os.path.join(args.data_dir, t)
+        else:
+            path = f"hdfs://master:9000/data/sf{args.scale_factor}/{t}"
         df = spark.read.parquet(path)
         df.createOrReplaceTempView(t)
         logging.info(f"Registered table {t} from {path}")
@@ -321,18 +327,26 @@ def main():
         sql = queries[q_name]
         logging.info(f"--- Running {q_name.upper()} ({args.setting}) ---")
 
+        warmup_time = None
         run_times = []
         status = "SUCCESS"
         err_msg = None
 
-        for iteration in range(1, args.iterations + 1):
-            logging.info(f"  Iteration {iteration}/{args.iterations}...")
+        for iteration in range(1 - args.warmup, args.iterations + 1):
+            is_warmup = iteration <= 0
+            if is_warmup:
+                logging.info(f"  Warmup {iteration + args.warmup}/{args.warmup}...")
+            else:
+                logging.info(f"  Iteration {iteration}/{args.iterations}...")
             job_group = f"geomesa_{q_name}_iter_{iteration}"
             res = run_geomesa_query(spark, sql, timeout=args.timeout, job_group=job_group)
 
             if res["success"]:
                 logging.info(f"    Completed in {res['duration']:.3f}s (Rows: {res.get('count')})")
-                run_times.append(res["duration"])
+                if is_warmup:
+                    warmup_time = round(res["duration"], 4)
+                else:
+                    run_times.append(round(res["duration"], 4))
             elif res["timeout"]:
                 logging.warning(f"    TIMEOUT after {args.timeout}s")
                 status = "TIMEOUT"
@@ -351,9 +365,12 @@ def main():
         }
 
         if status == "SUCCESS" and run_times:
+            q_entry["warmup_time"] = warmup_time
+            q_entry["run_times"] = [round(t, 4) for t in run_times]
             for idx, t in enumerate(run_times, 1):
                 q_entry[f"run_{idx}"] = round(t, 4)
             q_entry["mean"] = round(sum(run_times) / len(run_times), 4)
+            q_entry["std_dev"] = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
             q_entry["min"] = round(min(run_times), 4)
             q_entry["max"] = round(max(run_times), 4)
         else:

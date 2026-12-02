@@ -1,0 +1,177 @@
+{
+  "engine": "sedona",
+  "nodes": 64,
+  "protocol": "1 warmup + 5 timed runs",
+  "distributions": {
+    "uniform": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 300.1909,
+        "warmup_time": 272.043,
+        "run_times": [
+          297.8279,
+          275.166,
+          330.397,
+          289.6746,
+          307.8892
+        ],
+        "std_dev": 20.7008,
+        "min": 275.166,
+        "max": 330.397,
+        "row_count": 26
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 181.6378,
+        "warmup_time": 185.389,
+        "run_times": [
+          180.3495,
+          181.7601,
+          181.2286,
+          180.6343,
+          184.2165
+        ],
+        "std_dev": 1.541,
+        "min": 180.3495,
+        "max": 184.2165,
+        "row_count": 1
+      }
+    },
+    "normal": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 105.101,
+        "warmup_time": 173.8187,
+        "run_times": [
+          122.4133,
+          97.1234,
+          125.6326,
+          77.2549,
+          103.0808
+        ],
+        "std_dev": 19.7762,
+        "min": 77.2549,
+        "max": 125.6326,
+        "row_count": 22
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 183.0233,
+        "warmup_time": 182.9275,
+        "run_times": [
+          182.2569,
+          181.2409,
+          181.6892,
+          184.8174,
+          185.1123
+        ],
+        "std_dev": 1.8116,
+        "min": 181.2409,
+        "max": 185.1123,
+        "row_count": 1
+      }
+    },
+    "diagonal": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 665.2179,
+        "warmup_time": 689.4143,
+        "run_times": [
+          772.5376,
+          951.4588,
+          475.5135,
+          743.2427,
+          383.3369
+        ],
+        "std_dev": 231.8318,
+        "min": 383.3369,
+        "max": 951.4588,
+        "row_count": 33
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 189.6537,
+        "warmup_time": 191.0918,
+        "run_times": [
+          192.1559,
+          188.2374,
+          188.5359,
+          188.6797,
+          190.6595
+        ],
+        "std_dev": 1.6939,
+        "min": 188.2374,
+        "max": 192.1559,
+        "row_count": 1
+      }
+    },
+    "sierpinski": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 314.4359,
+        "warmup_time": 251.5755,
+        "run_times": [
+          284.7684,
+          271.5244,
+          276.2168,
+          325.7347,
+          413.9352
+        ],
+        "std_dev": 59.6029,
+        "min": 271.5244,
+        "max": 413.9352,
+        "row_count": 4
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 185.3954,
+        "warmup_time": 184.5627,
+        "run_times": [
+          185.4013,
+          189.6685,
+          184.1446,
+          181.8156,
+          185.9469
+        ],
+        "std_dev": 2.8698,
+        "min": 181.8156,
+        "max": 189.6685,
+        "row_count": 1
+      }
+    },
+    "hierarchicalthomas": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 145.9511,
+        "warmup_time": 171.0767,
+        "run_times": [
+          214.7906,
+          156.4274,
+          96.6373,
+          149.0029,
+          112.8973
+        ],
+        "std_dev": 45.7776,
+        "min": 96.6373,
+        "max": 214.7906,
+        "row_count": 19
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 176.79,
+        "warmup_time": 174.5022,
+        "run_times": [
+          173.9347,
+          187.8608,
+          175.5201,
+          174.7548,
+          171.8798
+        ],
+        "std_dev": 6.336,
+        "min": 171.8798,
+        "max": 187.8608,
+        "row_count": 1
+      }
+    }
+  }
+}

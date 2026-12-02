@@ -1,0 +1,224 @@
+{
+  "benchmark": "SpatialBench",
+  "scale_factor": "100",
+  "engine": "sedona_cluster",
+  "timestamp": "2026-11-30T15:38:46.541907+00:00",
+  "cluster": {
+    "master": "spark://master:7077",
+    "workers": 16,
+    "total_cores": 128,
+    "spark_version": "3.5.9"
+  },
+  "results": [
+    {
+      "query": "q1",
+      "engine": "sedona_cluster",
+      "time_seconds": 3.264,
+      "row_count": 100,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 15.8552,
+      "run_times": [
+        5.6959,
+        3.7992,
+        2.7674,
+        2.0903,
+        1.9655
+      ],
+      "std_dev": 1.542,
+      "min_time": 1.9655,
+      "max_time": 5.6959
+    },
+    {
+      "query": "q2",
+      "engine": "sedona_cluster",
+      "time_seconds": 178.29,
+      "row_count": 1,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 188.4025,
+      "run_times": [
+        166.2359,
+        188.7371,
+        185.2632,
+        172.4613,
+        178.7504
+      ],
+      "std_dev": 9.182,
+      "min_time": 166.2359,
+      "max_time": 188.7371
+    },
+    {
+      "query": "q3",
+      "engine": "sedona_cluster",
+      "time_seconds": 3.066,
+      "row_count": 84,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 4.0111,
+      "run_times": [
+        3.2686,
+        2.9687,
+        3.0186,
+        3.098,
+        2.9777
+      ],
+      "std_dev": 0.124,
+      "min_time": 2.9687,
+      "max_time": 3.2686
+    },
+    {
+      "query": "q4",
+      "engine": "sedona_cluster",
+      "time_seconds": 22.576,
+      "row_count": 614,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 24.6406,
+      "run_times": [
+        22.1734,
+        25.2959,
+        21.081,
+        22.2026,
+        22.1248
+      ],
+      "std_dev": 1.592,
+      "min_time": 21.081,
+      "max_time": 25.2959
+    },
+    {
+      "query": "q5",
+      "engine": "sedona_cluster",
+      "time_seconds": 21.366,
+      "row_count": 100,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 25.4997,
+      "run_times": [
+        22.9782,
+        21.2693,
+        21.0878,
+        20.5681,
+        20.9263
+      ],
+      "std_dev": 0.938,
+      "min_time": 20.5681,
+      "max_time": 22.9782
+    },
+    {
+      "query": "q6",
+      "engine": "sedona_cluster",
+      "time_seconds": 192.848,
+      "row_count": 19,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 181.5219,
+      "run_times": [
+        193.3457,
+        160.8776,
+        191.8926,
+        202.2225,
+        215.9013
+      ],
+      "std_dev": 20.265,
+      "min_time": 160.8776,
+      "max_time": 215.9013
+    },
+    {
+      "query": "q7",
+      "engine": "sedona_cluster",
+      "time_seconds": 3.32,
+      "row_count": 100,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 3.2967,
+      "run_times": [
+        3.1823,
+        3.3283,
+        3.6504,
+        3.2175,
+        3.2229
+      ],
+      "std_dev": 0.192,
+      "min_time": 3.1823,
+      "max_time": 3.6504
+    },
+    {
+      "query": "q8",
+      "engine": "sedona_cluster",
+      "time_seconds": 31.972,
+      "row_count": 100,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 27.1381,
+      "run_times": [
+        29.6404,
+        31.1912,
+        33.6244,
+        33.5824,
+        31.8213
+      ],
+      "std_dev": 1.688,
+      "min_time": 29.6404,
+      "max_time": 33.6244
+    },
+    {
+      "query": "q9",
+      "engine": "sedona_cluster",
+      "time_seconds": 3.017,
+      "row_count": 100,
+      "status": "success",
+      "error_message": null,
+      "warmup_time": 2.9695,
+      "run_times": [
+        3.8427,
+        2.9677,
+        2.7023,
+        2.7093,
+        2.8612
+      ],
+      "std_dev": 0.475,
+      "min_time": 2.7023,
+      "max_time": 3.8427
+    },
+    {
+      "query": "q10",
+      "engine": "sedona_cluster",
+      "time_seconds": null,
+      "row_count": null,
+      "status": "failed",
+      "error_message": "An error occurred while calling o294.collectToPython.\n: org.apache.spark.SparkException: Job aborted due to stage failure: Total size of serialized results of 73 tasks (1052.8 MiB) is bigger than spark.driver.maxResultSize (1024.0 MiB)\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833)\n\tat scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)\n\tat scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)\n\tat scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)\n\tat org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253)\n\tat scala.Option.foreach(Option.scala:407)\n\tat org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025)\n\tat org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)\n\tat org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:995)\n\tat org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)\n\tat org.apache.spark.SparkContext.runJob(SparkContext.scala:2414)\n\tat org.apache.spark.SparkContext.runJob(SparkContext.scala:2433)\n\tat org.apache.spark.SparkContext.runJob(SparkContext.scala:2458)\n\tat org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1049)\n\tat org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)\n\tat org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)\n\tat org.apache.spark.rdd.RDD.withScope(RDD.scala:410)\n\tat org.apache.spark.rdd.RDD.collect(RDD.scala:1048)\n\tat org.apache.spark.sql.execution.SparkPlan.executeCollectIterator(SparkPlan.scala:455)\n\tat org.apache.spark.sql.execution.exchange.BroadcastExchangeExec.$anonfun$relationFuture$1(BroadcastExchangeExec.scala:140)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withThreadLocalCaptured$2(SQLExecution.scala:224)\n\tat org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withThreadLocalCaptured$1(SQLExecution.scala:219)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)\n\tat java.base/java.lang.Thread.run(Thread.java:840)\n",
+      "warmup_time": null,
+      "run_times": [],
+      "std_dev": null,
+      "min_time": null,
+      "max_time": null
+    },
+    {
+      "query": "q11",
+      "engine": "sedona_cluster",
+      "time_seconds": null,
+      "row_count": null,
+      "status": "timeout",
+      "error_message": "Timed out after 1800 seconds",
+      "warmup_time": null,
+      "run_times": [],
+      "std_dev": null,
+      "min_time": null,
+      "max_time": null
+    },
+    {
+      "query": "q12",
+      "engine": "sedona_cluster",
+      "time_seconds": null,
+      "row_count": null,
+      "status": "timeout",
+      "error_message": "Timed out after 1800 seconds",
+      "warmup_time": null,
+      "run_times": [],
+      "std_dev": null,
+      "min_time": null,
+      "max_time": null
+    }
+  ]
+}

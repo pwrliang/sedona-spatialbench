@@ -1,0 +1,172 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-30T01:56:19.640017+00:00",
+  "results": [
+    {
+      "engine": "geopandas",
+      "version": "1.1.2",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-30T01:21:07.172067+00:00",
+      "total_time": 104.09,
+      "results": [
+        {
+          "query": "q1",
+          "time_seconds": 103.894,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 104.24,
+          "run_times": [
+            87.18,
+            112.32,
+            122.31,
+            82.93,
+            114.73
+          ],
+          "std_dev": 17.6523,
+          "min_time": 82.93,
+          "max_time": 122.31
+        },
+        {
+          "query": "q2",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q2 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q3",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q3 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q4",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q4 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q5",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q5 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q6",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q6 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q7",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q7 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q8",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q8 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q9",
+          "time_seconds": 0.198,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.85,
+          "run_times": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.19
+          ],
+          "std_dev": 0.0045,
+          "min_time": 0.19,
+          "max_time": 0.2
+        },
+        {
+          "query": "q10",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q10 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q11",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q11 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q12",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q12 crashed (process exit code: -9)",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        }
+      ]
+    }
+  ]
+}

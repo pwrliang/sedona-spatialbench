@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import statistics
 import logging
 import os
 import subprocess
@@ -58,9 +59,11 @@ def run_clickhouse_query(sql, timeout=600, port=9010, extra_settings=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--nodes', type=int, required=True, choices=[1, 2, 4, 8, 16])
+    parser.add_argument('--nodes', type=int, required=True, choices=[1, 2, 4, 8, 16, 32, 64])
     parser.add_argument('--queries', default='q1,q2,q3,q5,q7')
     parser.add_argument('--timeout', type=int, default=600)
+    parser.add_argument('--warmup', type=int, default=1)
+    parser.add_argument('--runs', type=int, default=5)
     parser.add_argument('--output-dir', default='/home/ubuntu/results')
     args = parser.parse_args()
 
@@ -97,23 +100,46 @@ def main():
     for q_name in target_queries:
         sql = all_queries[q_name].strip().rstrip(';') + ';'
         logging.info(f'--- Running {q_name.upper()} on {args.nodes} nodes ---')
-        res = run_clickhouse_query(sql, timeout=args.timeout, extra_settings=extra_settings)
         entry = {'query': q_name, 'nodes': args.nodes}
-        if res['success']:
-            logging.info(f'  SUCCESS: {res["duration"]:.3f}s')
-            entry['status'] = 'SUCCESS'
-            entry['mean'] = round(res['duration'], 4)
-            entry['run_1'] = round(res['duration'], 4)
-        elif res['timeout']:
-            logging.warning(f'  TIMEOUT after {args.timeout}s')
-            entry['status'] = 'TIMEOUT'
-            entry['mean'] = None
-            entry['error'] = res['error']
+        warmup_time = None
+        run_times = []
+        status = 'SUCCESS'
+        err_msg = None
+        for r_idx in range(-args.warmup, args.runs):
+            is_warmup = r_idx < 0
+            res = run_clickhouse_query(sql, timeout=args.timeout, extra_settings=extra_settings)
+            if res['success']:
+                dur = round(res['duration'], 4)
+                if is_warmup:
+                    warmup_time = dur
+                else:
+                    run_times.append(dur)
+                lbl = 'Warmup' if is_warmup else f'Run {r_idx + 1}/{args.runs}'
+                logging.info(f'  {lbl}: {dur:.3f}s')
+            elif res['timeout']:
+                logging.warning(f'  TIMEOUT after {args.timeout}s')
+                status = 'TIMEOUT'
+                err_msg = res['error']
+                break
+            else:
+                logging.error(f'  FAILED: {res["error"]}')
+                status = 'FAILED'
+                err_msg = res['error']
+                break
+        entry['status'] = status
+        entry['warmup_time'] = warmup_time
+        entry['run_times'] = run_times
+        if status == 'SUCCESS' and run_times:
+            for idx, t in enumerate(run_times, 1):
+                entry[f'run_{idx}'] = t
+            entry['mean'] = round(sum(run_times) / len(run_times), 4)
+            entry['std_dev'] = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
+            entry['min'] = min(run_times)
+            entry['max'] = max(run_times)
         else:
-            logging.error(f'  FAILED: {res["error"]}')
-            entry['status'] = 'FAILED'
             entry['mean'] = None
-            entry['error'] = res['error']
+            entry['std_dev'] = None
+            entry['error'] = err_msg
         results.append(entry)
 
     with open(result_file, 'w') as f:

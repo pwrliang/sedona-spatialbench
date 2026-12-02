@@ -4,12 +4,13 @@
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BENCHMARK_DIR="$(cd "$SCRIPT_DIR/../benchmark" && pwd)"
+BENCHMARK_DIR="$(cd "$SCRIPT_DIR/../../benchmark" && pwd)"
 source "$SCRIPT_DIR/config.env"
 
 SF="10"
 ENGINES="$DEFAULT_ENGINES"
 QUERIES="$DEFAULT_QUERIES"
+WARMUP="${DEFAULT_WARMUP:-1}"
 RUNS="$DEFAULT_RUNS"
 TIMEOUT="${DEFAULT_TIMEOUT:-1800}"
 MAX_TIMEOUT="${MAX_TIMEOUT:-1800}"
@@ -27,6 +28,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         --queries)
             QUERIES="$2"
+            shift 2
+            ;;
+        --warmup)
+            WARMUP="$2"
             shift 2
             ;;
         --runs)
@@ -133,9 +138,11 @@ for engine in "${ENGINE_ARRAY[@]}"; do
         --data-dir "$DATA_DIR" \
         --engines "$engine" \
         --queries "$QUERIES" \
+        --warmup "$WARMUP" \
         --runs "$RUNS" \
         --timeout "$TIMEOUT" \
         --scale-factor "$SF" \
+        --mode "$MODE" \
         --output "$OUTPUT_FILE" 2>&1 | tee "$LOG_FILE"
     status=$?
     set -e
@@ -152,7 +159,7 @@ echo "=========================================================="
 echo " Summarizing and Plotting Benchmark Results"
 echo "=========================================================="
 
-$PYTHON_EXEC "$SCRIPT_DIR/summarize_and_plot.py" \
+$PYTHON_EXEC "$SCRIPT_DIR/../visualization/summarize_and_plot.py" \
     --results-dir "$SCRIPT_DIR/$RESULTS_DIR" \
     --output-dir "$SCRIPT_DIR/$PLOTS_DIR" \
     --sf "$SF" \

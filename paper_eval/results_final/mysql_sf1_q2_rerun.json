@@ -1,0 +1,22 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-06T00:53:42.334825+00:00",
+  "engine": "mysql",
+  "scale_factor": 1.0,
+  "total_time": 1800.23,
+  "results": [
+    {
+      "query": "q2",
+      "engine": "mysql",
+      "time_seconds": null,
+      "row_count": null,
+      "status": "timeout",
+      "error_message": "Query timed out after 1800 seconds",
+      "run_times": [],
+      "std_dev": null,
+      "min_time": null,
+      "max_time": null
+    }
+  ]
+}

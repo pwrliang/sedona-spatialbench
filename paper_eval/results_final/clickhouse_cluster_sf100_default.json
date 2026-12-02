@@ -1,0 +1,161 @@
+[
+  {
+    "query": "q1",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 10.666,
+    "run_times": [
+      10.43,
+      11.152,
+      10.836,
+      10.648,
+      10.684
+    ],
+    "run_1": 10.43,
+    "run_2": 11.152,
+    "run_3": 10.836,
+    "run_4": 10.648,
+    "run_5": 10.684,
+    "mean": 10.75,
+    "std_dev": 0.2675,
+    "min": 10.43,
+    "max": 11.152
+  },
+  {
+    "query": "q2",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 11.125,
+    "run_times": [
+      9.69,
+      10.949,
+      9.809,
+      9.594,
+      11.02
+    ],
+    "run_1": 9.69,
+    "run_2": 10.949,
+    "run_3": 9.809,
+    "run_4": 9.594,
+    "run_5": 11.02,
+    "mean": 10.2124,
+    "std_dev": 0.7094,
+    "min": 9.594,
+    "max": 11.02
+  },
+  {
+    "query": "q3",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 15.089,
+    "run_times": [
+      15.628,
+      15.661,
+      15.558,
+      15.031,
+      15.239
+    ],
+    "run_1": 15.628,
+    "run_2": 15.661,
+    "run_3": 15.558,
+    "run_4": 15.031,
+    "run_5": 15.239,
+    "mean": 15.4234,
+    "std_dev": 0.2759,
+    "min": 15.031,
+    "max": 15.661
+  },
+  {
+    "query": "q4",
+    "status": "FAILED",
+    "iterations": 5,
+    "mean": null,
+    "error": "1184.749\nReceived exception from server (version 26.10.3):\nCode: 241. DB::Exception: Received from localhost:9010. DB::Exception: (total) memory limit exceeded: would use 25.28 GiB (attempt to allocate chunk of 128.00 MiB), current RSS: 25.41 GiB, maximum: 25.48 GiB. OvercommitTracker decision: Query was selected to stop by OvercommitTracker. Untracked memory across all threads: -13.94 MiB: While executing JoiningTransform. (MEMORY_LIMIT_EXCEEDED)\n(query: -- Q4 (ClickHouse): Zone distribution of top 1000 trips by tip amount\nSELECT z.z_zonekey, z.z_name, COUNT(*) AS trip_count\nFROM (SELECT z_zonekey, z_name, readWKB(z_boundary) AS boundary FROM zone) z\nJOIN (\n    SELECT readWKB(t_pickuploc) AS pt\n    FROM trip\n    ORDER BY t_tip DESC, t_tripkey ASC\n    LIMIT 1000\n) top_trips ON geometryIntersectCartesian(top_trips.pt, z.boundary)\nGROUP BY z.z_zonekey, z.z_name\nORDER BY trip_count DESC, z.z_zonekey ASC;)"
+  },
+  {
+    "query": "q5",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 289.157,
+    "run_times": [
+      292.874,
+      287.784,
+      290.84,
+      292.419,
+      300.704
+    ],
+    "run_1": 292.874,
+    "run_2": 287.784,
+    "run_3": 290.84,
+    "run_4": 292.419,
+    "run_5": 300.704,
+    "mean": 292.9242,
+    "std_dev": 4.7841,
+    "min": 287.784,
+    "max": 300.704
+  },
+  {
+    "query": "q6",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q7",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 18.735,
+    "run_times": [
+      18.299,
+      18.963,
+      18.318,
+      18.231,
+      18.87
+    ],
+    "run_1": 18.299,
+    "run_2": 18.963,
+    "run_3": 18.318,
+    "run_4": 18.231,
+    "run_5": 18.87,
+    "mean": 18.5362,
+    "std_dev": 0.3502,
+    "min": 18.231,
+    "max": 18.963
+  },
+  {
+    "query": "q8",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q9",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q10",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q11",
+    "status": "FAILED",
+    "iterations": 5,
+    "mean": null,
+    "error": "6.170\nReceived exception from server (version 26.10.3):\nCode: 32. DB::Exception: Received from localhost:9010. DB::Exception: Attempt to read after eof: while receiving packet from worker-03:9010, 172.31.6.176, local address: 172.31.15.123:60772: While executing Remote. (ATTEMPT_TO_READ_AFTER_EOF)\n(query: -- Q11 (ClickHouse): Count trips that cross between different zones\nSELECT COUNT(*) AS cross_zone_trip_count\nFROM trip t\nJOIN zone pickup_zone ON geometryIntersectCartesian(readWKB(t.t_pickuploc), readWKB(pickup_zone.z_boundary))\nJOIN zone dropoff_zone ON geometryIntersectCartesian(readWKB(t.t_dropoffloc), readWKB(dropoff_zone.z_boundary))\nWHERE pickup_zone.z_zonekey != dropoff_zone.z_zonekey;)"
+  },
+  {
+    "query": "q12",
+    "status": "FAILED",
+    "iterations": 5,
+    "mean": null,
+    "error": "172.037\nReceived exception from server (version 26.10.3):\nCode: 241. DB::Exception: Received from localhost:9010. DB::Exception: (total) memory limit exceeded: would use 25.64 GiB (attempt to allocate chunk of 7.48 MiB), current RSS: 25.63 GiB, maximum: 25.64 GiB. OvercommitTracker decision: Query was selected to stop by OvercommitTracker. Untracked memory across all threads: -16.74 MiB: while executing 'FUNCTION polygonsDistanceCartesian(__table4.boundary :: 2, array(array(__table2.pt)) :: 1) -> polygonsDistanceCartesian(__table4.boundary, array(array(__table2.pt))) Float64 : 3'. (MEMORY_LIMIT_EXCEEDED)\n(query: -- Q12 (ClickHouse): Nearest buildings to trip pickups (KNN join)\nWITH trip_sampled AS (\n   SELECT t_tripkey, readWKBPoint(t_pickuploc) AS pt\n   FROM trip\n),\nbuildings AS (\n   SELECT b_buildingkey, readWKBPolygon(b_boundary) AS boundary\n   FROM building\n)\nSELECT\n   ranked.t_tripkey,\n   AVG(ranked.dist) AS avg_distance_to_5_nearest\nFROM (\n   SELECT\n       t.t_tripkey,\n       polygonsDistanceCartesian(b.boundary, [[t.pt]]) AS dist,\n       row_number() OVER (PARTITION BY t.t_tripkey ORDER BY dist ASC) AS rn\n   FROM trip_sampled t\n   CROSS JOIN buildings b\n) ranked\nWHERE rn <= 5\nGROUP BY t_tripkey\nORDER BY avg_distance_to_5_nearest DESC, t_tripkey ASC\nLIMIT 100;)"
+  }
+]

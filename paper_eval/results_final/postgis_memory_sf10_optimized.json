@@ -1,0 +1,35 @@
+{
+  "engine": "postgis",
+  "scale_factor": 10.0,
+  "mode": "optimized",
+  "timestamp": "2026-11-20T04:30:54.314537+00:00",
+  "parquet_size_gib": 3.59,
+  "results": [
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 15.51,
+      "peak_rss_mib": 1675.69,
+      "peak_rss_gib": 1.636,
+      "peak_vmpeak_gib": 248.154,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 108695,
+      "error_message": null,
+      "memory_amplification": 0.46
+    },
+    {
+      "query": "q12",
+      "status": "success",
+      "running_time_s": 1539.35,
+      "peak_rss_mib": 1519.29,
+      "peak_rss_gib": 1.484,
+      "peak_vmpeak_gib": 248.001,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 99016,
+      "error_message": null,
+      "memory_amplification": 0.41
+    }
+  ]
+}

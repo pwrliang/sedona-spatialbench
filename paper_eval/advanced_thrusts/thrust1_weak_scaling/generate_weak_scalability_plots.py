@@ -1,101 +1,85 @@
 #!/usr/bin/env python3
 """
-Generate Weak Scalability Plots for Sedona SpatialBench (PVLDB 2027).
-Plots:
-1. Query Runtime vs Number of Nodes (Log-Linear) - Ideal is horizontal line
-2. Weak Scaling Efficiency (%) vs Number of Nodes - Ideal is 100%
+Generate Figure 7: Distributed Weak Scalability of Apache Sedona and Trino
+across 1 to 64 Worker Nodes (Constant SF = 6.25 / Node, 37.5M to 2.4B Records).
+2x3 Multi-panel layout matching Figure 6.
 """
-
 import json
 import os
 from pathlib import Path
 import matplotlib.pyplot as plt
-import numpy as np
 
-RESULTS_DIR = Path("paper_eval/results")
-PLOTS_DIR = Path("paper_eval/plots")
-PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+base_dir = Path(__file__).resolve().parent.parent
+results_dir = base_dir / "results"
+if not results_dir.exists():
+    results_dir = base_dir / "paper_eval" / "results"
 
-def plot_weak_scaling():
-    sedona_file = RESULTS_DIR / "weak_scalability_sedona.json"
-    if not sedona_file.exists():
-        print("Waiting for weak_scalability_sedona.json...")
-        return
+figures_dir = base_dir / "figures"
+if not figures_dir.exists():
+    figures_dir = base_dir / "plots"
+figures_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(sedona_file) as f:
-        data = json.load(f)
+with open(results_dir / "weak_scalability_sedona_64n.json") as f:
+    sedona_data = json.load(f)["results"]
 
-    nodes = [int(n) for n in data.keys()]
-    nodes.sort()
+with open(results_dir / "weak_scalability_trino_64n.json") as f:
+    trino_data = json.load(f)["results"]
 
-    queries = list(data[str(nodes[0])].keys())
+nodes = [1, 2, 4, 8, 16, 32, 64]
+queries = [
+    ("q1", "(a) Q1: Proximity"),
+    ("q3", "(b) Q3: BBox Aggr"),
+    ("q4", "(c) Q4: High-Value"),
+    ("q5", "(d) Q5: Convex Hull"),
+    ("q6", "(e) Q6: Zone Join"),
+    ("q7", "(f) Q7: Detour")
+]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5), dpi=300)
+plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
+fig, axes = plt.subplots(2, 3, figsize=(3.35, 1.85), sharey=True)
 
-    colors = {
-        "q1": "#e41a1c", # Red
-        "q3": "#377eb8", # Blue
-        "q4": "#4daf4a", # Green
-        "q5": "#984ea3", # Purple
-        "q6": "#ff7f00", # Orange
-        "q7": "#a65628", # Brown
-    }
-    markers = {
-        "q1": "o", "q3": "s", "q4": "^", "q5": "v", "q6": "D", "q7": "P"
-    }
+all_handles = {}
 
-    # 1. Runtime vs Nodes
-    for q in queries:
-        times = [data[str(n)][q] for n in nodes if data[str(n)][q] is not None]
-        valid_nodes = [n for n in nodes if data[str(n)][q] is not None]
-        if times:
-            ax1.plot(valid_nodes, times, marker=markers.get(q, "o"), color=colors.get(q, "black"),
-                     linewidth=2.2, markersize=7, label=f"Query {q.upper()}")
+for ax, (q, title) in zip(axes.flatten(), queries):
+    sedona_y = [sedona_data[str(n)][q] for n in nodes]
+    trino_y = [
+        trino_data[str(n)][q] if isinstance(trino_data[str(n)][q], (int, float))
+        else trino_data[str(n)][q]["time_seconds"]
+        for n in nodes
+    ]
 
-    ax1.set_xscale("log", base=2)
-    ax1.set_xticks(nodes)
-    ax1.get_xaxis().set_major_formatter(plt.ScalarFormatter())
-    ax1.set_xlabel("Worker Node Count (N)", fontsize=11, fontweight="bold")
-    ax1.set_ylabel("Query Execution Latency (Seconds)", fontsize=11, fontweight="bold")
-    ax1.set_title("(a) Weak Scaling Runtimes (Constant SF=6.25/node)", fontsize=12, fontweight="bold")
-    ax1.grid(True, which="both", linestyle=":", alpha=0.6)
-    ax1.legend(fontsize=9, loc="upper left")
+    l1, = ax.plot(range(len(nodes)), sedona_y, marker="o", color="#1f77b4",
+                  linewidth=1.0, markersize=2.6, label="Apache Sedona")
+    l2, = ax.plot(range(len(nodes)), trino_y, marker="s", color="#2ca02c",
+                  linewidth=1.0, markersize=2.6, label="Trino")
+    all_handles["Apache Sedona"] = l1
+    all_handles["Trino"] = l2
 
-    # 2. Weak Scaling Efficiency E_weak = (T_1 / T_N) * 100%
-    for q in queries:
-        t1 = data[str(nodes[0])][q]
-        if t1 is not None and t1 > 0:
-            effs = []
-            valid_nodes = []
-            for n in nodes:
-                tn = data[str(n)][q]
-                if tn is not None and tn > 0:
-                    eff = (t1 / tn) * 100.0
-                    effs.append(eff)
-                    valid_nodes.append(n)
-            ax2.plot(valid_nodes, effs, marker=markers.get(q, "o"), color=colors.get(q, "black"),
-                     linewidth=2.2, markersize=7, label=f"Query {q.upper()}")
+    ax.set_yscale("log")
+    ax.set_ylim(2.0, 600)
+    ax.set_yticks([5, 20, 100, 500])
+    ax.set_yticklabels(["5s", "20s", "100s", "500s"], fontsize=5.0)
+    ax.set_xticks(range(len(nodes)))
+    ax.set_xticklabels([str(n) for n in nodes], fontsize=4.8, fontweight="bold")
+    ax.set_title(title, fontsize=5.5, fontweight="bold", pad=1.5)
+    ax.grid(True, linestyle="--", alpha=0.5)
 
-    # Ideal 100% line
-    ax2.axhline(100, color="gray", linestyle="--", linewidth=1.8, label="Ideal (100% Linear)")
+for ax in axes[1, :]:
+    ax.set_xlabel("Nodes (N)", fontsize=5.4, fontweight="bold", labelpad=1)
 
-    ax2.set_xscale("log", base=2)
-    ax2.set_xticks(nodes)
-    ax2.get_xaxis().set_major_formatter(plt.ScalarFormatter())
-    ax2.set_ylim(0, 125)
-    ax2.set_xlabel("Worker Node Count (N)", fontsize=11, fontweight="bold")
-    ax2.set_ylabel("Weak Scaling Efficiency (%)", fontsize=11, fontweight="bold")
-    ax2.set_title("(b) Weak Scaling Efficiency E_weak", fontsize=12, fontweight="bold")
-    ax2.grid(True, which="both", linestyle=":", alpha=0.6)
-    ax2.legend(fontsize=9, loc="lower left")
+axes[0, 0].set_ylabel("Time (s, log)", fontsize=5.4, fontweight="bold", labelpad=1)
+axes[1, 0].set_ylabel("Time (s, log)", fontsize=5.4, fontweight="bold", labelpad=1)
 
-    plt.tight_layout()
-    png_path = PLOTS_DIR / "weak_scalability.png"
-    pdf_path = PLOTS_DIR / "weak_scalability.pdf"
-    plt.savefig(png_path)
-    plt.savefig(pdf_path)
-    plt.close()
-    print(f"Saved Weak Scalability plots to {png_path} and {pdf_path}")
+fig.legend([all_handles["Apache Sedona"], all_handles["Trino"]], ["Apache Sedona", "Trino"],
+           loc="upper center", bbox_to_anchor=(0.5, 1.05), ncol=2,
+           fontsize=5.8, frameon=True, handletextpad=0.2, columnspacing=1.0)
 
-if __name__ == "__main__":
-    plot_weak_scaling()
+plt.tight_layout(rect=[0, 0, 1, 0.94], pad=0.18, w_pad=0.25, h_pad=0.35)
+
+pdf_path = figures_dir / "weak_scalability.pdf"
+png_path = figures_dir / "weak_scalability.png"
+
+plt.savefig(pdf_path, bbox_inches="tight")
+plt.savefig(png_path, dpi=300, bbox_inches="tight")
+plt.close()
+print(f"Saved {pdf_path} and {png_path} successfully!")

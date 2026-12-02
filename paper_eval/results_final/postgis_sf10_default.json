@@ -1,0 +1,220 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-29T15:41:40.648707+00:00",
+  "results": [
+    {
+      "engine": "postgis",
+      "version": "3.0.0",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-29T12:44:14.244007+00:00",
+      "total_time": 3155.33,
+      "results": [
+        {
+          "query": "q1",
+          "time_seconds": 265.274,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 265.32,
+          "run_times": [
+            265.27,
+            265.27,
+            265.27,
+            265.27,
+            265.29
+          ],
+          "std_dev": 0.0089,
+          "min_time": 265.27,
+          "max_time": 265.29
+        },
+        {
+          "query": "q2",
+          "time_seconds": 268.026,
+          "row_count": 1,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 268.5,
+          "run_times": [
+            268.02,
+            268.02,
+            268.03,
+            268.03,
+            268.03
+          ],
+          "std_dev": 0.0055,
+          "min_time": 268.02,
+          "max_time": 268.03
+        },
+        {
+          "query": "q3",
+          "time_seconds": 265.26,
+          "row_count": 79,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 265.26,
+          "run_times": [
+            265.26,
+            265.26,
+            265.26,
+            265.26,
+            265.26
+          ],
+          "std_dev": 0.0,
+          "min_time": 265.26,
+          "max_time": 265.26
+        },
+        {
+          "query": "q4",
+          "time_seconds": 4.084,
+          "row_count": 243,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 4.27,
+          "run_times": [
+            4.08,
+            4.08,
+            4.08,
+            4.1,
+            4.08
+          ],
+          "std_dev": 0.0089,
+          "min_time": 4.08,
+          "max_time": 4.1
+        },
+        {
+          "query": "q5",
+          "time_seconds": 343.28,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 343.36,
+          "run_times": [
+            343.23,
+            343.28,
+            343.3,
+            343.3,
+            343.29
+          ],
+          "std_dev": 0.0292,
+          "min_time": 343.23,
+          "max_time": 343.3
+        },
+        {
+          "query": "q6",
+          "time_seconds": 268.49,
+          "row_count": 3,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 268.51,
+          "run_times": [
+            268.49,
+            268.49,
+            268.49,
+            268.49,
+            268.49
+          ],
+          "std_dev": 0.0,
+          "min_time": 268.49,
+          "max_time": 268.49
+        },
+        {
+          "query": "q7",
+          "time_seconds": 4.736,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 4.84,
+          "run_times": [
+            4.73,
+            4.73,
+            4.73,
+            4.74,
+            4.75
+          ],
+          "std_dev": 0.0089,
+          "min_time": 4.73,
+          "max_time": 4.75
+        },
+        {
+          "query": "q8",
+          "time_seconds": 337.77,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 337.67,
+          "run_times": [
+            337.55,
+            337.68,
+            337.74,
+            337.69,
+            338.19
+          ],
+          "std_dev": 0.2451,
+          "min_time": 337.55,
+          "max_time": 338.19
+        },
+        {
+          "query": "q9",
+          "time_seconds": 0.85,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.87,
+          "run_times": [
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85
+          ],
+          "std_dev": 0.0,
+          "min_time": 0.85,
+          "max_time": 0.85
+        },
+        {
+          "query": "q10",
+          "time_seconds": 1397.556,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1438.5,
+          "run_times": [
+            1398.8,
+            1399.56,
+            1389.41,
+            1400.77,
+            1399.24
+          ],
+          "std_dev": 4.6121,
+          "min_time": 1389.41,
+          "max_time": 1400.77
+        },
+        {
+          "query": "q11",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q11 exceeded 30-minute time limit (index overhead: 528.67s, run timeout: 1271s) and was killed",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q12",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q12 exceeded 30-minute time limit (index overhead: 265.51s, run timeout: 1534s) and was killed",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        }
+      ]
+    }
+  ]
+}

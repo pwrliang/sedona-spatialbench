@@ -1,0 +1,190 @@
+[
+  {
+    "query": "q1",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 3.795,
+    "std_dev": 2.691,
+    "warmup_time": 15.5393,
+    "run_times": [
+      8.2753,
+      4.3786,
+      2.1773,
+      2.1068,
+      2.0365
+    ],
+    "effective_time": 3.795,
+    "error": null
+  },
+  {
+    "query": "q2",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 185.259,
+    "std_dev": 8.227,
+    "warmup_time": 180.2197,
+    "run_times": [
+      188.9606,
+      175.7917,
+      179.8974,
+      184.6269,
+      197.0183
+    ],
+    "effective_time": 185.259,
+    "error": null
+  },
+  {
+    "query": "q3",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 3.101,
+    "std_dev": 0.121,
+    "warmup_time": 4.0632,
+    "run_times": [
+      3.1239,
+      3.1444,
+      3.2478,
+      3.0692,
+      2.9187
+    ],
+    "effective_time": 3.101,
+    "error": null
+  },
+  {
+    "query": "q4",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 21.176,
+    "std_dev": 0.624,
+    "warmup_time": 26.7903,
+    "run_times": [
+      21.226,
+      20.097,
+      21.6048,
+      21.5901,
+      21.36
+    ],
+    "effective_time": 21.176,
+    "error": null
+  },
+  {
+    "query": "q5",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 12.147,
+    "std_dev": 0.379,
+    "warmup_time": 18.7441,
+    "run_times": [
+      12.8195,
+      12.0575,
+      11.9729,
+      11.9396,
+      11.9432
+    ],
+    "effective_time": 12.147,
+    "error": null
+  },
+  {
+    "query": "q6",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 214.611,
+    "std_dev": 8.889,
+    "warmup_time": 212.3419,
+    "run_times": [
+      228.1617,
+      204.9469,
+      218.0698,
+      211.1683,
+      210.7093
+    ],
+    "effective_time": 214.611,
+    "error": null
+  },
+  {
+    "query": "q7",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 3.422,
+    "std_dev": 0.136,
+    "warmup_time": 3.2456,
+    "run_times": [
+      3.4251,
+      3.6036,
+      3.491,
+      3.3366,
+      3.2516
+    ],
+    "effective_time": 3.422,
+    "error": null
+  },
+  {
+    "query": "q8",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 29.929,
+    "std_dev": 3.812,
+    "warmup_time": 37.6417,
+    "run_times": [
+      28.059,
+      26.884,
+      28.757,
+      36.5392,
+      29.4045
+    ],
+    "effective_time": 29.929,
+    "error": null
+  },
+  {
+    "query": "q9",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 3.419,
+    "std_dev": 0.289,
+    "warmup_time": 3.1951,
+    "run_times": [
+      3.8789,
+      3.0764,
+      3.3997,
+      3.3476,
+      3.3944
+    ],
+    "effective_time": 3.419,
+    "error": null
+  },
+  {
+    "query": "q10",
+    "nodes": 64,
+    "status": "FAILED",
+    "mean": null,
+    "std_dev": null,
+    "effective_time": 1800.0,
+    "error": "OutOfMemoryError"
+  },
+  {
+    "query": "q11",
+    "nodes": 64,
+    "status": "TIMEOUT",
+    "mean": null,
+    "std_dev": null,
+    "effective_time": 1800.0,
+    "error": "Timeout after 1800s"
+  },
+  {
+    "query": "q12",
+    "nodes": 64,
+    "status": "SUCCESS",
+    "mean": 526.009,
+    "std_dev": 18.706,
+    "warmup_time": 575.8886,
+    "run_times": [
+      522.8552,
+      515.6752,
+      509.9508,
+      557.9373,
+      523.6245
+    ],
+    "effective_time": 526.009,
+    "error": null
+  }
+]

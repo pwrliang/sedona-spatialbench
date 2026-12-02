@@ -1,0 +1,161 @@
+[
+  {
+    "query": "q1",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 11.906,
+    "run_times": [
+      11.478,
+      11.031,
+      10.809,
+      11.042,
+      10.978
+    ],
+    "run_1": 11.478,
+    "run_2": 11.031,
+    "run_3": 10.809,
+    "run_4": 11.042,
+    "run_5": 10.978,
+    "mean": 11.0676,
+    "std_dev": 0.2477,
+    "min": 10.809,
+    "max": 11.478
+  },
+  {
+    "query": "q2",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 11.572,
+    "run_times": [
+      9.435,
+      10.976,
+      10.436,
+      9.801,
+      10.821
+    ],
+    "run_1": 9.435,
+    "run_2": 10.976,
+    "run_3": 10.436,
+    "run_4": 9.801,
+    "run_5": 10.821,
+    "mean": 10.2938,
+    "std_dev": 0.6603,
+    "min": 9.435,
+    "max": 10.976
+  },
+  {
+    "query": "q3",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 15.142,
+    "run_times": [
+      15.713,
+      15.396,
+      15.346,
+      15.418,
+      15.72
+    ],
+    "run_1": 15.713,
+    "run_2": 15.396,
+    "run_3": 15.346,
+    "run_4": 15.418,
+    "run_5": 15.72,
+    "mean": 15.5186,
+    "std_dev": 0.1825,
+    "min": 15.346,
+    "max": 15.72
+  },
+  {
+    "query": "q4",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q5",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 293.231,
+    "run_times": [
+      292.689,
+      294.514,
+      295.631,
+      295.925,
+      295.23
+    ],
+    "run_1": 292.689,
+    "run_2": 294.514,
+    "run_3": 295.631,
+    "run_4": 295.925,
+    "run_5": 295.23,
+    "mean": 294.7978,
+    "std_dev": 1.2922,
+    "min": 292.689,
+    "max": 295.925
+  },
+  {
+    "query": "q6",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q7",
+    "status": "SUCCESS",
+    "iterations": 5,
+    "warmup_time": 19.413,
+    "run_times": [
+      19.534,
+      19.555,
+      19.475,
+      19.338,
+      19.125
+    ],
+    "run_1": 19.534,
+    "run_2": 19.555,
+    "run_3": 19.475,
+    "run_4": 19.338,
+    "run_5": 19.125,
+    "mean": 19.4054,
+    "std_dev": 0.1781,
+    "min": 19.125,
+    "max": 19.555
+  },
+  {
+    "query": "q8",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q9",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q10",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q11",
+    "status": "TIMEOUT",
+    "iterations": 5,
+    "mean": null,
+    "error": "Query timed out after 1800 seconds"
+  },
+  {
+    "query": "q12",
+    "status": "FAILED",
+    "iterations": 5,
+    "mean": null,
+    "error": "0.001\n0.000\n0.000\n0.000\n0.000\n0.000\n174.238\nReceived exception from server (version 26.10.3):\nCode: 241. DB::Exception: Received from localhost:9010. DB::Exception: (total) memory limit exceeded: would use 25.57 GiB (attempt to allocate chunk of 6.00 MiB), current RSS: 25.57 GiB, maximum: 25.57 GiB. OvercommitTracker decision: Query was selected to stop by OvercommitTracker. Untracked memory across all threads: -9.20 MiB: While executing JoiningTransform. (MEMORY_LIMIT_EXCEEDED)\n(query: -- Q12 (ClickHouse): Nearest buildings to trip pickups (KNN join)\nWITH trip_sampled AS (\n   SELECT t_tripkey, readWKBPoint(t_pickuploc) AS pt\n   FROM trip\n),\nbuildings AS (\n   SELECT b_buildingkey, readWKBPolygon(b_boundary) AS boundary\n   FROM building\n)\nSELECT\n   ranked.t_tripkey,\n   AVG(ranked.dist) AS avg_distance_to_5_nearest\nFROM (\n   SELECT\n       t.t_tripkey,\n       polygonsDistanceCartesian(b.boundary, [[t.pt]]) AS dist,\n       row_number() OVER (PARTITION BY t.t_tripkey ORDER BY dist ASC) AS rn\n   FROM trip_sampled t\n   CROSS JOIN buildings b\n) ranked\nWHERE rn <= 5\nGROUP BY t_tripkey\nORDER BY avg_distance_to_5_nearest DESC, t_tripkey ASC\nLIMIT 100;)"
+  }
+]

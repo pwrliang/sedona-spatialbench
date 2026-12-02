@@ -1,0 +1,166 @@
+{
+  "trino": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 2.7427,
+      "warmup_time": 12.0408,
+      "run_times": [
+        3.311,
+        2.9292,
+        2.5451,
+        2.4403,
+        2.488
+      ],
+      "std_dev": 0.3719,
+      "min": 2.4403,
+      "max": 3.311,
+      "row_count": 100
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 4.2223,
+      "warmup_time": 5.474,
+      "run_times": [
+        4.6647,
+        4.1076,
+        4.1348,
+        4.0687,
+        4.1358
+      ],
+      "std_dev": 0.2488,
+      "min": 4.0687,
+      "max": 4.6647,
+      "row_count": 84
+    },
+    "q4": {
+      "status": "SUCCESS",
+      "time_seconds": 23.1222,
+      "warmup_time": 24.4444,
+      "run_times": [
+        22.8651,
+        22.2729,
+        22.2988,
+        26.3767,
+        21.7977
+      ],
+      "std_dev": 1.8582,
+      "min": 21.7977,
+      "max": 26.3767,
+      "row_count": 614
+    },
+    "q5": {
+      "status": "SUCCESS",
+      "time_seconds": 8.5094,
+      "warmup_time": 13.1906,
+      "run_times": [
+        8.8467,
+        8.6077,
+        8.506,
+        8.2602,
+        8.3263
+      ],
+      "std_dev": 0.234,
+      "min": 8.2602,
+      "max": 8.8467,
+      "row_count": 100
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 3.6783,
+      "warmup_time": 4.207,
+      "run_times": [
+        3.8559,
+        3.518,
+        3.6153,
+        3.8025,
+        3.6
+      ],
+      "std_dev": 0.1438,
+      "min": 3.518,
+      "max": 3.8559,
+      "row_count": 100
+    },
+    "q8": {
+      "status": "SUCCESS",
+      "time_seconds": 79.2596,
+      "warmup_time": 90.3204,
+      "run_times": [
+        78.3754,
+        80.6522,
+        80.577,
+        78.3012,
+        78.3923
+      ],
+      "std_dev": 1.2377,
+      "min": 78.3012,
+      "max": 80.6522,
+      "row_count": 100
+    },
+    "q9": {
+      "status": "SUCCESS",
+      "time_seconds": 3.7567,
+      "warmup_time": 4.0646,
+      "run_times": [
+        4.159,
+        3.7044,
+        3.681,
+        3.6283,
+        3.6107
+      ],
+      "std_dev": 0.2281,
+      "min": 3.6107,
+      "max": 4.159,
+      "row_count": 100
+    }
+  },
+  "geomesa": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 3.2654,
+      "warmup_time": 10.3287,
+      "run_times": [
+        3.3561,
+        3.2254,
+        3.4138,
+        3.2138,
+        3.1181
+      ],
+      "std_dev": 0.1185,
+      "min": 3.1181,
+      "max": 3.4138,
+      "row_count": 100
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 4.8606,
+      "warmup_time": 5.7984,
+      "run_times": [
+        4.843,
+        5.0866,
+        4.6394,
+        4.6633,
+        5.0708
+      ],
+      "std_dev": 0.2141,
+      "min": 4.6394,
+      "max": 5.0866,
+      "row_count": 84
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 4.6892,
+      "warmup_time": 4.7126,
+      "run_times": [
+        4.6019,
+        4.7851,
+        4.5722,
+        4.6049,
+        4.8821
+      ],
+      "std_dev": 0.1368,
+      "min": 4.5722,
+      "max": 4.8821,
+      "row_count": 100
+    }
+  }
+}

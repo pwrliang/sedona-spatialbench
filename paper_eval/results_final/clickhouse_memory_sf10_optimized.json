@@ -1,0 +1,35 @@
+{
+  "engine": "clickhouse",
+  "scale_factor": 10.0,
+  "mode": "optimized",
+  "timestamp": "2026-11-20T03:24:18.672731+00:00",
+  "parquet_size_gib": 3.59,
+  "results": [
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 17.07,
+      "peak_rss_mib": 274.43,
+      "peak_rss_gib": 0.268,
+      "peak_vmpeak_gib": 1.678,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 914,
+      "error_message": null,
+      "memory_amplification": 0.07
+    },
+    {
+      "query": "q12",
+      "status": "success",
+      "running_time_s": 0.23,
+      "peak_rss_mib": 168.12,
+      "peak_rss_gib": 0.164,
+      "peak_vmpeak_gib": 0.794,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 0,
+      "error_message": null,
+      "memory_amplification": 0.05
+    }
+  ]
+}

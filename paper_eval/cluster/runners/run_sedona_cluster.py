@@ -6,6 +6,7 @@ Executes queries across the 16-node Spark/Sedona cluster on AWS EC2.
 
 import argparse
 import json
+import os
 import signal
 import statistics
 import sys
@@ -200,17 +201,25 @@ LIMIT 100
 
 def run_benchmark():
     parser = argparse.ArgumentParser(description="Run SpatialBench on Sedona Spark Cluster")
-    parser.add_argument("--data-dir", default="hdfs://master:9000/data/sf100", help="Path to data directory on cluster nodes")
+    parser.add_argument("--data-dir", default=os.environ.get("BENCHMARK_DATA_DIR", "hdfs://master:9000/data/sf100"), help="Path to data directory on cluster nodes")
     parser.add_argument("--sf", type=str, default="100", help="Scale factor (1, 10, or 100)")
-    parser.add_argument("--runs", type=int, default=3, help="Number of repetitions per query")
+    parser.add_argument("--warmup", type=int, default=1, help="Number of warmup runs per query")
+    parser.add_argument("--runs", type=int, default=5, help="Number of timed repetitions per query")
     parser.add_argument("--timeout", type=int, default=600, help="Per-run timeout in seconds (default 600)")
     parser.add_argument("--setting", choices=["default", "optimized"], default="optimized", help="Engine configuration setting")
     parser.add_argument("--queries", default="all", help="Comma-separated query names or 'all'")
-    parser.add_argument("--output", default="/home/ubuntu/sedona_cluster_results.json", help="Output JSON path")
+    parser.add_argument("--output", default=os.environ.get("BENCHMARK_OUTPUT", "/home/ubuntu/sedona_cluster_results.json"), help="Output JSON path")
+    parser.add_argument("--master", default=os.environ.get("SPARK_MASTER_URL", "spark://master:7077"), help="Spark master URL")
+    parser.add_argument("--driver-host", default=os.environ.get("SPARK_DRIVER_HOST", None), help="Spark driver host")
+    parser.add_argument("--spark-local-dir", default=os.environ.get("SPARK_LOCAL_DIR", "/tmp/spark-local"), help="Spark local scratch dir")
+    parser.add_argument("--executor-cores", default=os.environ.get("SPARK_EXECUTOR_CORES", "8"), help="Spark executor cores")
+    parser.add_argument("--executor-memory", default=os.environ.get("SPARK_EXECUTOR_MEMORY", "26g"), help="Spark executor memory")
+    parser.add_argument("--driver-memory", default=os.environ.get("SPARK_DRIVER_MEMORY", "16g"), help="Spark driver memory")
+    parser.add_argument("--jars", default=os.environ.get("SPARK_JARS", ""), help="Extra jars comma-separated")
     args = parser.parse_args()
 
     print("=" * 70)
-    print(" Sedona Spark Cluster Benchmark (AWS EC2 16 Workers, 128 Cores)")
+    print(f" Sedona Spark Cluster Benchmark ({args.master})")
     print(f" Data Directory : {args.data_dir}")
     print(f" Scale Factor   : SF{args.sf}")
     print(f" Setting        : {args.setting}")
@@ -222,15 +231,18 @@ def run_benchmark():
     # Initialize Sedona SparkSession targeting the standalone cluster
     builder = (
         SedonaContext.builder()
-        .master("spark://master:7077")
+        .master(args.master)
         .appName(f"SedonaSpatialBench_SF{args.sf}_{args.setting}")
-        .config("spark.executor.cores", "8")
-        .config("spark.executor.memory", "26g")
-        .config("spark.driver.memory", "16g")
-        .config("spark.driver.host", "master")
-        .config("spark.local.dir", "/home/ubuntu/spark-local")
+        .config("spark.executor.cores", args.executor_cores)
+        .config("spark.executor.memory", args.executor_memory)
+        .config("spark.driver.memory", args.driver_memory)
+        .config("spark.local.dir", args.spark_local_dir)
         .config("spark.sql.adaptive.enabled", "true")
     )
+    if args.driver_host:
+        builder = builder.config("spark.driver.host", args.driver_host)
+    if args.jars:
+        builder = builder.config("spark.jars", args.jars)
     if args.setting == "optimized":
         builder = (
             builder
@@ -279,27 +291,32 @@ def run_benchmark():
             continue
 
         q_sql = QUERIES[q_name]
-        print(f"\n--- Running {q_name.upper()} ({args.runs} runs) ---")
+        print(f"\n--- Running {q_name.upper()} ({args.warmup} warmup + {args.runs} timed runs) ---")
+        warmup_time = None
         run_times = []
         last_row_count = None
         error_msg = None
         status = "success"
 
-        for run_idx in range(args.runs):
-            job_group_id = f"spatialbench_{q_name}_run_{run_idx}"
-            sc.setJobGroup(job_group_id, f"SpatialBench {q_name} (Run {run_idx + 1}/{args.runs})")
+        for run_idx in range(-args.warmup, args.runs):
+            is_warmup = run_idx < 0
+            label = f"Warmup {run_idx + args.warmup + 1}/{args.warmup}" if is_warmup else f"Run {run_idx + 1}/{args.runs}"
+            job_group_id = f"spatialbench_{q_name}_{'w' if is_warmup else 'r'}_{abs(run_idx)}"
+            sc.setJobGroup(job_group_id, f"SpatialBench {q_name} ({label})")
             signal.signal(signal.SIGALRM, _timeout_handler)
             signal.alarm(args.timeout)
             try:
                 t0 = time.perf_counter()
                 df_res = spark.sql(q_sql)
-                # Materialize results by collecting to driver (bounded to at most 100 rows by query LIMIT)
                 collected = df_res.collect()
                 elapsed = time.perf_counter() - t0
                 signal.alarm(0)
-                run_times.append(round(elapsed, 4))
                 last_row_count = len(collected)
-                print(f"  Run {run_idx + 1}/{args.runs}: {elapsed:.3f}s ({last_row_count} rows)")
+                if is_warmup:
+                    warmup_time = round(elapsed, 4)
+                else:
+                    run_times.append(round(elapsed, 4))
+                print(f"  {label}: {elapsed:.3f}s ({last_row_count} rows)")
             except QueryTimeoutException:
                 signal.alarm(0)
                 sc.cancelJobGroup(job_group_id)
@@ -339,6 +356,7 @@ def run_benchmark():
             "row_count": last_row_count,
             "status": status,
             "error_message": error_msg,
+            "warmup_time": warmup_time,
             "run_times": run_times,
             "std_dev": std_dev,
             "min_time": min_time,

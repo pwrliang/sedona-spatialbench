@@ -7,6 +7,7 @@ under both Default and Optimized settings.
 
 import argparse
 import json
+import statistics
 import logging
 import os
 import subprocess
@@ -115,7 +116,8 @@ def run_clickhouse_query(sql, timeout=600, port=9010, extra_settings=None):
 def main():
     parser = argparse.ArgumentParser(description="ClickHouse Cluster SpatialBench Runner")
     parser.add_argument("--scale-factor", type=int, default=100)
-    parser.add_argument("--iterations", type=int, default=3)
+    parser.add_argument("--warmup", type=int, default=1, help="Warmup runs per query")
+    parser.add_argument("--iterations", type=int, default=5, help="Timed benchmark iterations per query")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--setting", choices=["default", "optimized"], default="default")
     parser.add_argument("--port", type=int, default=9010)
@@ -190,19 +192,27 @@ def main():
         sql = queries[q_name].strip().rstrip(";") + ";"
         logging.info(f"--- Running {q_name.upper()} ({args.setting}) ---")
 
+        warmup_time = None
         run_times = []
         status = "SUCCESS"
         err_msg = None
 
-        for iteration in range(1, args.iterations + 1):
-            logging.info(f"  Iteration {iteration}/{args.iterations}...")
+        for iteration in range(1 - args.warmup, args.iterations + 1):
+            is_warmup = iteration <= 0
+            if is_warmup:
+                logging.info(f"  Warmup {iteration + args.warmup}/{args.warmup}...")
+            else:
+                logging.info(f"  Iteration {iteration}/{args.iterations}...")
             res = run_clickhouse_query(
                 sql, timeout=args.timeout, port=args.port, extra_settings=extra_settings
             )
 
             if res["success"]:
                 logging.info(f"    Completed in {res['duration']:.3f}s")
-                run_times.append(res["duration"])
+                if is_warmup:
+                    warmup_time = round(res["duration"], 4)
+                else:
+                    run_times.append(round(res["duration"], 4))
             elif res["timeout"]:
                 logging.warning(f"    TIMEOUT after {args.timeout}s")
                 status = "TIMEOUT"
@@ -221,9 +231,12 @@ def main():
         }
 
         if status == "SUCCESS" and run_times:
+            q_entry["warmup_time"] = warmup_time
+            q_entry["run_times"] = [round(t, 4) for t in run_times]
             for idx, t in enumerate(run_times, 1):
                 q_entry[f"run_{idx}"] = round(t, 4)
             q_entry["mean"] = round(sum(run_times) / len(run_times), 4)
+            q_entry["std_dev"] = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
             q_entry["min"] = round(min(run_times), 4)
             q_entry["max"] = round(max(run_times), 4)
         else:

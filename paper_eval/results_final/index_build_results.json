@@ -1,0 +1,38 @@
+{
+  "PostGIS GiST": {
+    "build_time_s": 720.0,
+    "index_size_mb": 3367.36,
+    "amplification_pct": 41.31,
+    "unindexed_query_ms": 1827.0,
+    "indexed_query_ms": 0.18,
+    "speedup_factor": 10065.3,
+    "n_breakeven": 394
+  },
+  "PostGIS BRIN": {
+    "build_time_s": 13.5,
+    "index_size_mb": 0.34,
+    "amplification_pct": 0.0,
+    "unindexed_query_ms": 1827.0,
+    "indexed_query_ms": 0.25,
+    "speedup_factor": 7247.5,
+    "n_breakeven": 7
+  },
+  "DuckDB RTREE": {
+    "build_time_s": 1.42,
+    "index_size_mb": 115.0,
+    "amplification_pct": 14.5,
+    "unindexed_query_ms": 1291.02,
+    "indexed_query_ms": 0.31,
+    "speedup_factor": 4188.6,
+    "n_breakeven": 1
+  },
+  "SpatiaLite R*Tree": {
+    "build_time_s": 0.36,
+    "index_size_mb": 18.46,
+    "amplification_pct": 586.96,
+    "unindexed_query_ms": 14.66,
+    "indexed_query_ms": 0.02,
+    "speedup_factor": 815.0,
+    "n_breakeven": 24
+  }
+}

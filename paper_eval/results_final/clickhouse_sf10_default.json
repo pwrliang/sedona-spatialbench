@@ -1,0 +1,198 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-29T12:44:12.746518+00:00",
+  "results": [
+    {
+      "engine": "clickhouse",
+      "version": "26.11.1.793",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-29T08:18:02.427298+00:00",
+      "total_time": 1998.2,
+      "results": [
+        {
+          "query": "q1",
+          "time_seconds": 0.532,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 39.97,
+          "run_times": [
+            0.56,
+            0.52,
+            0.54,
+            0.49,
+            0.55
+          ],
+          "std_dev": 0.0277,
+          "min_time": 0.49,
+          "max_time": 0.56
+        },
+        {
+          "query": "q2",
+          "time_seconds": 0.436,
+          "row_count": 1,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.41,
+          "run_times": [
+            0.42,
+            0.44,
+            0.43,
+            0.46,
+            0.43
+          ],
+          "std_dev": 0.0152,
+          "min_time": 0.42,
+          "max_time": 0.46
+        },
+        {
+          "query": "q3",
+          "time_seconds": 0.454,
+          "row_count": 79,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 7.37,
+          "run_times": [
+            0.46,
+            0.47,
+            0.47,
+            0.45,
+            0.42
+          ],
+          "std_dev": 0.0207,
+          "min_time": 0.42,
+          "max_time": 0.47
+        },
+        {
+          "query": "q4",
+          "time_seconds": 516.41,
+          "row_count": 243,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 521.28,
+          "run_times": [
+            516.41
+          ],
+          "std_dev": 0.0,
+          "min_time": 516.41,
+          "max_time": 516.41
+        },
+        {
+          "query": "q5",
+          "time_seconds": 2.81,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 42.75,
+          "run_times": [
+            2.79,
+            2.79,
+            2.84,
+            2.85,
+            2.78
+          ],
+          "std_dev": 0.0324,
+          "min_time": 2.78,
+          "max_time": 2.85
+        },
+        {
+          "query": "q6",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q6 exceeded 30-minute time limit (1800s) and was killed",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q7",
+          "time_seconds": 0.972,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.12,
+          "run_times": [
+            0.97,
+            1.02,
+            0.93,
+            0.92,
+            1.02
+          ],
+          "std_dev": 0.0476,
+          "min_time": 0.92,
+          "max_time": 1.02
+        },
+        {
+          "query": "q8",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q8 exceeded 30-minute time limit (1800s) and was killed",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q9",
+          "time_seconds": 1476.582,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1475.55,
+          "run_times": [
+            1465.44,
+            1464.06,
+            1491.56,
+            1484.85,
+            1477.0
+          ],
+          "std_dev": 11.9773,
+          "min_time": 1464.06,
+          "max_time": 1491.56
+        },
+        {
+          "query": "q10",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Command '['/local/storage/liang/.anaconda3/envs/spatialbench/bin/clickhouse', 'local', '--multiquery', '--format', 'JSONEachRow']' returned non-zero exit status 241.",
+          "warmup_time": null,
+          "run_times": [],
+          "std_dev": 0.0,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q11",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q11 exceeded 30-minute time limit (1800s) and was killed",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q12",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Command '['/local/storage/liang/.anaconda3/envs/spatialbench/bin/clickhouse', 'local', '--multiquery', '--format', 'JSONEachRow']' returned non-zero exit status 241.",
+          "warmup_time": null,
+          "run_times": [],
+          "std_dev": 0.0,
+          "min_time": null,
+          "max_time": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "query": "q1",
+    "status": "SUCCESS",
+    "mean": 3.2654,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.1185,
+    "warmup_time": 10.3287,
+    "run_times": [
+      3.3561,
+      3.2254,
+      3.4138,
+      3.2138,
+      3.1181
+    ],
+    "effective_time": 3.2654
+  },
+  {
+    "query": "q2",
+    "status": "TIMEOUT",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o72.collectToPython.\n: org.apache.spark.SparkException: Job 8 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellati"
+  },
+  {
+    "query": "q3",
+    "status": "SUCCESS",
+    "mean": 4.8606,
+    "row_count": 84,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.2141,
+    "warmup_time": 5.7984,
+    "run_times": [
+      4.843,
+      5.0866,
+      4.6394,
+      4.6633,
+      5.0708
+    ],
+    "effective_time": 4.8606
+  },
+  {
+    "query": "q4",
+    "status": "TIMEOUT",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o81.collectToPython.\n: org.apache.spark.SparkException: Job 14 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellat"
+  },
+  {
+    "query": "q5",
+    "status": "FAILED",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "[CANNOT_UP_CAST_DATATYPE] Cannot up cast input from \"STRUCT<convexHull: STRUCT<wkb: BINARY>>\" to \"STRUCT<wkb: BINARY>\".\nThe type path of the target object is:\n- root class: \"org.locationtech.jts.geom.Geometry\"\nYou can either add an explicit cast to the input data or choose a higher precision type of"
+  },
+  {
+    "query": "q6",
+    "status": "TIMEOUT",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o90.collectToPython.\n: org.apache.spark.SparkException: Job 15 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellat"
+  },
+  {
+    "query": "q7",
+    "status": "SUCCESS",
+    "mean": 4.6892,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.1368,
+    "warmup_time": 4.7126,
+    "run_times": [
+      4.6019,
+      4.7851,
+      4.5722,
+      4.6049,
+      4.8821
+    ],
+    "effective_time": 4.6892
+  },
+  {
+    "query": "q8",
+    "status": "TIMEOUT",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o99.collectToPython.\n: org.apache.spark.SparkException: Job 18 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellat"
+  },
+  {
+    "query": "q9",
+    "status": "TIMEOUT",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o104.collectToPython.\n: org.apache.spark.SparkException: Job 20 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancella"
+  },
+  {
+    "query": "q10",
+    "status": "FAILED",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o109.collectToPython.\n: org.apache.spark.SparkException: Job aborted due to stage failure: Total size of serialized results of 82 tasks (4.0 GiB) is bigger than spark.driver.maxResultSize (4.0 GiB)\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStage"
+  },
+  {
+    "query": "q11",
+    "status": "TIMEOUT",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o113.collectToPython.\n: org.apache.spark.SparkException: Job 22 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancella"
+  },
+  {
+    "query": "q12",
+    "status": "FAILED",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "An error occurred while calling o118.collectToPython.\n: java.lang.IllegalStateException: Cannot call methods on a stopped SparkContext.\nThis stopped SparkContext was created at:\n\norg.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)\njava.base/jdk.internal.reflect.NativeConstru"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "engine": "postgis_noindex",
+  "scale_factor": 10.0,
+  "mode": "optimized",
+  "timestamp": "2026-11-20T05:09:54.043057+00:00",
+  "parquet_size_gib": 3.59,
+  "results": [
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 539.7,
+      "peak_rss_mib": 4066.13,
+      "peak_rss_gib": 3.971,
+      "peak_vmpeak_gib": 264.822,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 641714,
+      "error_message": null,
+      "memory_amplification": 1.11
+    },
+    {
+      "query": "q12",
+      "status": "timeout",
+      "running_time_s": 1800.02,
+      "peak_rss_mib": 1741.98,
+      "peak_rss_gib": 1.701,
+      "peak_vmpeak_gib": 264.604,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 100332,
+      "error_message": "Query exceeded 1800s limit",
+      "memory_amplification": 0.47
+    }
+  ]
+}

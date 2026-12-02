@@ -1,0 +1,232 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-29T20:30:31.087691+00:00",
+  "results": [
+    {
+      "engine": "sedonadb",
+      "version": "0.3.0",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-29T20:21:20.067081+00:00",
+      "total_time": 85.06,
+      "results": [
+        {
+          "query": "q1",
+          "time_seconds": 0.396,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 4.09,
+          "run_times": [
+            0.42,
+            0.38,
+            0.38,
+            0.38,
+            0.42
+          ],
+          "std_dev": 0.0219,
+          "min_time": 0.38,
+          "max_time": 0.42
+        },
+        {
+          "query": "q2",
+          "time_seconds": 0.586,
+          "row_count": 1,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.78,
+          "run_times": [
+            0.58,
+            0.59,
+            0.6,
+            0.58,
+            0.58
+          ],
+          "std_dev": 0.0089,
+          "min_time": 0.58,
+          "max_time": 0.6
+        },
+        {
+          "query": "q3",
+          "time_seconds": 0.66,
+          "row_count": 79,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 2.83,
+          "run_times": [
+            0.65,
+            0.65,
+            0.7,
+            0.63,
+            0.67
+          ],
+          "std_dev": 0.0265,
+          "min_time": 0.63,
+          "max_time": 0.7
+        },
+        {
+          "query": "q4",
+          "time_seconds": 0.712,
+          "row_count": 243,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.79,
+          "run_times": [
+            0.71,
+            0.71,
+            0.72,
+            0.72,
+            0.7
+          ],
+          "std_dev": 0.0084,
+          "min_time": 0.7,
+          "max_time": 0.72
+        },
+        {
+          "query": "q5",
+          "time_seconds": 8.644,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 8.68,
+          "run_times": [
+            8.58,
+            8.66,
+            8.64,
+            8.68,
+            8.66
+          ],
+          "std_dev": 0.0385,
+          "min_time": 8.58,
+          "max_time": 8.68
+        },
+        {
+          "query": "q6",
+          "time_seconds": 0.99,
+          "row_count": 3,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.96,
+          "run_times": [
+            0.99,
+            1.01,
+            0.99,
+            0.97,
+            0.99
+          ],
+          "std_dev": 0.0141,
+          "min_time": 0.97,
+          "max_time": 1.01
+        },
+        {
+          "query": "q7",
+          "time_seconds": 1.55,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.64,
+          "run_times": [
+            1.53,
+            1.56,
+            1.56,
+            1.58,
+            1.52
+          ],
+          "std_dev": 0.0245,
+          "min_time": 1.52,
+          "max_time": 1.58
+        },
+        {
+          "query": "q8",
+          "time_seconds": 1.618,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.51,
+          "run_times": [
+            1.71,
+            1.6,
+            1.66,
+            1.55,
+            1.57
+          ],
+          "std_dev": 0.0661,
+          "min_time": 1.55,
+          "max_time": 1.71
+        },
+        {
+          "query": "q9",
+          "time_seconds": 0.062,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.06,
+          "run_times": [
+            0.06,
+            0.07,
+            0.07,
+            0.05,
+            0.06
+          ],
+          "std_dev": 0.0084,
+          "min_time": 0.05,
+          "max_time": 0.07
+        },
+        {
+          "query": "q10",
+          "time_seconds": 9.732,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 9.72,
+          "run_times": [
+            9.62,
+            9.63,
+            9.69,
+            9.68,
+            10.04
+          ],
+          "std_dev": 0.1748,
+          "min_time": 9.62,
+          "max_time": 10.04
+        },
+        {
+          "query": "q11",
+          "time_seconds": 17.666,
+          "row_count": 1,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 18.41,
+          "run_times": [
+            17.12,
+            18.01,
+            17.7,
+            17.73,
+            17.77
+          ],
+          "std_dev": 0.3288,
+          "min_time": 17.12,
+          "max_time": 18.01
+        },
+        {
+          "query": "q12",
+          "time_seconds": 42.446,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 42.01,
+          "run_times": [
+            43.0,
+            42.53,
+            42.22,
+            42.64,
+            41.84
+          ],
+          "std_dev": 0.4387,
+          "min_time": 41.84,
+          "max_time": 43.0
+        }
+      ]
+    }
+  ]
+}

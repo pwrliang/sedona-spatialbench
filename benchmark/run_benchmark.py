@@ -63,6 +63,7 @@ class BenchmarkResult:
     row_count: int | None
     status: str  # "success", "failed", "not_started"
     error_message: str | None = None
+    warmup_time: float | None = None
     run_times: list[float] | None = None
     std_dev: float | None = None
     min_time: float | None = None
@@ -93,6 +94,7 @@ class BenchmarkSuite:
                     "row_count": r.row_count,
                     "status": r.status,
                     "error_message": r.error_message,
+                    "warmup_time": r.warmup_time,
                     "run_times": r.run_times,
                     "std_dev": r.std_dev,
                     "min_time": r.min_time,
@@ -115,6 +117,7 @@ def _run_query_in_process(
     query_name: str,
     query_sql: str | None,
     dump_csv: str | None = None,
+    mode: str = "default",
 ):
     """Worker function to run a query in a separate process.
 
@@ -127,11 +130,18 @@ def _run_query_in_process(
     verify job reports a missing csv as a failed correctness check.
     """
     try:
+        os.setsid()
+    except Exception:
+        pass
+    try:
         # For Spatial Polars, ensure the package is imported first to register namespace
         if engine_class.__name__ == "SpatialPolarsBenchmark":
             import spatial_polars as _sp  # noqa: F401
 
-        benchmark = engine_class(data_paths)
+        try:
+            benchmark = engine_class(data_paths, mode=mode)
+        except TypeError:
+            benchmark = engine_class(data_paths)
         benchmark.setup()
         try:
             start_time = time.perf_counter()
@@ -341,8 +351,9 @@ class BaseBenchmark(ABC):
 class DuckDBBenchmark(BaseBenchmark):
     """DuckDB benchmark runner."""
 
-    def __init__(self, data_paths: dict[str, str]):
+    def __init__(self, data_paths: dict[str, str], mode: str = "default"):
         super().__init__(data_paths, "duckdb")
+        self.mode = mode or os.environ.get("SPATIALBENCH_MODE", "default")
         self._conn = None
         self._last_columns = None
 
@@ -351,7 +362,10 @@ class DuckDBBenchmark(BaseBenchmark):
         self._conn = duckdb.connect()
         self._conn.execute("LOAD spatial;")
         self._conn.execute("SET enable_external_file_cache = false;")
-        if "DUCKDB_THREADS" in os.environ:
+        if self.mode == "optimized":
+            self._conn.execute("SET threads = 24;")
+            self._conn.execute("SET memory_limit = '50GB';")
+        elif "DUCKDB_THREADS" in os.environ:
             self._conn.execute(f"SET threads = {os.environ['DUCKDB_THREADS']};")
         for table, path in self.data_paths.items():
             # DuckDB needs glob pattern for directories, add /*.parquet if path is a directory
@@ -501,8 +515,9 @@ class PostGISBenchmark(BaseBenchmark):
     }
     _cached_index_times = None
 
-    def __init__(self, data_paths: dict[str, str], engine_name: str = "postgis"):
+    def __init__(self, data_paths: dict[str, str], engine_name: str = "postgis", mode: str = "default"):
         super().__init__(data_paths, engine_name)
+        self.mode = mode or os.environ.get("SPATIALBENCH_MODE", "default")
         self._conn = None
         self._last_columns = None
 
@@ -569,7 +584,10 @@ class PostGISBenchmark(BaseBenchmark):
         self._ensure_loaded(conn_str, host, port, dbname, user, password)
 
         self._conn = psycopg.connect(conn_str, autocommit=True)
-        if os.environ.get("POSTGIS_MAX_PARALLEL_WORKERS"):
+        if self.mode == "optimized":
+            self._conn.execute("SET work_mem = '4GB';")
+            self._conn.execute("SET max_parallel_workers_per_gather = 12;")
+        elif os.environ.get("POSTGIS_MAX_PARALLEL_WORKERS"):
             workers = os.environ["POSTGIS_MAX_PARALLEL_WORKERS"]
             self._conn.execute(f"SET max_parallel_workers_per_gather = {workers};")
 
@@ -647,8 +665,8 @@ class PostGISBenchmark(BaseBenchmark):
 class PostGISNoIndexBenchmark(PostGISBenchmark):
     """PostGIS benchmark runner without spatial indexes (pure sequential scans)."""
 
-    def __init__(self, data_paths: dict[str, str]):
-        super().__init__(data_paths, "postgis_noindex")
+    def __init__(self, data_paths: dict[str, str], mode: str = "default"):
+        super().__init__(data_paths, "postgis_noindex", mode=mode)
 
     @classmethod
     def get_query_overhead(cls, query_name: str) -> float:
@@ -664,8 +682,9 @@ class PostGISNoIndexBenchmark(PostGISBenchmark):
 class ClickHouseBenchmark(BaseBenchmark):
     """ClickHouse benchmark runner using clickhouse local."""
 
-    def __init__(self, data_paths: dict[str, str]):
+    def __init__(self, data_paths: dict[str, str], mode: str = "default"):
         super().__init__(data_paths, "clickhouse")
+        self.mode = mode or os.environ.get("SPATIALBENCH_MODE", "default")
         self._clickhouse_bin = None
         self._view_defs = None
 
@@ -690,9 +709,18 @@ class ClickHouseBenchmark(BaseBenchmark):
         import subprocess
         import json
 
+        cmd = [self._clickhouse_bin, "local", "--multiquery", "--format", "JSONEachRow"]
+        if self.mode == "optimized":
+            cmd.extend([
+                "--max_threads=24",
+                "--max_memory_usage=52000000000",
+                "--max_bytes_before_external_join=20000000000",
+                "--max_bytes_before_external_group_by=20000000000",
+            ])
+
         sql_input = f"{self._view_defs}\n{query};\n"
         proc = subprocess.run(
-            [self._clickhouse_bin, "local", "--multiquery", "--format", "JSONEachRow"],
+            cmd,
             input=sql_input,
             text=True,
             capture_output=True,
@@ -737,7 +765,7 @@ def _get_postgis_version() -> str:
         return "3.0"
 
 
-def get_sql_queries(dialect: str) -> dict[str, str]:
+def get_sql_queries(dialect: str, mode: str = "default") -> dict[str, str]:
     """Get SQL queries for a specific dialect from print_queries.py."""
     from print_queries import (
         ClickHouseSpatialBenchBenchmark,
@@ -752,7 +780,7 @@ def get_sql_queries(dialect: str) -> dict[str, str]:
         "postgis": PostGISSpatialBenchBenchmark,
         "clickhouse": ClickHouseSpatialBenchBenchmark,
     }
-    return dialects[dialect]().queries()
+    return dialects[dialect]().queries(mode=mode)
 
 
 def run_query_isolated(
@@ -763,6 +791,7 @@ def run_query_isolated(
     query_sql: str | None,
     timeout: int,
     dump_csv: Path | None = None,
+    mode: str = "default",
 ) -> BenchmarkResult:
     """Run a single query in an isolated subprocess with hard timeout.
 
@@ -794,15 +823,54 @@ def run_query_isolated(
     process = multiprocessing.Process(
         target=_run_query_in_process,
         args=(result_queue, engine_class, data_paths, query_name, query_sql,
-              str(dump_csv) if dump_csv else None),
+              str(dump_csv) if dump_csv else None, mode),
     )
 
+    def _terminate_postgis_backends():
+        if engine_name not in ("postgis", "postgis_noindex"):
+            return
+        try:
+            import psycopg
+            host = os.environ.get("POSTGIS_HOST", "127.0.0.1")
+            port = os.environ.get("POSTGIS_PORT", "5433")
+            dbname = os.environ.get("POSTGIS_DB", "spatialbench")
+            user = os.environ.get("POSTGIS_USER", os.environ.get("USER", "geng.161"))
+            password = os.environ.get("POSTGIS_PASSWORD", "")
+            conn_str = f"host={host} port={port} dbname={dbname} user={user}"
+            if password:
+                conn_str += f" password={password}"
+            with psycopg.connect(conn_str, autocommit=True, connect_timeout=5) as conn:
+                with conn.cursor() as cur:
+                    cur.execute(
+                        "SELECT pg_terminate_backend(pid) FROM pg_stat_activity "
+                        "WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle';"
+                    )
+        except Exception:
+            pass
+
     def _kill():
+        pid = process.pid
+        if pid is not None:
+            try:
+                os.killpg(pid, signal.SIGTERM)
+            except Exception:
+                pass
         process.terminate()
         process.join(timeout=5)
         if process.is_alive():
+            if pid is not None:
+                try:
+                    os.killpg(pid, signal.SIGKILL)
+                except Exception:
+                    pass
             process.kill()
             process.join(timeout=2)
+        elif pid is not None:
+            try:
+                os.killpg(pid, signal.SIGKILL)
+            except Exception:
+                pass
+        _terminate_postgis_backends()
 
     def _from_queue(result_data):
         t = result_data["time_seconds"]
@@ -875,9 +943,11 @@ def run_benchmark(
     queries: list[str] | None,
     timeout: int,
     scale_factor: float,
-    runs: int = 3,
+    runs: int = 5,
     output_file: str | None = None,
     result_dir: Path | None = None,
+    mode: str = "default",
+    warmup: int = 1,
 ) -> BenchmarkSuite:
     """Generic benchmark runner for any engine.
 
@@ -900,42 +970,42 @@ def run_benchmark(
         "duckdb": {
             "class": DuckDBBenchmark,
             "version_getter": lambda: __import__("duckdb").__version__,
-            "queries_getter": lambda: get_sql_queries("duckdb"),
+            "queries_getter": lambda m="default": get_sql_queries("duckdb", mode=m),
         },
         "geopandas": {
             "class": GeoPandasBenchmark,
             "version_getter": lambda: pkg_version("geopandas"),
-            "queries_getter": lambda: {f"q{i}": None for i in range(1, QUERY_COUNT + 1)},
+            "queries_getter": lambda m="default": {f"q{i}": None for i in range(1, QUERY_COUNT + 1)},
         },
         "sedonadb": {
             "class": SedonaDBBenchmark,
             "version_getter": lambda: pkg_version("sedonadb"),
-            "queries_getter": lambda: get_sql_queries("sedonadb"),
+            "queries_getter": lambda m="default": get_sql_queries("sedonadb", mode=m),
         },
         "spatial_polars": {
             "class": SpatialPolarsBenchmark,
             "version_getter": lambda: pkg_version("spatial-polars"),
-            "queries_getter": lambda: {f"q{i}": None for i in range(1, QUERY_COUNT + 1)},
+            "queries_getter": lambda m="default": {f"q{i}": None for i in range(1, QUERY_COUNT + 1)},
         },
         "pycanopy": {
             "class": PyCanopyBenchmark,
             "version_getter": lambda: pkg_version("pycanopy"),
-            "queries_getter": lambda: {f"q{i}": None for i in range(1, QUERY_COUNT + 1)},
+            "queries_getter": lambda m="default": {f"q{i}": None for i in range(1, QUERY_COUNT + 1)},
         },
         "postgis": {
             "class": PostGISBenchmark,
             "version_getter": lambda: _get_postgis_version(),
-            "queries_getter": lambda: get_sql_queries("postgis"),
+            "queries_getter": lambda m="default": get_sql_queries("postgis", mode=m),
         },
         "postgis_noindex": {
             "class": PostGISNoIndexBenchmark,
             "version_getter": lambda: _get_postgis_version(),
-            "queries_getter": lambda: get_sql_queries("postgis"),
+            "queries_getter": lambda m="default": get_sql_queries("postgis", mode=m),
         },
         "clickhouse": {
             "class": ClickHouseBenchmark,
             "version_getter": lambda: _get_clickhouse_version(),
-            "queries_getter": lambda: get_sql_queries("clickhouse"),
+            "queries_getter": lambda m="default": get_sql_queries("clickhouse", mode=m),
         },
     }
 
@@ -946,14 +1016,14 @@ def run_benchmark(
     display_name = engine.replace("_", " ").title()
 
     print(f"\n{'=' * 60}")
-    print(f"Running {display_name} Benchmark")
+    print(f"Running {display_name} Benchmark (mode: {mode})")
     print(f"{'=' * 60}")
     print(f"{display_name} version: {version}")
     if runs > 1:
         print(f"Runs per query: {runs} (average will be reported)")
 
     suite = BenchmarkSuite(engine=engine, scale_factor=scale_factor, version=version)
-    all_queries = config["queries_getter"]()
+    all_queries = config["queries_getter"](mode)
     engine_class = config["class"]
 
     # Determine which queries will be run
@@ -998,19 +1068,41 @@ def run_benchmark(
         for idx, (query_name, query_sql) in enumerate(query_items):
             print(f"  Running {query_name}...", end=" ", flush=True)
 
-            # First run — also dump the (reused) result for the verify job.
+            # Optional warmup run(s) — excluded from timed run statistics.
             dump_csv = result_dir / f"{engine}_{query_name}_result.csv" if result_dir else None
-            result = run_query_isolated(
-                engine_class=engine_class,
-                engine_name=engine,
-                data_paths=data_paths,
-                query_name=query_name,
-                query_sql=query_sql,
-                timeout=timeout,
-                dump_csv=dump_csv,
-            )
+            warmup_time = None
+            warmup_failed_result = None
+            for w_idx in range(warmup):
+                w_res = run_query_isolated(
+                    engine_class=engine_class,
+                    engine_name=engine,
+                    data_paths=data_paths,
+                    query_name=query_name,
+                    query_sql=query_sql,
+                    timeout=timeout,
+                    dump_csv=dump_csv if w_idx == 0 else None,
+                    mode=mode,
+                )
+                if w_res.status != "success":
+                    warmup_failed_result = w_res
+                    break
+                warmup_time = w_res.time_seconds
 
-            # If first run succeeded and we want multiple runs, do additional runs
+            if warmup_failed_result is not None:
+                result = warmup_failed_result
+            else:
+                # Timed runs (all recorded individually for deviation calculation)
+                result = run_query_isolated(
+                    engine_class=engine_class,
+                    engine_name=engine,
+                    data_paths=data_paths,
+                    query_name=query_name,
+                    query_sql=query_sql,
+                    timeout=timeout,
+                    dump_csv=dump_csv if warmup == 0 else None,
+                    mode=mode,
+                )
+
             if result.status == "success" and runs > 1:
                 run_times = [result.time_seconds]
 
@@ -1022,17 +1114,16 @@ def run_benchmark(
                         query_name=query_name,
                         query_sql=query_sql,
                         timeout=timeout,
+                        mode=mode,
                     )
                     if additional_result.status == "success":
                         run_times.append(additional_result.time_seconds)
                     else:
-                        # If any subsequent run fails, just use successful runs
                         break
 
-                # Calculate average and standard deviation of all successful runs
-                avg_time = round(sum(run_times) / len(run_times), 2)
                 import statistics
-                std_dev = round(statistics.stdev(run_times), 2) if len(run_times) > 1 else 0.0
+                avg_time = round(sum(run_times) / len(run_times), 4)
+                std_dev = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
                 min_time = min(run_times)
                 max_time = max(run_times)
                 result = BenchmarkResult(
@@ -1042,18 +1133,20 @@ def run_benchmark(
                     row_count=result.row_count,
                     status="success",
                     error_message=None,
+                    warmup_time=warmup_time,
                     run_times=run_times,
                     std_dev=std_dev,
                     min_time=min_time,
                     max_time=max_time,
                 )
-                print(f"{avg_time}s avg (±{std_dev}s, runs: {run_times}, {result.row_count} rows)")
+                print(f"{avg_time}s avg (±{std_dev}s, warmup={warmup_time}s, runs={run_times}, {result.row_count} rows)")
             elif result.status == "success":
+                result.warmup_time = warmup_time
                 result.run_times = [result.time_seconds]
                 result.std_dev = 0.0
                 result.min_time = result.time_seconds
                 result.max_time = result.time_seconds
-                print(f"{result.time_seconds}s ({result.row_count} rows)")
+                print(f"{result.time_seconds}s (warmup={warmup_time}s, {result.row_count} rows)")
             else:
                 print(f"{result.status.upper()}: {result.error_message}")
 
@@ -1165,12 +1258,16 @@ def main():
                         help="Comma-separated list of queries to run (e.g., q1,q2,q3)")
     parser.add_argument("--timeout", type=int, default=1800,
                         help="Query timeout in seconds (default: 1800 / 30-minute maximum limit)")
-    parser.add_argument("--runs", type=int, default=3,
-                        help="Number of runs per query for averaging (default: 3)")
+    parser.add_argument("--warmup", type=int, default=1,
+                        help="Number of untimed warmup runs per query (default: 1)")
+    parser.add_argument("--runs", type=int, default=5,
+                        help="Number of timed runs per query for averaging and std_dev (default: 5)")
     parser.add_argument("--output", type=str, default="benchmark_results.json",
                         help="Output file for results")
     parser.add_argument("--scale-factor", type=float, default=1,
                         help="Scale factor of the data (for reporting only)")
+    parser.add_argument("--mode", type=str, default="default", choices=["default", "optimized"],
+                        help="Benchmark execution mode: default or optimized (default: default)")
     parser.add_argument("--result-dir", type=str, default=None,
                         help="If set, write each query's normalized result to "
                              "<result-dir>/<engine>_<query>_result.csv. The downstream "
@@ -1187,7 +1284,8 @@ def main():
         print(f"[WARN] Timeout {args.timeout}s exceeds 30-minute limit ({MAX_TIMEOUT}s). Enforcing {MAX_TIMEOUT}s.")
 
     engines = [e.strip().lower() for e in args.engines.split(",")]
-    valid_engines = {"duckdb", "geopandas", "sedonadb", "spatial_polars", "pycanopy", "postgis", "postgis_noindex", "clickhouse"}
+    engines = ["spatial_polars" if e == "polaris" else e for e in engines]
+    valid_engines = {"duckdb", "geopandas", "sedonadb", "spatial_polars", "pycanopy", "postgis", "postgis_noindex", "clickhouse", "polaris"}
 
     for e in engines:
         if e not in valid_engines:
@@ -1215,9 +1313,10 @@ def main():
         result_dir.mkdir(parents=True, exist_ok=True)
         print(f"Dumping normalized results to {result_dir}")
 
+    mode = args.mode or os.environ.get("SPATIALBENCH_MODE", "default")
     results = [
         run_benchmark(engine, data_paths, queries, timeout, args.scale_factor,
-                      args.runs, args.output, result_dir)
+                      args.runs, args.output, result_dir, mode=mode, warmup=args.warmup)
         for engine in engines
     ]
 

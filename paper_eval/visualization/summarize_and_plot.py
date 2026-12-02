@@ -27,10 +27,28 @@ QUERY_NAMES = [f"q{i}" for i in range(1, 13)]
 
 # Four functional categories defined in Section 4.1 of the paper
 QUERY_CATEGORIES = [
-    ("Filtering & Range Scans", ["q1", "q2", "q3"]),
-    ("Selective Join Planning", ["q4", "q6"]),
-    ("Geometric Computation", ["q5", "q7", "q9"]),
-    ("Heavy Spatial Joins", ["q8", "q10", "q11", "q12"])
+    ("Spatial Filtering & Range Scans", ["q1", "q2", "q3"]),
+    ("Geometric Computation & Analytics", ["q5", "q7", "q9"]),
+    ("Spatial Joins", ["q4", "q6", "q10", "q11"]),
+    ("Distance-Based Spatial Joins", ["q8", "q12"])
+]
+
+SINGLE_NODE_ENGINES = [
+    "sedonadb",
+    "duckdb",
+    "postgis",
+    "postgis_noindex",
+    "clickhouse",
+    "spatial_polars",
+    "geopandas"
+]
+
+CLUSTER_ENGINES = [
+    "sedona_cluster",
+    "trino_cluster",
+    "geomesa_cluster",
+    "clickhouse_cluster",
+    "asterixdb_cluster"
 ]
 
 ENGINE_ORDER = [
@@ -39,6 +57,7 @@ ENGINE_ORDER = [
     "trino_cluster",
     "geomesa_cluster",
     "clickhouse_cluster",
+    "asterixdb_cluster",
     "sedonadb",
     "duckdb",
     "postgis",
@@ -53,22 +72,23 @@ ENGINE_ORDER = [
 ]
 
 ENGINE_COLORS = {
-    "sedona_cluster": "#6a3d9a", # Distributed Sedona Cluster Purple
-    "trino_cluster": "#1f77b4",  # Trino SIMD Steel Blue
-    "geomesa_cluster": "#2ca02c",# GeoMesa Forest Green
-    "clickhouse_cluster": "#d62728", # ClickHouse Cluster Red
-    "postgis": "#336791",        # PostGIS Slate Blue
-    "postgis_noindex": "#85b6d9",# PostGIS Light Steel Blue
-    "duckdb": "#ff7f0e",         # Orange
-    "sedonadb": "#17becf",       # SedonaDB Teal
-    "clickhouse": "#8c564b",     # Brown
-    "spatial_polars": "#98df8a", # Polaris Light Green
-    "geopandas": "#ff9896",      # GeoPandas Salmon
-    "dask_geopandas": "#e377c2", # Dask Pink
-    "spatialite": "#c5b0d5",     # SpatiaLite Light Purple
-    "mysql": "#bcbd22",          # MySQL Olive Yellow
-    "apache_sedona": "#9467bd",  # Purple
-    "trino": "#7f7f7f"           # Gray
+    "sedona_cluster": "#FF5722",     # Apache Sedona Deep Orange
+    "trino_cluster": "#DD00A1",      # Trino Magenta
+    "geomesa_cluster": "#006699",    # LocationTech GeoMesa Blue
+    "clickhouse_cluster": "#2B2B2B", # ClickHouse Charcoal Black
+    "asterixdb_cluster": "#C82333",  # Apache AsterixDB Red
+    "postgis": "#336791",            # PostGIS / PostgreSQL Blue
+    "postgis_noindex": "#7FAFD4",    # PostGIS Light Blue
+    "duckdb": "#F5D000",             # DuckDB Yellow
+    "sedonadb": "#FF5722",           # Apache SedonaDB Deep Orange
+    "clickhouse": "#2B2B2B",         # ClickHouse Charcoal Black
+    "spatial_polars": "#0075FF",     # Polars / Polaris Blue
+    "geopandas": "#139C5A",          # GeoPandas Green
+    "dask_geopandas": "#e377c2",     # Dask Pink
+    "spatialite": "#c5b0d5",         # SpatiaLite Light Purple
+    "mysql": "#bcbd22",              # MySQL Olive Yellow
+    "apache_sedona": "#FF5722",      # Apache Sedona Deep Orange
+    "trino": "#DD00A1"               # Trino Magenta
 }
 
 
@@ -77,6 +97,7 @@ ENGINE_HATCHES = {
     "trino_cluster": "..",
     "geomesa_cluster": "//",
     "clickhouse_cluster": "++",
+    "asterixdb_cluster": "xx",
     "postgis": "//",
     "postgis_noindex": "\\",
     "duckdb": "xx",
@@ -96,6 +117,7 @@ ENGINE_LABELS = {
     "trino_cluster": "Trino (Cluster)",
     "geomesa_cluster": "GeoMesa (Cluster)",
     "clickhouse_cluster": "ClickHouse (Cluster)",
+    "asterixdb_cluster": "AsterixDB (Cluster)",
     "postgis": "PostGIS (Indexed)",
     "postgis_noindex": "PostGIS (No Index)",
     "duckdb": "DuckDB",
@@ -185,7 +207,12 @@ def load_results(results_dir: str, scale_factor: str, mode: str):
 
 def generate_markdown_summary(data, output_file: str, sf: str, mode: str):
     """Generate markdown table with query timings and geometric means."""
-    engines = [e for e in ENGINE_ORDER if e in data]
+    if str(sf) == "10":
+        engines = [e for e in SINGLE_NODE_ENGINES if e in data]
+    elif str(sf) == "100":
+        engines = [e for e in CLUSTER_ENGINES if e in data]
+    else:
+        engines = [e for e in ENGINE_ORDER if e in data]
     if not engines:
         engines = sorted(data.keys())
     if not engines:
@@ -263,7 +290,12 @@ def plot_categorized_execution_times(data, output_pdf: str, output_png: str, sf:
         print("[WARN] Matplotlib not found, skipping figure generation.")
         return
 
-    engines = [e for e in ENGINE_ORDER if e in data]
+    if str(sf) == "10":
+        engines = [e for e in SINGLE_NODE_ENGINES if e in data]
+    elif str(sf) == "100":
+        engines = [e for e in CLUSTER_ENGINES if e in data]
+    else:
+        engines = [e for e in ENGINE_ORDER if e in data]
     if not engines:
         engines = sorted(data.keys())
     if not engines:
@@ -462,71 +494,103 @@ def plot_categorized_execution_times(data, output_pdf: str, output_png: str, sf:
 
 
 def plot_category_breakdown(data, output_pdf: str, output_png: str, sf: str):
-    """Plot total execution time aggregated across query categories."""
+    """Plot overall performance scores across categories and overall."""
     if not HAS_MATPLOTLIB:
         return
 
-    engines = [e for e in ENGINE_ORDER if e in data]
-    if not engines:
-        engines = sorted(data.keys())
-    if not engines:
+    if str(sf) == "10":
+        engines = [e for e in SINGLE_NODE_ENGINES if e in data]
+        ref_engine = "postgis"
+        ref_label = "PostGIS Indexed"
+    elif str(sf) == "100":
+        engines = [e for e in CLUSTER_ENGINES if e in data]
+        ref_engine = "sedona_cluster"
+        ref_label = "Apache Sedona"
+    else:
+        engines = [e for e in ENGINE_ORDER if e in data]
+        ref_engine = engines[0] if engines else None
+        ref_label = ENGINE_LABELS.get(ref_engine, ref_engine)
+
+    if not engines or not ref_engine or ref_engine not in data:
         return
 
-    categories = [cat_name for cat_name, q_list in QUERY_CATEGORIES]
-    cat_times = {e: [] for e in engines}
-    cat_stds = {e: [] for e in engines}
+    # Extract reference query times (defaulting to penalty if uncompleted)
+    default_penalty = 1800.0 if str(sf) == "100" else 600.0
+    ref_times = {}
+    for q in QUERY_NAMES:
+        val = data[ref_engine].get(q)
+        if isinstance(val, dict):
+            ref_times[q] = val["mean"] if val.get("mean") is not None else default_penalty
+        elif isinstance(val, (int, float)):
+            ref_times[q] = float(val)
+        else:
+            ref_times[q] = default_penalty
 
-    for cat_name, q_list in QUERY_CATEGORIES:
+    # 4 functional categories + Overall
+    score_categories = list(QUERY_CATEGORIES) + [("Overall Score", QUERY_NAMES)]
+    categories = [cat_name for cat_name, q_list in score_categories]
+
+    cat_scores = {e: [] for e in engines}
+
+    for cat_name, q_list in score_categories:
         for e in engines:
-            total_cat = 0.0
-            var_cat = 0.0
+            ratios = []
             for q in q_list:
+                ref_t = ref_times.get(q, default_penalty)
                 val = data[e].get(q)
                 if isinstance(val, dict):
-                    total_cat += val["mean"]
-                    std = val.get("std", 0.0)
-                    var_cat += std ** 2
+                    t = val["mean"] if val.get("mean") is not None else default_penalty
                 elif isinstance(val, (int, float)):
-                    total_cat += val
-            cat_times[e].append(total_cat)
-            cat_stds[e].append(np.sqrt(var_cat))
+                    t = float(val)
+                else:
+                    t = default_penalty  # Penalty for failed/timed out query
+                ratios.append(ref_t / max(t, 1e-4))
 
-    fig, ax = plt.subplots(figsize=(max(6, len(categories) * 1.8), 4.0))
+            # Geometric mean of speedup ratios relative to reference
+            score = np.exp(np.mean(np.log(ratios)))
+            cat_scores[e].append(score)
+
+    fig, ax = plt.subplots(figsize=(max(6.5, len(categories) * 1.55), 3.8))
     x = np.arange(len(categories))
-    width = 0.80 / len(engines)
+    width = 0.82 / len(engines)
 
     for i, e in enumerate(engines):
         offset = (i - (len(engines) - 1) / 2) * width
-        yerr = None
-        if any(s > 0 for s in cat_stds[e]):
-            yerr = cat_stds[e]
+        eng_color = ENGINE_COLORS.get(e, "#555555")
 
-        ax.bar(
-            x + offset,
-            cat_times[e],
-            width,
-            yerr=yerr,
-            capsize=2,
-            error_kw={'elinewidth': 0.8, 'ecolor': '#222222', 'capthick': 0.8},
-            label=ENGINE_LABELS.get(e, e),
-            color=ENGINE_COLORS.get(e, "#555555"),
-            edgecolor="black",
-            linewidth=0.4,
-            hatch=ENGINE_HATCHES.get(e, "")
-        )
+        for cat_idx in range(len(categories)):
+            score = cat_scores[e][cat_idx]
+            pos_x = x[cat_idx] + offset
 
-    ax.set_ylabel("Total Time (seconds)", fontsize=10, fontweight="bold")
-    # ax.set_title (handled by LaTeX caption)
+            ax.bar(
+                pos_x,
+                score,
+                width,
+                label=ENGINE_LABELS.get(e, e) if cat_idx == 0 else "",
+                color=eng_color,
+                edgecolor="black",
+                linewidth=0.4,
+                hatch=ENGINE_HATCHES.get(e, "")
+            )
+
+    # Reference line at Score = 1.00
+    ax.axhline(1.0, color="#444444", linestyle="--", linewidth=1.1, alpha=0.85, zorder=3)
+
+    ax.set_yscale("log")
+    if str(sf) == "10":
+        ax.set_ylim(0.1, 700.0)
+    else:
+        ax.set_ylim(0.03, 6.0)
+    ax.set_ylabel(f"Overall Score ({ref_label} = 1.00, log)", fontsize=8.8, fontweight="bold")
     ax.set_xticks(x)
-    ax.set_xticklabels(categories, fontsize=8.5, fontweight="bold")
+    wrapped_categories = [
+        c.replace(" & ", "\n& ").replace(" Spatial ", "\nSpatial ").replace(" Score", "\nScore")
+        for c in categories
+    ]
+    ax.set_xticklabels(wrapped_categories, fontsize=7.8, fontweight="bold")
     ncol = 4 if len(engines) > 4 else len(engines)
-    ax.legend(frameon=True, fontsize=7.8, ncol=ncol, loc="upper center", bbox_to_anchor=(0.5, 0.98))
-    ax.grid(axis="y", linestyle="--", alpha=0.6)
-
-    # Provide headroom for legend
-    all_vals = [val for vals in cat_times.values() for val in vals]
-    if all_vals:
-        ax.set_ylim(0, max(all_vals) * 1.25)
+    ax.legend(frameon=False, fontsize=7.2, ncol=ncol, loc="upper center", bbox_to_anchor=(0.5, 0.99))
+    ax.grid(axis="y", linestyle="--", alpha=0.5, linewidth=0.5)
 
     plt.tight_layout()
     plt.savefig(output_pdf, bbox_inches="tight")

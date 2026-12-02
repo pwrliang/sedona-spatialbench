@@ -1,0 +1,63 @@
+{
+  "engine": "ClickHouse 26.10.3",
+  "nodes": 64,
+  "sf": 100,
+  "setting": "optimized",
+  "queries": {
+    "q1": {
+      "query": "q1",
+      "status": "SUCCESS",
+      "time_seconds": 13.127,
+      "row_count": 100,
+      "sedona_gt_rows": 100,
+      "scalar_value": null,
+      "row_match": true,
+      "sample_first": "347695247\t-111.760335295\t34.86649496\t1997-08-28 18:53:03.000\t0.0032732421448225498",
+      "sample_last": "527657155\t-111.725910018\t34.894323996\t1995-11-12 10:46:05.000\t0.042867796954920365"
+    },
+    "q2": {
+      "query": "q2",
+      "status": "SUCCESS",
+      "time_seconds": 12.901,
+      "row_count": 1,
+      "sedona_gt_rows": 1,
+      "scalar_value": 53348,
+      "row_match": true,
+      "sample_first": "53348",
+      "sample_last": "53348"
+    },
+    "q3": {
+      "query": "q3",
+      "status": "SUCCESS",
+      "time_seconds": 16.64,
+      "row_count": 84,
+      "sedona_gt_rows": 84,
+      "scalar_value": null,
+      "row_match": true,
+      "sample_first": "1992-01-01\t22\t0.00004727272727272727\t9299\t0.00012590909090909091",
+      "sample_last": "1998-12-01\t25\t0.0000272\t5542.76\t0.0000596"
+    },
+    "q5": {
+      "query": "q5",
+      "status": "SUCCESS",
+      "time_seconds": 244.89,
+      "row_count": 100,
+      "sedona_gt_rows": 100,
+      "scalar_value": null,
+      "row_match": true,
+      "sample_first": "2533837\tCustomer#002533837\t1992-08-01\t39989.8136337277\t8",
+      "sample_last": "2080405\tCustomer#002080405\t1993-07-01\t35099.40101037797\t9"
+    },
+    "q7": {
+      "query": "q7",
+      "status": "SUCCESS",
+      "time_seconds": 20.384,
+      "row_count": 100,
+      "sedona_gt_rows": 100,
+      "scalar_value": null,
+      "row_match": true,
+      "sample_first": "409656821\t0.0001\t11111.125936881339\t8.999987991142139e-9",
+      "sample_last": "418233545\t0.0001\t11111.126078713434\t8.99998787625845e-9"
+    }
+  }
+}

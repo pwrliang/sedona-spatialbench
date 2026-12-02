@@ -1,0 +1,89 @@
+{
+  "engine": "trino_cluster",
+  "scale_factor": 100.0,
+  "timestamp": "2026-11-12T21:32:10.280531+00:00",
+  "cluster_nodes": 16,
+  "results": [
+    {
+      "query": "q1",
+      "status": "success",
+      "running_time_s": 12.73,
+      "peak_rss_gib": 5.69,
+      "peak_total_mem_gib": 5.69,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q2",
+      "status": "success",
+      "running_time_s": 73.72,
+      "peak_rss_gib": 4.521,
+      "peak_total_mem_gib": 4.521,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q3",
+      "status": "success",
+      "running_time_s": 4.02,
+      "peak_rss_gib": 5.921,
+      "peak_total_mem_gib": 5.921,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 20.33,
+      "peak_rss_gib": 2.902,
+      "peak_total_mem_gib": 2.902,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q5",
+      "status": "success",
+      "running_time_s": 10.84,
+      "peak_rss_gib": 12.832,
+      "peak_total_mem_gib": 12.832,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q6",
+      "status": "success",
+      "running_time_s": 72.33,
+      "peak_rss_gib": 16.279,
+      "peak_total_mem_gib": 16.279,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q7",
+      "status": "success",
+      "running_time_s": 3.82,
+      "peak_rss_gib": 6.924,
+      "peak_total_mem_gib": 6.924,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q8",
+      "status": "success",
+      "running_time_s": 77.66,
+      "peak_rss_gib": 5.774,
+      "peak_total_mem_gib": 5.774,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    },
+    {
+      "query": "q9",
+      "status": "success",
+      "running_time_s": 3.99,
+      "peak_rss_gib": 0.09,
+      "peak_total_mem_gib": 0.09,
+      "disk_spill_gib": 0.0,
+      "error_message": null
+    }
+  ]
+}

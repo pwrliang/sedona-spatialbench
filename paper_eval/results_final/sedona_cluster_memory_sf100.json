@@ -1,0 +1,86 @@
+{
+  "engine": "sedona_cluster",
+  "scale_factor": 100.0,
+  "timestamp": "2026-11-12T21:28:27.718644+00:00",
+  "cluster_nodes": 16,
+  "total_cores": 128,
+  "results": [
+    {
+      "query": "q1",
+      "status": "success",
+      "running_time_s": 9.76,
+      "row_count": 100,
+      "peak_rss_gib": 0.0,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 29.11,
+      "error_message": null
+    },
+    {
+      "query": "q3",
+      "status": "success",
+      "running_time_s": 8.73,
+      "row_count": 84,
+      "peak_rss_gib": 19.2,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 27.07,
+      "error_message": null
+    },
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 27.49,
+      "row_count": 614,
+      "peak_rss_gib": 0.063,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 6.97,
+      "error_message": null
+    },
+    {
+      "query": "q5",
+      "status": "success",
+      "running_time_s": 36.05,
+      "row_count": 100,
+      "peak_rss_gib": 75.098,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 18.71,
+      "error_message": null
+    },
+    {
+      "query": "q7",
+      "status": "success",
+      "running_time_s": 9.28,
+      "row_count": 100,
+      "peak_rss_gib": 0.0,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 32.57,
+      "error_message": null
+    },
+    {
+      "query": "q8",
+      "status": "success",
+      "running_time_s": 183.59,
+      "row_count": 100,
+      "peak_rss_gib": 120.312,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 1745.66,
+      "error_message": null
+    },
+    {
+      "query": "q9",
+      "status": "success",
+      "running_time_s": 5.24,
+      "row_count": 100,
+      "peak_rss_gib": 0.0,
+      "disk_spill_gib": 0.0,
+      "memory_spilled_gib": 0.0,
+      "jvm_gc_time_sec": 0.89,
+      "error_message": null
+    }
+  ]
+}

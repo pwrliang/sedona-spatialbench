@@ -1,0 +1,454 @@
+{
+  "sedona_ground_truth": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 14.741,
+      "row_count": 100
+    },
+    "q2": {
+      "status": "SUCCESS",
+      "time_seconds": 176.88,
+      "row_count": 1,
+      "scalar_value": 53348
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 8.271,
+      "row_count": 84
+    },
+    "q4": {
+      "status": "SUCCESS",
+      "time_seconds": 27.249,
+      "row_count": 614
+    },
+    "q5": {
+      "status": "SUCCESS",
+      "time_seconds": 18.888,
+      "row_count": 100
+    },
+    "q6": {
+      "status": "SUCCESS",
+      "time_seconds": 206.832,
+      "row_count": 19
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 4.222,
+      "row_count": 100
+    },
+    "q8": {
+      "status": "SUCCESS",
+      "time_seconds": 37.906,
+      "row_count": 100
+    },
+    "q9": {
+      "status": "SUCCESS",
+      "time_seconds": 3.55,
+      "row_count": 100
+    },
+    "q10": {
+      "status": "SPEC",
+      "row_count": 100
+    },
+    "q11": {
+      "status": "SPEC",
+      "row_count": 1
+    },
+    "q12": {
+      "status": "SPEC",
+      "row_count": 100
+    }
+  },
+  "geomesa_64n": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 21.057,
+      "row_count": 100,
+      "first_val": "347695247",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q2": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "An error occurred while calling o72.collectToPython.\n: org.apache.spark.SparkException: Job 8 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellati"
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 10.887,
+      "row_count": 84,
+      "first_val": "1992-01-01 00:00:00",
+      "expected_rows": 84,
+      "row_match": true
+    },
+    "q4": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "An error occurred while calling o81.collectToPython.\n: org.apache.spark.SparkException: Job 14 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellat"
+    },
+    "q5": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": "[CANNOT_UP_CAST_DATATYPE] Cannot up cast input from \"STRUCT<convexHull: STRUCT<wkb: BINARY>>\" to \"STRUCT<wkb: BINARY>\".\nThe type path of the target object is:\n- root class: \"org.locationtech.jts.geom.Geometry\"\nYou can either add an explicit cast to the input data or choose a higher precision type of"
+    },
+    "q6": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "An error occurred while calling o90.collectToPython.\n: org.apache.spark.SparkException: Job 15 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellat"
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 7.883,
+      "row_count": 100,
+      "first_val": "409656821",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q8": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "An error occurred while calling o99.collectToPython.\n: org.apache.spark.SparkException: Job 18 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancellat"
+    },
+    "q9": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "An error occurred while calling o104.collectToPython.\n: org.apache.spark.SparkException: Job 20 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancella"
+    },
+    "q10": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": "An error occurred while calling o109.collectToPython.\n: org.apache.spark.SparkException: Job aborted due to stage failure: Total size of serialized results of 82 tasks (4.0 GiB) is bigger than spark.driver.maxResultSize (4.0 GiB)\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStage"
+    },
+    "q11": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "An error occurred while calling o113.collectToPython.\n: org.apache.spark.SparkException: Job 22 cancelled as part of cancellation of all jobs\n\tat org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)\n\tat org.apache.spark.scheduler.DAGScheduler.handleJobCancella"
+    },
+    "q12": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": "An error occurred while calling o118.collectToPython.\n: java.lang.IllegalStateException: Cannot call methods on a stopped SparkContext.\nThis stopped SparkContext was created at:\n\norg.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)\njava.base/jdk.internal.reflect.NativeConstru"
+    }
+  },
+  "geomesa_strong_scalability": {
+    "64": {
+      "q1": 21.057,
+      "q3": 10.887,
+      "q7": 7.883
+    },
+    "1": {
+      "q1": 91.241,
+      "q3": 136.963,
+      "q7": 146.967
+    },
+    "2": {
+      "q1": 57.689,
+      "q3": 75.362,
+      "q7": 90.221
+    },
+    "4": {
+      "q1": 29.219,
+      "q3": 36.883,
+      "q7": 40.359
+    },
+    "8": {
+      "q1": 19.762,
+      "q3": 21.86,
+      "q7": 23.478
+    },
+    "16": {
+      "q1": 12.195,
+      "q3": 12.708,
+      "q7": 12.809
+    },
+    "32": {
+      "q1": 9.118,
+      "q3": 7.894,
+      "q7": 7.862
+    }
+  },
+  "trino_64n": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 6.963,
+      "row_count": 100,
+      "first_val": "347695247",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q2": {
+      "status": "SUCCESS",
+      "time_seconds": 73.185,
+      "row_count": 1,
+      "first_val": "53348",
+      "expected_rows": 1,
+      "row_match": true,
+      "scalar_match": true
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 6.057,
+      "row_count": 84,
+      "first_val": "1992-01-01 00:00:00.000",
+      "expected_rows": 84,
+      "row_match": true
+    },
+    "q4": {
+      "status": "SUCCESS",
+      "time_seconds": 25.113,
+      "row_count": 614,
+      "first_val": "584360",
+      "expected_rows": 614,
+      "row_match": true
+    },
+    "q5": {
+      "status": "SUCCESS",
+      "time_seconds": 11.45,
+      "row_count": 100,
+      "first_val": "2533837",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q6": {
+      "status": "SUCCESS",
+      "time_seconds": 77.938,
+      "row_count": 19,
+      "first_val": "62584",
+      "expected_rows": 19,
+      "row_match": true
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 4.416,
+      "row_count": 100,
+      "first_val": "409656821",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q8": {
+      "status": "SUCCESS",
+      "time_seconds": 78.029,
+      "row_count": 100,
+      "first_val": "19135",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q9": {
+      "status": "SUCCESS",
+      "time_seconds": 3.998,
+      "row_count": 100,
+      "first_val": "88944",
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q10": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": "\nSET SESSION\nSET SESSION\nSET SESSION\nQuery 20261128_044040_00054_f5cfd failed: Query exceeded per-node memory limit of 16GB [Allocated: 16.00GB, Delta: 488.16kB, Top Consumers: {SpatialIndexBuilderOperator=15.06GB, ScanFilterAndProjectOperator-ConnectorPageSource=755MB, LazyOutputBuffer=207.92MB}]\n\n"
+    },
+    "q11": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": " The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (getting task status http://172.31.3.118:8085/v1/task/20261128_044056_00059_f5cfd.1.21.0 - 110 failures, failure duration 60.04s, total failed request time 14.03s)\n\n"
+    },
+    "q12": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": "er node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (updating task http://172.31.5.57:8085/v1/task/20261128_044314_00064_f5cfd.1.15.0 - 124 failures, failure duration 60.02s, total failed request time 0.09s)\n\n"
+    }
+  },
+  "trino_strong_scalability": {
+    "64": {
+      "q1": 6.963,
+      "q3": 6.057,
+      "q4": 25.113,
+      "q5": 11.45,
+      "q7": 4.416
+    },
+    "32": {
+      "q1": 5.187,
+      "q3": 5.193,
+      "q4": 23.454,
+      "q5": 17.321,
+      "q7": 4.361
+    },
+    "16": {
+      "q1": 4.767,
+      "q3": 5.132,
+      "q4": 24.078,
+      "q5": 30.734,
+      "q7": 5.176
+    },
+    "8": {
+      "q1": 8.306,
+      "q3": 6.816,
+      "q4": 26.102,
+      "q5": 61.609,
+      "q7": 12.135
+    },
+    "4": {
+      "q1": 10.768,
+      "q3": 11.573,
+      "q4": 37.034,
+      "q5": 148.106,
+      "q7": 12.322
+    },
+    "2": {
+      "q1": 13.088,
+      "q3": 19.508,
+      "q4": 47.093,
+      "q5": null,
+      "q7": 21.458
+    },
+    "1": {
+      "q1": 21.178,
+      "q3": 35.303,
+      "q4": 53.813,
+      "q5": null,
+      "q7": 40.734
+    }
+  },
+  "trino_weak_scalability": {
+    "64": {
+      "q1": 20.708,
+      "q3": 10.129,
+      "q4": 18.356,
+      "q5": 88.995,
+      "q6": 193.079,
+      "q7": 11.728
+    },
+    "32": {
+      "q1": 9.058,
+      "q3": 4.747,
+      "q4": 20.946,
+      "q5": 27.396,
+      "q6": 72.567,
+      "q7": 3.759
+    },
+    "16": {
+      "q1": 4.453,
+      "q3": 3.896,
+      "q4": 22.724,
+      "q5": 26.505,
+      "q6": 88.994,
+      "q7": 3.596
+    },
+    "8": {
+      "q1": 2.621,
+      "q3": 3.502,
+      "q4": 25.118,
+      "q5": 22.833,
+      "q6": 70.205,
+      "q7": 3.486
+    },
+    "4": {
+      "q1": 2.285,
+      "q3": 3.727,
+      "q4": 28.205,
+      "q5": 22.45,
+      "q6": 64.928,
+      "q7": 3.649
+    },
+    "2": {
+      "q1": 2.918,
+      "q3": 3.559,
+      "q4": 31.556,
+      "q5": 20.471,
+      "q6": 66.387,
+      "q7": 3.918
+    },
+    "1": {
+      "q1": 2.101,
+      "q3": 3.625,
+      "q4": 36.99,
+      "q5": 20.255,
+      "q6": 62.967,
+      "q7": 3.872
+    }
+  },
+  "asterixdb_64n": {
+    "q1": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q2": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 80.169,
+      "row_count": 0,
+      "first_val": null,
+      "expected_rows": 84,
+      "row_match": false
+    },
+    "q4": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q5": {
+      "status": "FAILED",
+      "time_seconds": null,
+      "error": "ASX1081: Cannot find function with signature spatialbench.st_convex_hull(1) (in line 6, at column 12)"
+    },
+    "q6": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q7": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q8": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q9": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q10": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q11": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q12": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    }
+  },
+  "asterixdb_strong_scalability": {
+    "64": {
+      "q3": 80.169
+    },
+    "32": {
+      "q3": 28.309
+    },
+    "16": {
+      "q3": 43.028
+    },
+    "8": {
+      "q3": 69.808
+    },
+    "4": {
+      "q3": 124.006
+    },
+    "2": {
+      "q3": 237.35
+    }
+  }
+}

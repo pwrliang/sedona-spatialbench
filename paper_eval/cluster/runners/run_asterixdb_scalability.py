@@ -7,6 +7,7 @@ on SpatialBench SF100.
 
 import argparse
 import json
+import statistics
 import logging
 import os
 import subprocess
@@ -122,6 +123,8 @@ def main():
     parser.add_argument("--nodes", type=int, required=True, choices=[1, 2, 4, 8, 16])
     parser.add_argument("--queries", default="q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--warmup", type=int, default=1)
+    parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--output-dir", default="/home/ubuntu/results")
     args = parser.parse_args()
 
@@ -175,19 +178,36 @@ def main():
 
         sql = QUERIES[q_name]
         logging.info(f"--- Running {q_name.upper()} on {args.nodes} nodes ---")
-        res = run_asterixdb_query(sql, timeout=args.timeout, host="master", port=19002)
+        warmup_time = None
+        run_times = []
+        status_str = "SUCCESS"
+        err_msg = None
+        for r_idx in range(-args.warmup, args.runs):
+            is_warmup = r_idx < 0
+            res = run_asterixdb_query(sql, timeout=args.timeout, host="master", port=19002)
+            if res["success"]:
+                dur = round(res["duration"], 4)
+                if is_warmup:
+                    warmup_time = dur
+                else:
+                    run_times.append(dur)
+            else:
+                status_str = "TIMEOUT" if res["timeout"] else "FAILED"
+                err_msg = res["error"]
+                break
 
-        status_str = "SUCCESS" if res["success"] else ("TIMEOUT" if res["timeout"] else "FAILED")
-        logging.info(f"Result for {q_name.upper()}: status={status_str}, duration={res['duration']}")
-
-        item = {
-            "query": q_name,
-            "nodes": args.nodes,
-            "status": status_str,
-            "mean": round(res["duration"], 4) if res["duration"] else None,
-            "run_1": round(res["duration"], 4) if res["duration"] else None,
-            "error": res["error"]
-        }
+        item = {"query": q_name, "nodes": args.nodes, "status": status_str, "warmup_time": warmup_time, "run_times": run_times, "error": err_msg}
+        if status_str == "SUCCESS" and run_times:
+            for idx, t in enumerate(run_times, 1):
+                item[f"run_{idx}"] = t
+            item["mean"] = round(sum(run_times) / len(run_times), 4)
+            item["std_dev"] = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
+            item["min"] = min(run_times)
+            item["max"] = max(run_times)
+        else:
+            item["mean"] = None
+            item["std_dev"] = None
+        logging.info(f"Result for {q_name.upper()}: status={status_str}, mean={item['mean']}, std_dev={item['std_dev']}")
         results.append(item)
 
         # Save incremental progress

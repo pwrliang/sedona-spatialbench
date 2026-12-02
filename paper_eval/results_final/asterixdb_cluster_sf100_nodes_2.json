@@ -1,0 +1,67 @@
+[
+  {
+    "query": "q1",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 91.4938,
+    "std_dev": 2.1356,
+    "run_times": [
+      93.219,
+      93.466,
+      92.357,
+      88.872,
+      89.555
+    ],
+    "warmup_time": 97.722
+  },
+  {
+    "query": "q3",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 162.6306,
+    "std_dev": 3.684,
+    "run_times": [
+      167.559,
+      157.819,
+      161.375,
+      161.68,
+      164.72
+    ],
+    "warmup_time": 171.629
+  },
+  {
+    "query": "q4",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 117.6154,
+    "std_dev": 2.9226,
+    "run_times": [
+      117.165,
+      114.957,
+      121.769,
+      114.96,
+      119.226
+    ],
+    "warmup_time": 124.613
+  },
+  {
+    "query": "q5",
+    "nodes": 2,
+    "status": "TIMEOUT",
+    "mean": null
+  },
+  {
+    "query": "q7",
+    "nodes": 2,
+    "status": "SUCCESS",
+    "mean": 138.6282,
+    "std_dev": 1.6529,
+    "run_times": [
+      137.375,
+      141.087,
+      136.929,
+      138.486,
+      139.264
+    ]
+  }
+]

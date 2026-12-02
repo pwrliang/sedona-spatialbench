@@ -1,0 +1,35 @@
+{
+  "engine": "sedonadb",
+  "scale_factor": 10.0,
+  "mode": "optimized",
+  "timestamp": "2026-11-20T03:02:59.761723+00:00",
+  "parquet_size_gib": 3.59,
+  "results": [
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 39.39,
+      "peak_rss_mib": 5229.76,
+      "peak_rss_gib": 5.107,
+      "peak_vmpeak_gib": 16.39,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 2218,
+      "error_message": null,
+      "memory_amplification": 1.42
+    },
+    {
+      "query": "q12",
+      "status": "success",
+      "running_time_s": 37.73,
+      "peak_rss_mib": 7706.75,
+      "peak_rss_gib": 7.526,
+      "peak_vmpeak_gib": 22.783,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 182,
+      "error_message": null,
+      "memory_amplification": 2.09
+    }
+  ]
+}

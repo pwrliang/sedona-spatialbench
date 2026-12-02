@@ -1,0 +1,927 @@
+{
+  "benchmark": "spatialbench_distribution_sensitivity_sf100_cluster",
+  "scale_factor": 100,
+  "trips_rows": 600000000,
+  "cluster": "AWS EC2 64 Worker Nodes + 1 Master (512 vCPUs, 2 TB RAM)",
+  "timeout_seconds": 1800,
+  "queries": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8"
+  ],
+  "engines": [
+    "sedona",
+    "trino",
+    "asterixdb"
+  ],
+  "generated_at": "2026-11-26T05:48:10.729808+00:00",
+  "distributions": {
+    "uniform": {
+      "label": "Uniform",
+      "generation_seconds": 32.79,
+      "engines": {
+        "sedona": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 6.648,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 300.1909,
+            "warmup_time": 272.043,
+            "run_times": [
+              297.8279,
+              275.166,
+              330.397,
+              289.6746,
+              307.8892
+            ],
+            "std_dev": 20.7008,
+            "min": 275.166,
+            "max": 330.397,
+            "row_count": 26
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 34.138,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 181.6378,
+            "warmup_time": 185.389,
+            "run_times": [
+              180.3495,
+              181.7601,
+              181.2286,
+              180.6343,
+              184.2165
+            ],
+            "std_dev": 1.541,
+            "min": 180.3495,
+            "max": 184.2165,
+            "row_count": 1
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 6.342,
+            "row_count": 84
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 20.5,
+            "row_count": 921
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 16.927,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 3.663,
+            "row_count": 100
+          }
+        },
+        "trino": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 4.753,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 25.2346,
+            "warmup_time": 30.132,
+            "run_times": [
+              24.118,
+              26.664,
+              25.629,
+              26.828,
+              22.934
+            ],
+            "std_dev": 1.6791,
+            "min": 22.934,
+            "max": 26.828,
+            "row_count": 26,
+            "first_val": "62584"
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 33.273,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 22.804,
+            "warmup_time": 23.456,
+            "run_times": [
+              22.866,
+              23.598,
+              21.327,
+              23.466,
+              22.763
+            ],
+            "std_dev": 0.9022,
+            "min": 21.327,
+            "max": 23.598,
+            "row_count": 1,
+            "first_val": "117253"
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 2.346,
+            "row_count": 84
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 16.849,
+            "row_count": 100
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 4.529,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 2.22,
+            "row_count": 1
+          }
+        },
+        "asterixdb": {
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 33.9078,
+            "warmup_time": 48.518,
+            "run_times": [
+              36.669,
+              35.531,
+              33.445,
+              31.89,
+              32.004
+            ],
+            "std_dev": 2.1313,
+            "min": 31.89,
+            "max": 36.669,
+            "row_count": 26,
+            "first_val": {
+              "z_zonekey": 62584,
+              "z_name": "Arizona",
+              "total_pickups": 700306,
+              "avg_distance": 2.9335204896145507e-05,
+              "avg_duration": 6106.0940474592535
+            }
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 5.5406,
+            "warmup_time": 5.47,
+            "run_times": [
+              5.515,
+              5.49,
+              5.516,
+              5.584,
+              5.598
+            ],
+            "std_dev": 0.0474,
+            "min": 5.49,
+            "max": 5.598,
+            "row_count": 1,
+            "first_val": {
+              "trip_count_in_coconino_county": 117253
+            }
+          }
+        }
+      }
+    },
+    "normal": {
+      "label": "Normal",
+      "generation_seconds": 32.76,
+      "engines": {
+        "sedona": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 2.939,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 105.101,
+            "warmup_time": 173.8187,
+            "run_times": [
+              122.4133,
+              97.1234,
+              125.6326,
+              77.2549,
+              103.0808
+            ],
+            "std_dev": 19.7762,
+            "min": 77.2549,
+            "max": 125.6326,
+            "row_count": 22
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 28.866,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 183.0233,
+            "warmup_time": 182.9275,
+            "run_times": [
+              182.2569,
+              181.2409,
+              181.6892,
+              184.8174,
+              185.1123
+            ],
+            "std_dev": 1.8116,
+            "min": 181.2409,
+            "max": 185.1123,
+            "row_count": 1
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 5.147,
+            "row_count": 84
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 27.436,
+            "row_count": 1228
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 13.436,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 3.379,
+            "row_count": 100
+          }
+        },
+        "trino": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 1.624,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 26.2344,
+            "warmup_time": 28.562,
+            "run_times": [
+              26.633,
+              24.24,
+              25.542,
+              28.479,
+              26.278
+            ],
+            "std_dev": 1.5537,
+            "min": 24.24,
+            "max": 28.479,
+            "row_count": 22,
+            "first_val": "62584"
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 31.1,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 22.4724,
+            "warmup_time": 20.31,
+            "run_times": [
+              23.48,
+              21.408,
+              20.839,
+              24.287,
+              22.348
+            ],
+            "std_dev": 1.4252,
+            "min": 20.839,
+            "max": 24.287,
+            "row_count": 1,
+            "first_val": "33430"
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 1.732,
+            "row_count": 84
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 20.775,
+            "row_count": 100
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 2.909,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 1.832,
+            "row_count": 1
+          }
+        },
+        "asterixdb": {
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 31.5302,
+            "warmup_time": 30.703,
+            "run_times": [
+              31.588,
+              31.072,
+              30.794,
+              33.884,
+              30.313
+            ],
+            "std_dev": 1.3944,
+            "min": 30.313,
+            "max": 33.884,
+            "row_count": 22,
+            "first_val": {
+              "z_zonekey": 62584,
+              "z_name": "Arizona",
+              "total_pickups": 391448,
+              "avg_distance": 2.9274846212012566e-05,
+              "avg_duration": 6093.821539514827
+            }
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 4.69,
+            "warmup_time": 4.706,
+            "run_times": [
+              4.672,
+              4.629,
+              4.725,
+              4.71,
+              4.714
+            ],
+            "std_dev": 0.0395,
+            "min": 4.629,
+            "max": 4.725,
+            "row_count": 1,
+            "first_val": {
+              "trip_count_in_coconino_county": 33430
+            }
+          }
+        }
+      }
+    },
+    "diagonal": {
+      "label": "Diagonal",
+      "generation_seconds": 32.47,
+      "engines": {
+        "sedona": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 4.206,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 665.2179,
+            "warmup_time": 689.4143,
+            "run_times": [
+              772.5376,
+              951.4588,
+              475.5135,
+              743.2427,
+              383.3369
+            ],
+            "std_dev": 231.8318,
+            "min": 383.3369,
+            "max": 951.4588,
+            "row_count": 33
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 43.862,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 189.6537,
+            "warmup_time": 191.0918,
+            "run_times": [
+              192.1559,
+              188.2374,
+              188.5359,
+              188.6797,
+              190.6595
+            ],
+            "std_dev": 1.6939,
+            "min": 188.2374,
+            "max": 192.1559,
+            "row_count": 1
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 4.124,
+            "row_count": 84
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 12.056,
+            "row_count": 681
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 12.232,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 2.824,
+            "row_count": 100
+          }
+        },
+        "trino": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 1.648,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 27.6824,
+            "warmup_time": 28.921,
+            "run_times": [
+              31.098,
+              27.968,
+              27.628,
+              24.966,
+              26.752
+            ],
+            "std_dev": 2.2358,
+            "min": 24.966,
+            "max": 31.098,
+            "row_count": 33,
+            "first_val": "62584"
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 28.418,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 22.8946,
+            "warmup_time": 22.977,
+            "run_times": [
+              24.103,
+              21.811,
+              23.015,
+              22.438,
+              23.106
+            ],
+            "std_dev": 0.8518,
+            "min": 21.811,
+            "max": 24.103,
+            "row_count": 1,
+            "first_val": "1668423"
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 1.717,
+            "row_count": 84
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 12.875,
+            "row_count": 100
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 2.717,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 1.753,
+            "row_count": 1
+          }
+        },
+        "asterixdb": {
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 49.0296,
+            "warmup_time": 55.157,
+            "run_times": [
+              50.901,
+              49.565,
+              48.267,
+              48.235,
+              48.18
+            ],
+            "std_dev": 1.1962,
+            "min": 48.18,
+            "max": 50.901,
+            "row_count": 33,
+            "first_val": {
+              "z_zonekey": 62584,
+              "z_name": "Arizona",
+              "total_pickups": 3640842,
+              "avg_distance": 2.930297442185172e-05,
+              "avg_duration": 6100.468942898374
+            }
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 16.102,
+            "warmup_time": 16.161,
+            "run_times": [
+              16.437,
+              16.01,
+              15.836,
+              16.025,
+              16.202
+            ],
+            "std_dev": 0.2277,
+            "min": 15.836,
+            "max": 16.437,
+            "row_count": 1,
+            "first_val": {
+              "trip_count_in_coconino_county": 1668423
+            }
+          }
+        }
+      }
+    },
+    "sierpinski": {
+      "label": "Sierpinski",
+      "generation_seconds": 33.5,
+      "engines": {
+        "sedona": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 4.576,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 314.4359,
+            "warmup_time": 251.5755,
+            "run_times": [
+              284.7684,
+              271.5244,
+              276.2168,
+              325.7347,
+              413.9352
+            ],
+            "std_dev": 59.6029,
+            "min": 271.5244,
+            "max": 413.9352,
+            "row_count": 4
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 43.128,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 185.3954,
+            "warmup_time": 184.5627,
+            "run_times": [
+              185.4013,
+              189.6685,
+              184.1446,
+              181.8156,
+              185.9469
+            ],
+            "std_dev": 2.8698,
+            "min": 181.8156,
+            "max": 189.6685,
+            "row_count": 1
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 3.947,
+            "row_count": 0
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 27.077,
+            "row_count": 1204
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 13.75,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 2.771,
+            "row_count": 100
+          }
+        },
+        "trino": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 1.514,
+            "row_count": 100
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 27.4888,
+            "warmup_time": 27.687,
+            "run_times": [
+              24.903,
+              25.877,
+              29.881,
+              26.138,
+              30.645
+            ],
+            "std_dev": 2.5881,
+            "min": 24.903,
+            "max": 30.645,
+            "row_count": 4,
+            "first_val": "62584"
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 34.648,
+            "row_count": 100
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 23.032,
+            "warmup_time": 22.988,
+            "run_times": [
+              23.162,
+              23.002,
+              25.586,
+              20.481,
+              22.929
+            ],
+            "std_dev": 1.8069,
+            "min": 20.481,
+            "max": 25.586,
+            "row_count": 1,
+            "first_val": "248257"
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 1.466,
+            "row_count": 0
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 18.584,
+            "row_count": 100
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 2.357,
+            "row_count": 100
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 1.839,
+            "row_count": 1
+          }
+        },
+        "asterixdb": {
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 38.548,
+            "warmup_time": 41.975,
+            "run_times": [
+              42.439,
+              37.614,
+              37.599,
+              37.568,
+              37.52
+            ],
+            "std_dev": 2.1754,
+            "min": 37.52,
+            "max": 42.439,
+            "row_count": 4,
+            "first_val": {
+              "z_zonekey": 62584,
+              "z_name": "Arizona",
+              "total_pickups": 1697527,
+              "avg_distance": 2.933013731151291e-05,
+              "avg_duration": 6104.764501536647
+            }
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 7.0634,
+            "warmup_time": 6.935,
+            "run_times": [
+              7.202,
+              6.952,
+              7.145,
+              7.12,
+              6.898
+            ],
+            "std_dev": 0.1312,
+            "min": 6.898,
+            "max": 7.202,
+            "row_count": 1,
+            "first_val": {
+              "trip_count_in_coconino_county": 248257
+            }
+          }
+        }
+      }
+    },
+    "hierarchicalthomas": {
+      "label": "Hierarchical Thomas",
+      "generation_seconds": 0.0,
+      "reused_from": "paper_eval/results/{sedona,trino}_cluster_sf100_optimized_nodes_64.json",
+      "engines": {
+        "sedona": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 5.9139,
+            "source": "sedona_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 176.79,
+            "warmup_time": 174.5022,
+            "run_times": [
+              173.9347,
+              187.8608,
+              175.5201,
+              174.7548,
+              171.8798
+            ],
+            "std_dev": 6.336,
+            "min": 171.8798,
+            "max": 187.8608,
+            "row_count": 1
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 4.4989,
+            "source": "sedona_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 27.6324,
+            "source": "sedona_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 14.0557,
+            "source": "sedona_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 145.9511,
+            "warmup_time": 171.0767,
+            "run_times": [
+              214.7906,
+              156.4274,
+              96.6373,
+              149.0029,
+              112.8973
+            ],
+            "std_dev": 45.7776,
+            "min": 96.6373,
+            "max": 214.7906,
+            "row_count": 19
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 4.1842,
+            "source": "sedona_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 37.031,
+            "source": "sedona_cluster_sf100_optimized_nodes_64.json"
+          }
+        },
+        "trino": {
+          "q1": {
+            "status": "SUCCESS",
+            "time_seconds": 6.963,
+            "source": "trino_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 71.4028,
+            "warmup_time": 63.38,
+            "run_times": [
+              68.892,
+              73.662,
+              76.574,
+              70.35,
+              67.536
+            ],
+            "std_dev": 3.6814,
+            "min": 67.536,
+            "max": 76.574,
+            "row_count": 1,
+            "first_val": "53348"
+          },
+          "q3": {
+            "status": "SUCCESS",
+            "time_seconds": 6.057,
+            "source": "trino_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q4": {
+            "status": "SUCCESS",
+            "time_seconds": 25.113,
+            "source": "trino_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q5": {
+            "status": "SUCCESS",
+            "time_seconds": 11.45,
+            "source": "trino_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 74.1696,
+            "warmup_time": 72.948,
+            "run_times": [
+              76.127,
+              78.204,
+              70.657,
+              75.04,
+              70.82
+            ],
+            "std_dev": 3.3326,
+            "min": 70.657,
+            "max": 78.204,
+            "row_count": 19,
+            "first_val": "62584"
+          },
+          "q7": {
+            "status": "SUCCESS",
+            "time_seconds": 4.416,
+            "source": "trino_cluster_sf100_optimized_nodes_64.json"
+          },
+          "q8": {
+            "status": "SUCCESS",
+            "time_seconds": 78.029,
+            "source": "trino_cluster_sf100_optimized_nodes_64.json"
+          }
+        },
+        "asterixdb": {
+          "q6": {
+            "status": "SUCCESS",
+            "time_seconds": 39.6474,
+            "warmup_time": 38.957,
+            "run_times": [
+              38.724,
+              40.871,
+              37.487,
+              37.619,
+              43.536
+            ],
+            "std_dev": 2.5619,
+            "min": 37.487,
+            "max": 43.536,
+            "row_count": 19,
+            "first_val": {
+              "z_zonekey": 62584,
+              "z_name": "Arizona",
+              "total_pickups": 484552,
+              "avg_distance": 2.955420677244111e-05,
+              "avg_duration": 6144.81972626261
+            }
+          },
+          "q2": {
+            "status": "SUCCESS",
+            "time_seconds": 6.0918,
+            "warmup_time": 6.127,
+            "run_times": [
+              6.089,
+              6.147,
+              6.206,
+              6.011,
+              6.006
+            ],
+            "std_dev": 0.0866,
+            "min": 6.006,
+            "max": 6.206,
+            "row_count": 1,
+            "first_val": {
+              "trip_count_in_coconino_county": 53348
+            }
+          }
+        }
+      }
+    }
+  },
+  "protocol": "1 warmup + 5 timed runs (mean and std_dev reported)"
+}

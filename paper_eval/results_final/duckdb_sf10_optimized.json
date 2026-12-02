@@ -1,0 +1,220 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-29T23:44:39.147430+00:00",
+  "results": [
+    {
+      "engine": "duckdb",
+      "version": "1.4.4",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-29T20:30:32.014694+00:00",
+      "total_time": 1608.75,
+      "results": [
+        {
+          "query": "q1",
+          "time_seconds": 0.306,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.39,
+          "run_times": [
+            0.33,
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "std_dev": 0.0134,
+          "min_time": 0.3,
+          "max_time": 0.33
+        },
+        {
+          "query": "q2",
+          "time_seconds": 0.744,
+          "row_count": 1,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.67,
+          "run_times": [
+            0.7,
+            0.76,
+            0.76,
+            0.74,
+            0.76
+          ],
+          "std_dev": 0.0261,
+          "min_time": 0.7,
+          "max_time": 0.76
+        },
+        {
+          "query": "q3",
+          "time_seconds": 0.478,
+          "row_count": 79,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.32,
+          "run_times": [
+            0.43,
+            0.44,
+            0.51,
+            0.5,
+            0.51
+          ],
+          "std_dev": 0.0396,
+          "min_time": 0.43,
+          "max_time": 0.51
+        },
+        {
+          "query": "q4",
+          "time_seconds": 0.502,
+          "row_count": 243,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 0.48,
+          "run_times": [
+            0.52,
+            0.52,
+            0.48,
+            0.49,
+            0.5
+          ],
+          "std_dev": 0.0179,
+          "min_time": 0.48,
+          "max_time": 0.52
+        },
+        {
+          "query": "q5",
+          "time_seconds": 4.398,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 4.42,
+          "run_times": [
+            4.43,
+            4.4,
+            4.44,
+            4.36,
+            4.36
+          ],
+          "std_dev": 0.0377,
+          "min_time": 4.36,
+          "max_time": 4.44
+        },
+        {
+          "query": "q6",
+          "time_seconds": 1.2,
+          "row_count": 3,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.22,
+          "run_times": [
+            1.18,
+            1.21,
+            1.19,
+            1.21,
+            1.21
+          ],
+          "std_dev": 0.0141,
+          "min_time": 1.18,
+          "max_time": 1.21
+        },
+        {
+          "query": "q7",
+          "time_seconds": 1.11,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 1.14,
+          "run_times": [
+            1.13,
+            1.12,
+            1.08,
+            1.13,
+            1.09
+          ],
+          "std_dev": 0.0235,
+          "min_time": 1.08,
+          "max_time": 1.13
+        },
+        {
+          "query": "q8",
+          "time_seconds": 2.256,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 2.32,
+          "run_times": [
+            2.28,
+            2.29,
+            2.23,
+            2.24,
+            2.24
+          ],
+          "std_dev": 0.027,
+          "min_time": 2.23,
+          "max_time": 2.29
+        },
+        {
+          "query": "q9",
+          "time_seconds": 678.946,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 682.34,
+          "run_times": [
+            681.25,
+            677.12,
+            676.36,
+            677.42,
+            682.58
+          ],
+          "std_dev": 2.7778,
+          "min_time": 676.36,
+          "max_time": 682.58
+        },
+        {
+          "query": "q10",
+          "time_seconds": 918.806,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 927.91,
+          "run_times": [
+            921.4,
+            915.86,
+            930.34,
+            920.31,
+            906.12
+          ],
+          "std_dev": 8.8266,
+          "min_time": 906.12,
+          "max_time": 930.34
+        },
+        {
+          "query": "q11",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "Query q11 exceeded 30-minute time limit (1800s) and was killed",
+          "warmup_time": null,
+          "run_times": null,
+          "std_dev": null,
+          "min_time": null,
+          "max_time": null
+        },
+        {
+          "query": "q12",
+          "time_seconds": null,
+          "row_count": null,
+          "status": "failed",
+          "error_message": "IO Error: Could not write file \".tmp/duckdb_temp_storage_S32K-2.tmp\": Disk quota exceeded",
+          "warmup_time": null,
+          "run_times": [],
+          "std_dev": 0.0,
+          "min_time": null,
+          "max_time": null
+        }
+      ]
+    }
+  ]
+}

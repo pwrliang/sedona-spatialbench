@@ -7,6 +7,7 @@ on SpatialBench SF100 under both Default and Optimized settings.
 
 import argparse
 import json
+import statistics
 import logging
 import os
 import subprocess
@@ -195,8 +196,13 @@ LIMIT 100
 }
 
 
-def run_trino_query(sql, timeout=600, host="127.0.0.1", port=8085, session_properties=None):
+def run_trino_query(sql, timeout=600, host="127.0.0.1", port=8085, session_properties=None, trino_cli=None):
     """Executes a query against Trino cluster with timeout enforcement."""
+    if not trino_cli:
+        trino_cli = os.environ.get("TRINO_CLI", "/fs/ess/PAS0350/geng/trino/trino")
+        if not os.path.exists(trino_cli):
+            trino_cli = "trino"
+
     session_prefix = ""
     if session_properties:
         for k, v in session_properties.items():
@@ -205,7 +211,7 @@ def run_trino_query(sql, timeout=600, host="127.0.0.1", port=8085, session_prope
     full_sql = session_prefix + sql.strip().rstrip(";") + ";"
 
     cmd = [
-        "/home/ubuntu/trino/trino",
+        trino_cli,
         "--server",
         f"http://{host}:{port}",
         "--catalog",
@@ -264,11 +270,13 @@ def run_trino_query(sql, timeout=600, host="127.0.0.1", port=8085, session_prope
 def main():
     parser = argparse.ArgumentParser(description="SpatialBench Runner for Trino Cluster")
     parser.add_argument("--scale-factor", type=int, default=100, help="SpatialBench scale factor")
-    parser.add_argument("--iterations", type=int, default=1, help="Benchmark iterations per query")
+    parser.add_argument("--warmup", type=int, default=1, help="Warmup runs per query")
+    parser.add_argument("--iterations", type=int, default=5, help="Timed benchmark iterations per query")
     parser.add_argument("--setting", choices=["default", "optimized"], default="default", help="Benchmark setting")
     parser.add_argument("--timeout", type=int, default=600, help="Query timeout in seconds")
     parser.add_argument("--host", default="127.0.0.1", help="Trino coordinator host")
     parser.add_argument("--port", type=int, default=8085, help="Trino coordinator port")
+    parser.add_argument("--trino-cli", default=os.environ.get("TRINO_CLI", "/fs/ess/PAS0350/geng/trino/trino"), help="Path to trino CLI executable")
     parser.add_argument("--output-dir", default="results", help="Directory for JSON results")
     parser.add_argument("--log-dir", default="logs", help="Directory for log files")
     args = parser.parse_args()
@@ -307,23 +315,32 @@ def main():
         sql = QUERIES[q_name]
         logging.info(f"--- Running {q_name.upper()} ({args.setting}) ---")
 
+        warmup_time = None
         run_times = []
         status = "SUCCESS"
         err_msg = None
 
-        for iteration in range(1, args.iterations + 1):
-            logging.info(f"  Iteration {iteration}/{args.iterations}...")
+        for iteration in range(1 - args.warmup, args.iterations + 1):
+            is_warmup = iteration <= 0
+            if is_warmup:
+                logging.info(f"  Warmup {iteration + args.warmup}/{args.warmup}...")
+            else:
+                logging.info(f"  Iteration {iteration}/{args.iterations}...")
             res = run_trino_query(
                 sql,
                 timeout=args.timeout,
                 host=args.host,
                 port=args.port,
                 session_properties=session_properties,
+                trino_cli=args.trino_cli,
             )
 
             if res["success"]:
                 logging.info(f"    Completed in {res['duration']:.3f}s")
-                run_times.append(res["duration"])
+                if is_warmup:
+                    warmup_time = round(res["duration"], 4)
+                else:
+                    run_times.append(round(res["duration"], 4))
             elif res["timeout"]:
                 logging.warning(f"    TIMEOUT after {args.timeout}s")
                 status = "TIMEOUT"
@@ -342,9 +359,12 @@ def main():
         }
 
         if status == "SUCCESS" and run_times:
+            q_entry["warmup_time"] = warmup_time
+            q_entry["run_times"] = [round(t, 4) for t in run_times]
             for idx, t in enumerate(run_times, 1):
                 q_entry[f"run_{idx}"] = round(t, 4)
             q_entry["mean"] = round(sum(run_times) / len(run_times), 4)
+            q_entry["std_dev"] = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
             q_entry["min"] = round(min(run_times), 4)
             q_entry["max"] = round(max(run_times), 4)
         else:

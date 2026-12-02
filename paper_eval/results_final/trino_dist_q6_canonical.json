@@ -1,0 +1,186 @@
+{
+  "engine": "trino",
+  "nodes": 64,
+  "distributions": {
+    "uniform": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 25.2346,
+        "warmup_time": 30.132,
+        "run_times": [
+          24.118,
+          26.664,
+          25.629,
+          26.828,
+          22.934
+        ],
+        "std_dev": 1.6791,
+        "min": 22.934,
+        "max": 26.828,
+        "row_count": 26,
+        "first_val": "62584"
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 22.804,
+        "warmup_time": 23.456,
+        "run_times": [
+          22.866,
+          23.598,
+          21.327,
+          23.466,
+          22.763
+        ],
+        "std_dev": 0.9022,
+        "min": 21.327,
+        "max": 23.598,
+        "row_count": 1,
+        "first_val": "117253"
+      }
+    },
+    "normal": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 26.2344,
+        "warmup_time": 28.562,
+        "run_times": [
+          26.633,
+          24.24,
+          25.542,
+          28.479,
+          26.278
+        ],
+        "std_dev": 1.5537,
+        "min": 24.24,
+        "max": 28.479,
+        "row_count": 22,
+        "first_val": "62584"
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 22.4724,
+        "warmup_time": 20.31,
+        "run_times": [
+          23.48,
+          21.408,
+          20.839,
+          24.287,
+          22.348
+        ],
+        "std_dev": 1.4252,
+        "min": 20.839,
+        "max": 24.287,
+        "row_count": 1,
+        "first_val": "33430"
+      }
+    },
+    "diagonal": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 27.6824,
+        "warmup_time": 28.921,
+        "run_times": [
+          31.098,
+          27.968,
+          27.628,
+          24.966,
+          26.752
+        ],
+        "std_dev": 2.2358,
+        "min": 24.966,
+        "max": 31.098,
+        "row_count": 33,
+        "first_val": "62584"
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 22.8946,
+        "warmup_time": 22.977,
+        "run_times": [
+          24.103,
+          21.811,
+          23.015,
+          22.438,
+          23.106
+        ],
+        "std_dev": 0.8518,
+        "min": 21.811,
+        "max": 24.103,
+        "row_count": 1,
+        "first_val": "1668423"
+      }
+    },
+    "sierpinski": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 27.4888,
+        "warmup_time": 27.687,
+        "run_times": [
+          24.903,
+          25.877,
+          29.881,
+          26.138,
+          30.645
+        ],
+        "std_dev": 2.5881,
+        "min": 24.903,
+        "max": 30.645,
+        "row_count": 4,
+        "first_val": "62584"
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 23.032,
+        "warmup_time": 22.988,
+        "run_times": [
+          23.162,
+          23.002,
+          25.586,
+          20.481,
+          22.929
+        ],
+        "std_dev": 1.8069,
+        "min": 20.481,
+        "max": 25.586,
+        "row_count": 1,
+        "first_val": "248257"
+      }
+    },
+    "hierarchicalthomas": {
+      "q6": {
+        "status": "SUCCESS",
+        "time_seconds": 74.1696,
+        "warmup_time": 72.948,
+        "run_times": [
+          76.127,
+          78.204,
+          70.657,
+          75.04,
+          70.82
+        ],
+        "std_dev": 3.3326,
+        "min": 70.657,
+        "max": 78.204,
+        "row_count": 19,
+        "first_val": "62584"
+      },
+      "q2": {
+        "status": "SUCCESS",
+        "time_seconds": 71.4028,
+        "warmup_time": 63.38,
+        "run_times": [
+          68.892,
+          73.662,
+          76.574,
+          70.35,
+          67.536
+        ],
+        "std_dev": 3.6814,
+        "min": 67.536,
+        "max": 76.574,
+        "row_count": 1,
+        "first_val": "53348"
+      }
+    }
+  }
+}

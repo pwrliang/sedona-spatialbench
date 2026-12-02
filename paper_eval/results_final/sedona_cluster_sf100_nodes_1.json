@@ -1,0 +1,100 @@
+[
+  {
+    "query": "q1",
+    "nodes": 1,
+    "status": "SUCCESS",
+    "warmup_time": 50.3999,
+    "run_times": [
+      46.285,
+      46.1128,
+      46.1544,
+      45.6651,
+      45.7085
+    ],
+    "run_1": 46.285,
+    "run_2": 46.1128,
+    "run_3": 46.1544,
+    "run_4": 45.6651,
+    "run_5": 45.7085,
+    "mean": 45.9852,
+    "std_dev": 0.2801,
+    "min": 45.6651,
+    "max": 46.285
+  },
+  {
+    "query": "q3",
+    "nodes": 1,
+    "status": "SUCCESS",
+    "warmup_time": 66.3896,
+    "run_times": [
+      64.9499,
+      64.648,
+      64.3525,
+      64.324,
+      64.5043
+    ],
+    "run_1": 64.9499,
+    "run_2": 64.648,
+    "run_3": 64.3525,
+    "run_4": 64.324,
+    "run_5": 64.5043,
+    "mean": 64.5557,
+    "std_dev": 0.2557,
+    "min": 64.324,
+    "max": 64.9499
+  },
+  {
+    "query": "q4",
+    "nodes": 1,
+    "status": "SUCCESS",
+    "warmup_time": 45.7091,
+    "run_times": [
+      43.9638,
+      44.1681,
+      44.2885,
+      44.4398,
+      44.1691
+    ],
+    "run_1": 43.9638,
+    "run_2": 44.1681,
+    "run_3": 44.2885,
+    "run_4": 44.4398,
+    "run_5": 44.1691,
+    "mean": 44.2059,
+    "std_dev": 0.1753,
+    "min": 43.9638,
+    "max": 44.4398
+  },
+  {
+    "query": "q5",
+    "nodes": 1,
+    "status": "FAILED",
+    "warmup_time": null,
+    "run_times": [],
+    "mean": null,
+    "std_dev": null,
+    "error": "An error occurred while calling o159.collectToPython"
+  },
+  {
+    "query": "q7",
+    "nodes": 1,
+    "status": "SUCCESS",
+    "warmup_time": 103.9482,
+    "run_times": [
+      100.2326,
+      100.3542,
+      99.9124,
+      100.5134,
+      99.9227
+    ],
+    "run_1": 100.2326,
+    "run_2": 100.3542,
+    "run_3": 99.9124,
+    "run_4": 100.5134,
+    "run_5": 99.9227,
+    "mean": 100.1871,
+    "std_dev": 0.2654,
+    "min": 99.9124,
+    "max": 100.5134
+  }
+]

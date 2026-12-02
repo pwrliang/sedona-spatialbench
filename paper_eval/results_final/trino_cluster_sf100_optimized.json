@@ -1,0 +1,188 @@
+[
+  {
+    "query": "q1",
+    "status": "SUCCESS",
+    "mean": 2.7427,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.3719,
+    "warmup_time": 12.0408,
+    "run_times": [
+      3.311,
+      2.9292,
+      2.5451,
+      2.4403,
+      2.488
+    ],
+    "effective_time": 2.7427
+  },
+  {
+    "query": "q2",
+    "status": "SUCCESS",
+    "mean": 71.4028,
+    "row_count": 1,
+    "row_match": true,
+    "error": null,
+    "std_dev": 3.6814,
+    "warmup_time": 63.38,
+    "run_times": [
+      68.892,
+      73.662,
+      76.574,
+      70.35,
+      67.536
+    ],
+    "effective_time": 71.4028
+  },
+  {
+    "query": "q3",
+    "status": "SUCCESS",
+    "mean": 4.2223,
+    "row_count": 84,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.2488,
+    "warmup_time": 5.474,
+    "run_times": [
+      4.6647,
+      4.1076,
+      4.1348,
+      4.0687,
+      4.1358
+    ],
+    "effective_time": 4.2223
+  },
+  {
+    "query": "q4",
+    "status": "SUCCESS",
+    "mean": 23.1222,
+    "row_count": 614,
+    "row_match": true,
+    "error": null,
+    "std_dev": 1.8582,
+    "warmup_time": 24.4444,
+    "run_times": [
+      22.8651,
+      22.2729,
+      22.2988,
+      26.3767,
+      21.7977
+    ],
+    "effective_time": 23.1222
+  },
+  {
+    "query": "q5",
+    "status": "SUCCESS",
+    "mean": 8.5094,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.234,
+    "warmup_time": 13.1906,
+    "run_times": [
+      8.8467,
+      8.6077,
+      8.506,
+      8.2602,
+      8.3263
+    ],
+    "effective_time": 8.5094
+  },
+  {
+    "query": "q6",
+    "status": "SUCCESS",
+    "mean": 74.1696,
+    "row_count": 19,
+    "row_match": true,
+    "error": null,
+    "std_dev": 3.3326,
+    "warmup_time": 72.948,
+    "run_times": [
+      76.127,
+      78.204,
+      70.657,
+      75.04,
+      70.82
+    ],
+    "effective_time": 74.1696
+  },
+  {
+    "query": "q7",
+    "status": "SUCCESS",
+    "mean": 3.6783,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.1438,
+    "warmup_time": 4.207,
+    "run_times": [
+      3.8559,
+      3.518,
+      3.6153,
+      3.8025,
+      3.6
+    ],
+    "effective_time": 3.6783
+  },
+  {
+    "query": "q8",
+    "status": "SUCCESS",
+    "mean": 79.2596,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 1.2377,
+    "warmup_time": 90.3204,
+    "run_times": [
+      78.3754,
+      80.6522,
+      80.577,
+      78.3012,
+      78.3923
+    ],
+    "effective_time": 79.2596
+  },
+  {
+    "query": "q9",
+    "status": "SUCCESS",
+    "mean": 3.7567,
+    "row_count": 100,
+    "row_match": true,
+    "error": null,
+    "std_dev": 0.2281,
+    "warmup_time": 4.0646,
+    "run_times": [
+      4.159,
+      3.7044,
+      3.681,
+      3.6283,
+      3.6107
+    ],
+    "effective_time": 3.7567
+  },
+  {
+    "query": "q10",
+    "status": "FAILED",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "\nSET SESSION\nSET SESSION\nSET SESSION\nQuery 20261128_044040_00054_f5cfd failed: Query exceeded per-node memory limit of 16GB [Allocated: 16.00GB, Delta: 488.16kB, Top Consumers: {SpatialIndexBuilderOperator=15.06GB, ScanFilterAndProjectOperator-ConnectorPageSource=755MB, LazyOutputBuffer=207.92MB}]\n\n"
+  },
+  {
+    "query": "q11",
+    "status": "FAILED",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": " The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (getting task status http://172.31.3.118:8085/v1/task/20261128_044056_00059_f5cfd.1.21.0 - 110 failures, failure duration 60.04s, total failed request time 14.03s)\n\n"
+  },
+  {
+    "query": "q12",
+    "status": "FAILED",
+    "mean": null,
+    "row_count": null,
+    "row_match": null,
+    "error": "er node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (updating task http://172.31.5.57:8085/v1/task/20261128_044314_00064_f5cfd.1.15.0 - 124 failures, failure duration 60.02s, total failed request time 0.09s)\n\n"
+  }
+]

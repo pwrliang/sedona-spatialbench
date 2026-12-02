@@ -1,0 +1,29 @@
+{
+  "benchmark": "spatialbench",
+  "version": "0.1.0",
+  "generated_at": "2026-11-06T00:35:55.182829+00:00",
+  "results": [
+    {
+      "engine": "duckdb",
+      "version": "1.4.4",
+      "scale_factor": 10.0,
+      "timestamp": "2026-11-06T00:20:29.061315+00:00",
+      "total_time": 925.92,
+      "results": [
+        {
+          "query": "q10",
+          "time_seconds": 925.92,
+          "row_count": 100,
+          "status": "success",
+          "error_message": null,
+          "run_times": [
+            925.92
+          ],
+          "std_dev": 0.0,
+          "min_time": 925.92,
+          "max_time": 925.92
+        }
+      ]
+    }
+  ]
+}

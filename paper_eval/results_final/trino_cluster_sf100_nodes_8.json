@@ -1,0 +1,27 @@
+[
+  {
+    "query": "q1",
+    "status": "SUCCESS",
+    "mean": 8.306
+  },
+  {
+    "query": "q3",
+    "status": "SUCCESS",
+    "mean": 6.816
+  },
+  {
+    "query": "q4",
+    "status": "SUCCESS",
+    "mean": 26.102
+  },
+  {
+    "query": "q5",
+    "status": "SUCCESS",
+    "mean": 61.609
+  },
+  {
+    "query": "q7",
+    "status": "SUCCESS",
+    "mean": 12.135
+  }
+]

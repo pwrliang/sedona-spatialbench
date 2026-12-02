@@ -1,0 +1,35 @@
+{
+  "engine": "polaris",
+  "scale_factor": 10.0,
+  "mode": "optimized",
+  "timestamp": "2026-11-20T03:32:56.881124+00:00",
+  "parquet_size_gib": 3.59,
+  "results": [
+    {
+      "query": "q4",
+      "status": "success",
+      "running_time_s": 169.68,
+      "peak_rss_mib": 36250.71,
+      "peak_rss_gib": 35.401,
+      "peak_vmpeak_gib": 47.851,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 47122,
+      "error_message": null,
+      "memory_amplification": 9.85
+    },
+    {
+      "query": "q12",
+      "status": "success",
+      "running_time_s": 348.53,
+      "peak_rss_mib": 51724.02,
+      "peak_rss_gib": 50.512,
+      "peak_vmpeak_gib": 63.184,
+      "disk_spill_bytes": 0,
+      "disk_spill_gib": 0.0,
+      "major_page_faults": 293,
+      "error_message": null,
+      "memory_amplification": 14.06
+    }
+  ]
+}

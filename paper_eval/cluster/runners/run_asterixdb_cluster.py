@@ -7,6 +7,7 @@ on SpatialBench SF100 queries Q1 to Q12.
 
 import argparse
 import json
+import statistics
 import logging
 import os
 import sys
@@ -321,6 +322,8 @@ def main():
     parser = argparse.ArgumentParser(description="AsterixDB Cluster SpatialBench Runner")
     parser.add_argument("--queries", default="q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--warmup", type=int, default=1)
+    parser.add_argument("--iterations", type=int, default=5)
     parser.add_argument("--host", default="master")
     parser.add_argument("--port", type=int, default=19002)
     parser.add_argument("--output", default="paper_eval/results/cluster_raw/asterixdb_cluster_sf100_default.json")
@@ -336,19 +339,38 @@ def main():
             continue
 
         sql = QUERIES[q_name]
-        logging.info(f"--- Running {q_name.upper()} ---")
-        res = run_asterixdb_query(sql, timeout=args.timeout, host=args.host, port=args.port)
+        logging.info(f"--- Running {q_name.upper()} ({args.warmup} warmup + {args.iterations} timed runs) ---")
+        warmup_time = None
+        run_times = []
+        status_str = "SUCCESS"
+        err_msg = None
+        for iteration in range(1 - args.warmup, args.iterations + 1):
+            is_warmup = iteration <= 0
+            res = run_asterixdb_query(sql, timeout=args.timeout, host=args.host, port=args.port)
+            if res["success"]:
+                if is_warmup:
+                    warmup_time = round(res["duration"], 4)
+                else:
+                    run_times.append(round(res["duration"], 4))
+            else:
+                status_str = "TIMEOUT" if res["timeout"] else "FAILED"
+                err_msg = res["error"]
+                break
 
-        status_str = "SUCCESS" if res["success"] else ("TIMEOUT" if res["timeout"] else "FAILED")
-        logging.info(f"Result for {q_name.upper()}: status={status_str}, duration={res['duration']}")
-
-        item = {
-            "query": q_name,
-            "status": status_str,
-            "mean": round(res["duration"], 4) if res["duration"] else None,
-            "run_1": round(res["duration"], 4) if res["duration"] else None,
-            "error": res["error"]
-        }
+        item = {"query": q_name, "status": status_str, "warmup_time": warmup_time, "error": err_msg}
+        if status_str == "SUCCESS" and run_times:
+            item["run_times"] = run_times
+            for idx, t in enumerate(run_times, 1):
+                item[f"run_{idx}"] = t
+            item["mean"] = round(sum(run_times) / len(run_times), 4)
+            item["std_dev"] = round(statistics.stdev(run_times), 4) if len(run_times) > 1 else 0.0
+            item["min"] = min(run_times)
+            item["max"] = max(run_times)
+        else:
+            item["mean"] = None
+            item["run_times"] = run_times
+            item["std_dev"] = None
+        logging.info(f"Result for {q_name.upper()}: status={status_str}, mean={item['mean']}, std_dev={item['std_dev']}")
         results.append(item)
 
     os.makedirs(os.path.dirname(args.output), exist_ok=True)

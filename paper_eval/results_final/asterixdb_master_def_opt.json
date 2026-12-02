@@ -1,0 +1,300 @@
+{
+  "version": "0.9.10-SNAPSHOT (master 042cb230)",
+  "default": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 5.8308,
+      "warmup_time": 11.294,
+      "run_times": [
+        5.903,
+        6.031,
+        5.874,
+        5.833,
+        5.513
+      ],
+      "std_dev": 0.1925,
+      "min": 5.513,
+      "max": 6.031,
+      "row_count": 100,
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q2": {
+      "status": "SUCCESS",
+      "time_seconds": 6.4516,
+      "warmup_time": 6.766,
+      "run_times": [
+        6.363,
+        6.704,
+        6.469,
+        6.285,
+        6.437
+      ],
+      "std_dev": 0.158,
+      "min": 6.285,
+      "max": 6.704,
+      "row_count": 1,
+      "expected_rows": 1,
+      "row_match": true
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 9.4644,
+      "warmup_time": 10.693,
+      "run_times": [
+        9.449,
+        9.764,
+        9.429,
+        9.521,
+        9.159
+      ],
+      "std_dev": 0.2166,
+      "min": 9.159,
+      "max": 9.764,
+      "row_count": 84,
+      "expected_rows": 84,
+      "row_match": true
+    },
+    "q4": {
+      "status": "SUCCESS",
+      "time_seconds": 28.3616,
+      "warmup_time": 28.747,
+      "run_times": [
+        28.315,
+        28.164,
+        28.459,
+        28.544,
+        28.326
+      ],
+      "std_dev": 0.146,
+      "min": 28.164,
+      "max": 28.544,
+      "row_count": 614,
+      "expected_rows": 614,
+      "row_match": true
+    },
+    "q5": {
+      "status": "SUCCESS",
+      "time_seconds": 25.6354,
+      "warmup_time": 27.051,
+      "run_times": [
+        25.389,
+        25.729,
+        25.686,
+        25.309,
+        26.064
+      ],
+      "std_dev": 0.3009,
+      "min": 25.309,
+      "max": 26.064,
+      "row_count": 100,
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q6": {
+      "status": "SUCCESS",
+      "time_seconds": 41.8982,
+      "warmup_time": 42.304,
+      "run_times": [
+        41.528,
+        40.776,
+        42.288,
+        43.391,
+        41.508
+      ],
+      "std_dev": 0.9911,
+      "min": 40.776,
+      "max": 43.391,
+      "row_count": 19,
+      "expected_rows": 19,
+      "row_match": true
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 9.5238,
+      "warmup_time": 9.164,
+      "run_times": [
+        9.232,
+        9.646,
+        9.589,
+        9.633,
+        9.519
+      ],
+      "std_dev": 0.1705,
+      "min": 9.232,
+      "max": 9.646,
+      "row_count": 100,
+      "expected_rows": 100,
+      "row_match": true
+    },
+    "q8": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q9": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q10": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q11": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    },
+    "q12": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "timed out"
+    }
+  },
+  "optimized": {
+    "q1": {
+      "status": "SUCCESS",
+      "time_seconds": 5.8888,
+      "warmup_time": 10.169,
+      "run_times": [
+        6.011,
+        5.824,
+        5.874,
+        6.112,
+        5.623
+      ],
+      "std_dev": 0.187,
+      "min": 5.623,
+      "max": 6.112
+    },
+    "q3": {
+      "status": "SUCCESS",
+      "time_seconds": 9.2106,
+      "warmup_time": 11.949,
+      "run_times": [
+        9.234,
+        9.117,
+        9.293,
+        9.422,
+        8.987
+      ],
+      "std_dev": 0.1664,
+      "min": 8.987,
+      "max": 9.422
+    },
+    "q4": {
+      "status": "SUCCESS",
+      "time_seconds": 28.8006,
+      "warmup_time": 28.991,
+      "run_times": [
+        29.134,
+        28.885,
+        28.686,
+        28.553,
+        28.745
+      ],
+      "std_dev": 0.2213,
+      "min": 28.553,
+      "max": 29.134
+    },
+    "q5": {
+      "status": "SUCCESS",
+      "time_seconds": 26.7332,
+      "warmup_time": 32.196,
+      "run_times": [
+        26.25,
+        27.217,
+        27.642,
+        26.756,
+        25.801
+      ],
+      "std_dev": 0.7354,
+      "min": 25.801,
+      "max": 27.642
+    },
+    "q7": {
+      "status": "SUCCESS",
+      "time_seconds": 9.2142,
+      "warmup_time": 8.976,
+      "run_times": [
+        9.423,
+        9.303,
+        9.185,
+        8.996,
+        9.164
+      ],
+      "std_dev": 0.1601,
+      "min": 8.996,
+      "max": 9.423
+    },
+    "q2": {
+      "status": "SUCCESS",
+      "time_seconds": 6.0918,
+      "warmup_time": 6.127,
+      "run_times": [
+        6.089,
+        6.147,
+        6.206,
+        6.011,
+        6.006
+      ],
+      "std_dev": 0.0866,
+      "min": 6.006,
+      "max": 6.206,
+      "row_count": 1,
+      "first_val": {
+        "trip_count_in_coconino_county": 53348
+      }
+    },
+    "q6": {
+      "status": "SUCCESS",
+      "time_seconds": 39.6474,
+      "warmup_time": 38.957,
+      "run_times": [
+        38.724,
+        40.871,
+        37.487,
+        37.619,
+        43.536
+      ],
+      "std_dev": 2.5619,
+      "min": 37.487,
+      "max": 43.536,
+      "row_count": 19,
+      "first_val": {
+        "z_zonekey": 62584,
+        "z_name": "Arizona",
+        "total_pickups": 484552,
+        "avg_distance": 2.955420677244111e-05,
+        "avg_duration": 6144.81972626261
+      }
+    },
+    "q8": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "Exceeded timeout"
+    },
+    "q9": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "Exceeded timeout"
+    },
+    "q10": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "Exceeded timeout"
+    },
+    "q11": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "Exceeded timeout"
+    },
+    "q12": {
+      "status": "TIMEOUT",
+      "time_seconds": null,
+      "error": "Exceeded timeout"
+    }
+  }
+}
