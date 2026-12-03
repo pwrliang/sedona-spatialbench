@@ -8,7 +8,7 @@
       "version": "0.5.1",
       "scale_factor": 10.0,
       "timestamp": "2026-12-02T01:39:06.867475+00:00",
-      "total_time": 806.56,
+      "total_time": 977.05,
       "results": [
         {
           "query": "q1",
@@ -192,15 +192,21 @@
         },
         {
           "query": "q11",
-          "time_seconds": null,
-          "row_count": null,
-          "status": "failed",
-          "error_message": "Query q11 crashed (process exit code: -9)",
-          "warmup_time": null,
-          "run_times": null,
-          "std_dev": null,
-          "min_time": null,
-          "max_time": null
+          "time_seconds": 170.484,
+          "row_count": 1,
+          "status": "success",
+          "error_message": null,
+          "warmup_time": 172.54,
+          "run_times": [
+            174.75,
+            172.48,
+            165.25,
+            173.88,
+            166.06
+          ],
+          "std_dev": 4.4912,
+          "min_time": 165.25,
+          "max_time": 174.75
         },
         {
           "query": "q12",
