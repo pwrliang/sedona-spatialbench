@@ -1,0 +1,37 @@
+{
+  "duckdb_version": "2.0.1",
+  "subsets": {
+    "non_county": {
+      "zone_count": 416031,
+      "avg_vertices": 114.9,
+      "max_vertices": 28404,
+      "matched_rows": 9988,
+      "warmup_s": 0.2238,
+      "runs_s": [
+        0.2169,
+        0.2302,
+        0.2208,
+        0.2268,
+        0.2244
+      ],
+      "mean_s": 0.2238,
+      "std_s": 0.0052
+    },
+    "county": {
+      "zone_count": 38679,
+      "avg_vertices": 2028.7,
+      "max_vertices": 345461,
+      "matched_rows": 508371,
+      "warmup_s": 15.6233,
+      "runs_s": [
+        15.7013,
+        15.7422,
+        15.8761,
+        16.3627,
+        15.8587
+      ],
+      "mean_s": 15.9082,
+      "std_s": 0.2648
+    }
+  }
+}
