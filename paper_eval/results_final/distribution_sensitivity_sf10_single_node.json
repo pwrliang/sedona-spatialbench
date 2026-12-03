@@ -97,39 +97,39 @@
         "spatial_polars": {
           "q2": {
             "query": "q2",
-            "time_seconds": 27.072,
+            "time_seconds": 27.142,
             "row_count": 1,
             "status": "success",
             "error_message": null,
-            "warmup_time": 27.19,
+            "warmup_time": 27.15,
             "run_times": [
-              27.09,
-              27.13,
-              26.91,
               27.19,
-              27.04
+              27.21,
+              27.18,
+              27.2,
+              26.93
             ],
-            "std_dev": 0.1059,
-            "min_time": 26.91,
-            "max_time": 27.19
+            "std_dev": 0.119,
+            "min_time": 26.93,
+            "max_time": 27.21
           },
           "q6": {
             "query": "q6",
-            "time_seconds": 39.274,
+            "time_seconds": 38.492,
             "row_count": 3,
             "status": "success",
             "error_message": null,
-            "warmup_time": 39.36,
+            "warmup_time": 38.58,
             "run_times": [
-              42.1,
-              38.44,
-              38.5,
-              38.63,
-              38.7
+              38.38,
+              38.4,
+              38.47,
+              38.66,
+              38.55
             ],
-            "std_dev": 1.5831,
-            "min_time": 38.44,
-            "max_time": 42.1
+            "std_dev": 0.1152,
+            "min_time": 38.38,
+            "max_time": 38.66
           }
         }
       }
