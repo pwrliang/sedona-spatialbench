@@ -1,35 +1,35 @@
 {
   "engine": "geopandas",
   "scale_factor": 10.0,
-  "mode": "optimized",
-  "timestamp": "2026-11-20T04:04:59.425748+00:00",
+  "mode": "default",
+  "timestamp": "2026-12-02T16:03:24.623248+00:00",
   "parquet_size_gib": 3.59,
   "results": [
     {
       "query": "q4",
       "status": "success",
-      "running_time_s": 122.43,
-      "peak_rss_mib": 52327.37,
-      "peak_rss_gib": 51.101,
-      "peak_vmpeak_gib": 64.564,
+      "running_time_s": 355.44,
+      "peak_rss_mib": 42173.11,
+      "peak_rss_gib": 41.185,
+      "peak_vmpeak_gib": 52.881,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 633,
+      "major_page_faults": 204706,
       "error_message": null,
-      "memory_amplification": 14.22
+      "memory_amplification": 11.46
     },
     {
       "query": "q12",
-      "status": "timeout",
-      "running_time_s": 1800.0,
-      "peak_rss_mib": 58308.72,
-      "peak_rss_gib": 56.942,
-      "peak_vmpeak_gib": 72.268,
+      "status": "success",
+      "running_time_s": 128.61,
+      "peak_rss_mib": 42034.26,
+      "peak_rss_gib": 41.049,
+      "peak_vmpeak_gib": 53.711,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 853,
-      "error_message": "Query exceeded 1800s limit",
-      "memory_amplification": 15.85
+      "major_page_faults": 1304,
+      "error_message": null,
+      "memory_amplification": 11.43
     }
   ]
 }

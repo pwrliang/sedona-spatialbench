@@ -5,15 +5,15 @@ import numpy as np
 # Publication style for VLDB
 plt.style.use("seaborn-v0_8-whitegrid" if "seaborn-v0_8-whitegrid" in plt.style.available else "default")
 
-engines = ["SedonaDB", "DuckDB", "ClickHouse", "Polaris", "GeoPandas", "PostGIS"]
+engines = ["SedonaDB", "DuckDB", "ClickHouse", "Polars", "GeoPandas", "PostGIS"]
 colors = ["#FF5722", "#F5D000", "#2B2B2B", "#0075FF", "#139C5A", "#336791"]
 hatches = ["..", "xx", "++", "**", "--", "//"]
 
 # We report Peak Proportional Set Size (PSS), which is equivalent to RSS for single-process
 # multi-threaded engines (DuckDB, SedonaDB, ClickHouse, Polaris, GeoPandas) and deduplicates
 # shared buffer pools across parallel worker processes for multi-process engines (PostGIS).
-q4_pss = [5.11, 2.85, 22.54, 35.40, 51.10, 19.42]
-q12_pss = [7.53, 48.55, 21.20, 50.51, 56.94, 44.20]
+q4_pss = [5.87, 4.09, 19.22, 30.95, 41.19, 19.42]
+q12_pss = [7.49, 11.32, 18.33, 36.28, 41.05, 44.20]
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(3.65, 1.95), sharey=True)
 y = np.arange(len(engines))[::-1] # SedonaDB at the top

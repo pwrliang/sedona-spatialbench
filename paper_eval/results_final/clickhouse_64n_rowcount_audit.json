@@ -7,7 +7,7 @@
     "q1": {
       "query": "q1",
       "status": "SUCCESS",
-      "time_seconds": 13.127,
+      "time_seconds": 9.349,
       "row_count": 100,
       "sedona_gt_rows": 100,
       "scalar_value": null,
@@ -18,7 +18,7 @@
     "q2": {
       "query": "q2",
       "status": "SUCCESS",
-      "time_seconds": 12.901,
+      "time_seconds": 3.582,
       "row_count": 1,
       "sedona_gt_rows": 1,
       "scalar_value": 53348,
@@ -29,7 +29,7 @@
     "q3": {
       "query": "q3",
       "status": "SUCCESS",
-      "time_seconds": 16.64,
+      "time_seconds": 7.364,
       "row_count": 84,
       "sedona_gt_rows": 84,
       "scalar_value": null,
@@ -40,7 +40,7 @@
     "q5": {
       "query": "q5",
       "status": "SUCCESS",
-      "time_seconds": 244.89,
+      "time_seconds": 182.026,
       "row_count": 100,
       "sedona_gt_rows": 100,
       "scalar_value": null,
@@ -51,7 +51,7 @@
     "q7": {
       "query": "q7",
       "status": "SUCCESS",
-      "time_seconds": 20.384,
+      "time_seconds": 21.071,
       "row_count": 100,
       "sedona_gt_rows": 100,
       "scalar_value": null,

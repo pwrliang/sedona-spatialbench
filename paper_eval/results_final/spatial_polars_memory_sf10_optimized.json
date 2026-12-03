@@ -1,35 +1,35 @@
 {
-  "engine": "polaris",
+  "engine": "spatial_polars",
   "scale_factor": 10.0,
-  "mode": "optimized",
-  "timestamp": "2026-11-20T03:32:56.881124+00:00",
+  "mode": "default",
+  "timestamp": "2026-12-02T03:19:05.316031+00:00",
   "parquet_size_gib": 3.59,
   "results": [
     {
       "query": "q4",
       "status": "success",
-      "running_time_s": 169.68,
-      "peak_rss_mib": 36250.71,
-      "peak_rss_gib": 35.401,
-      "peak_vmpeak_gib": 47.851,
+      "running_time_s": 53.79,
+      "peak_rss_mib": 31696.62,
+      "peak_rss_gib": 30.954,
+      "peak_vmpeak_gib": 53.178,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 47122,
+      "major_page_faults": 188,
       "error_message": null,
-      "memory_amplification": 9.85
+      "memory_amplification": 8.62
     },
     {
       "query": "q12",
       "status": "success",
-      "running_time_s": 348.53,
-      "peak_rss_mib": 51724.02,
-      "peak_rss_gib": 50.512,
-      "peak_vmpeak_gib": 63.184,
+      "running_time_s": 779.78,
+      "peak_rss_mib": 37146.59,
+      "peak_rss_gib": 36.276,
+      "peak_vmpeak_gib": 54.8,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 293,
+      "major_page_faults": 32,
       "error_message": null,
-      "memory_amplification": 14.06
+      "memory_amplification": 10.1
     }
   ]
 }

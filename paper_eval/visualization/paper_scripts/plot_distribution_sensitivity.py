@@ -42,7 +42,7 @@ HATCHES = {
 LABELS = {
     "sedonadb": "SedonaDB",
     "duckdb": "DuckDB",
-    "spatial_polars": "Polaris",
+    "spatial_polars": "Polars",
     "sedona": "Sedona",
     "trino": "Trino",
     "asterixdb": "AsterixDB",

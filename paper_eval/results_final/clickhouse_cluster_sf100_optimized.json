@@ -3,125 +3,125 @@
     "query": "q1",
     "status": "SUCCESS",
     "iterations": 5,
-    "warmup_time": 11.906,
+    "warmup_time": 11.632,
     "run_times": [
-      11.478,
-      11.031,
-      10.809,
-      11.042,
-      10.978
+      4.977,
+      2.706,
+      1.369,
+      1.163,
+      0.942
     ],
-    "run_1": 11.478,
-    "run_2": 11.031,
-    "run_3": 10.809,
-    "run_4": 11.042,
-    "run_5": 10.978,
-    "mean": 11.0676,
-    "std_dev": 0.2477,
-    "min": 10.809,
-    "max": 11.478
+    "run_1": 4.977,
+    "run_2": 2.706,
+    "run_3": 1.369,
+    "run_4": 1.163,
+    "run_5": 0.942,
+    "mean": 2.2314,
+    "std_dev": 1.6816,
+    "min": 0.942,
+    "max": 4.977
   },
   {
     "query": "q2",
     "status": "SUCCESS",
     "iterations": 5,
-    "warmup_time": 11.572,
+    "warmup_time": 0.756,
     "run_times": [
-      9.435,
-      10.976,
-      10.436,
-      9.801,
-      10.821
+      0.737,
+      0.649,
+      0.76,
+      0.666,
+      0.774
     ],
-    "run_1": 9.435,
-    "run_2": 10.976,
-    "run_3": 10.436,
-    "run_4": 9.801,
-    "run_5": 10.821,
-    "mean": 10.2938,
-    "std_dev": 0.6603,
-    "min": 9.435,
-    "max": 10.976
+    "run_1": 0.737,
+    "run_2": 0.649,
+    "run_3": 0.76,
+    "run_4": 0.666,
+    "run_5": 0.774,
+    "mean": 0.7172,
+    "std_dev": 0.0564,
+    "min": 0.649,
+    "max": 0.774
   },
   {
     "query": "q3",
     "status": "SUCCESS",
     "iterations": 5,
-    "warmup_time": 15.142,
+    "warmup_time": 2.924,
     "run_times": [
-      15.713,
-      15.396,
-      15.346,
-      15.418,
-      15.72
+      1.972,
+      1.594,
+      1.279,
+      1.227,
+      1.228
     ],
-    "run_1": 15.713,
-    "run_2": 15.396,
-    "run_3": 15.346,
-    "run_4": 15.418,
-    "run_5": 15.72,
-    "mean": 15.5186,
-    "std_dev": 0.1825,
-    "min": 15.346,
-    "max": 15.72
+    "run_1": 1.972,
+    "run_2": 1.594,
+    "run_3": 1.279,
+    "run_4": 1.227,
+    "run_5": 1.228,
+    "mean": 1.46,
+    "std_dev": 0.3244,
+    "min": 1.227,
+    "max": 1.972
   },
   {
     "query": "q4",
-    "status": "TIMEOUT",
+    "status": "FAILED",
     "iterations": 5,
     "mean": null,
-    "error": "Query timed out after 1800 seconds"
+    "error": "0.001\n0.000\n0.000\n0.000\n0.000\n0.001\n737.392\nReceived exception from server (version 26.12.1):\nCode: 33. DB::Exception: Received from localhost:9010. DB::Exception: Cannot read all data. Bytes read: 1009281. Bytes expected: 1048601: while receiving packet from worker-23:9010, 172.31.14.37, local address: 172.31.15.123:33242: While executing Remote. (CANNOT_READ_ALL_DATA)\n(query: -- Q4 (ClickHouse): Zone distribution of top 1000 trips by tip amount\nSELECT z.z_zonekey, z.z_name, COUNT(*) AS trip_count\nFROM (SELECT z_zonekey, z_name, readWKB(z_boundary) AS boundary FROM zone) z\nJOIN (\n    SELECT readWKB(t_pickuploc) AS pt\n    FROM trip\n    ORDER BY t_tip DESC, t_tripkey ASC\n    LIMIT 1000\n) top_trips ON geometryIntersectCartesian(top_trips.pt, z.boundary)\nGROUP BY z.z_zonekey, z.z_name\nORDER BY trip_count DESC, z.z_zonekey ASC;)"
   },
   {
     "query": "q5",
     "status": "SUCCESS",
     "iterations": 5,
-    "warmup_time": 293.231,
+    "warmup_time": 184.665,
     "run_times": [
-      292.689,
-      294.514,
-      295.631,
-      295.925,
-      295.23
+      178.449,
+      190.091,
+      182.929,
+      189.136,
+      178.551
     ],
-    "run_1": 292.689,
-    "run_2": 294.514,
-    "run_3": 295.631,
-    "run_4": 295.925,
-    "run_5": 295.23,
-    "mean": 294.7978,
-    "std_dev": 1.2922,
-    "min": 292.689,
-    "max": 295.925
+    "run_1": 178.449,
+    "run_2": 190.091,
+    "run_3": 182.929,
+    "run_4": 189.136,
+    "run_5": 178.551,
+    "mean": 183.8312,
+    "std_dev": 5.5899,
+    "min": 178.449,
+    "max": 190.091
   },
   {
     "query": "q6",
-    "status": "TIMEOUT",
+    "status": "FAILED",
     "iterations": 5,
     "mean": null,
-    "error": "Query timed out after 1800 seconds"
+    "error": "0.001\n0.000\n0.000\n0.000\n0.000\n0.000\n1372.762\nReceived exception from server (version 26.12.1):\nCode: 210. DB::Exception: Received from localhost:9010. DB::Exception: Connection reset by peer, while reading from socket (peer: 172.31.3.118:9010, local: 172.31.15.123:42130): while receiving packet from worker-57:9010, 172.31.3.118, local address: 172.31.15.123:42130: While executing Remote. (NETWORK_ERROR)\n(query: -- Q6 (ClickHouse): Zone statistics for trips intersecting a bounding box\nWITH filtered_zones AS (\n    SELECT z_zonekey, z_name, readWKB(z_boundary) AS boundary\n    FROM zone\n    WHERE geometryIntersectCartesian(\n        readWKT('POLYGON((-112.2110 34.4197, -111.3110 34.4197, -111.3110 35.3197, -112.2110 35.3197, -112.2110 34.4197))'),\n        readWKB(z_boundary)\n    )\n)\nSELECT\n   z.z_zonekey, z.z_name,\n   COUNT(t.t_tripkey) AS total_pickups,\n   AVG(t.t_distance) AS avg_distance,\n   AVG(dateDiff('second', t.t_pickuptime, t.t_dropofftime)) AS avg_duration\nFROM trip t\nJOIN filtered_zones z ON geometryIntersectCartesian(readWKB(t.t_pickuploc), z.boundary)\nGROUP BY z.z_zonekey, z.z_name\nORDER BY total_pickups DESC, z.z_zonekey ASC;)"
   },
   {
     "query": "q7",
     "status": "SUCCESS",
     "iterations": 5,
-    "warmup_time": 19.413,
+    "warmup_time": 22.255,
     "run_times": [
-      19.534,
-      19.555,
-      19.475,
-      19.338,
-      19.125
+      21.948,
+      21.883,
+      21.765,
+      22.865,
+      24.891
     ],
-    "run_1": 19.534,
-    "run_2": 19.555,
-    "run_3": 19.475,
-    "run_4": 19.338,
-    "run_5": 19.125,
-    "mean": 19.4054,
-    "std_dev": 0.1781,
-    "min": 19.125,
-    "max": 19.555
+    "run_1": 21.948,
+    "run_2": 21.883,
+    "run_3": 21.765,
+    "run_4": 22.865,
+    "run_5": 24.891,
+    "mean": 22.6704,
+    "std_dev": 1.3163,
+    "min": 21.765,
+    "max": 24.891
   },
   {
     "query": "q8",
@@ -156,6 +156,6 @@
     "status": "FAILED",
     "iterations": 5,
     "mean": null,
-    "error": "0.001\n0.000\n0.000\n0.000\n0.000\n0.000\n174.238\nReceived exception from server (version 26.10.3):\nCode: 241. DB::Exception: Received from localhost:9010. DB::Exception: (total) memory limit exceeded: would use 25.57 GiB (attempt to allocate chunk of 6.00 MiB), current RSS: 25.57 GiB, maximum: 25.57 GiB. OvercommitTracker decision: Query was selected to stop by OvercommitTracker. Untracked memory across all threads: -9.20 MiB: While executing JoiningTransform. (MEMORY_LIMIT_EXCEEDED)\n(query: -- Q12 (ClickHouse): Nearest buildings to trip pickups (KNN join)\nWITH trip_sampled AS (\n   SELECT t_tripkey, readWKBPoint(t_pickuploc) AS pt\n   FROM trip\n),\nbuildings AS (\n   SELECT b_buildingkey, readWKBPolygon(b_boundary) AS boundary\n   FROM building\n)\nSELECT\n   ranked.t_tripkey,\n   AVG(ranked.dist) AS avg_distance_to_5_nearest\nFROM (\n   SELECT\n       t.t_tripkey,\n       polygonsDistanceCartesian(b.boundary, [[t.pt]]) AS dist,\n       row_number() OVER (PARTITION BY t.t_tripkey ORDER BY dist ASC) AS rn\n   FROM trip_sampled t\n   CROSS JOIN buildings b\n) ranked\nWHERE rn <= 5\nGROUP BY t_tripkey\nORDER BY avg_distance_to_5_nearest DESC, t_tripkey ASC\nLIMIT 100;)"
+    "error": "0.001\n0.000\n0.000\n0.000\n0.000\n0.000\n222.116\nReceived exception from server (version 26.12.1):\nCode: 241. DB::Exception: Received from localhost:9010. DB::Exception: (total) memory limit exceeded: would use 25.97 GiB (attempt to allocate chunk of 5.67 MiB), current RSS: 25.96 GiB, maximum: 25.97 GiB. OvercommitTracker decision: Query was selected to stop by OvercommitTracker. Untracked memory across all threads: 1.77 MiB: while executing 'FUNCTION polygonsDistanceCartesian(__table4.boundary :: 2, array(array(__table2.pt)) :: 1) -> polygonsDistanceCartesian(__table4.boundary, array(array(__table2.pt))) Float64 : 3'. (MEMORY_LIMIT_EXCEEDED)\n(query: -- Q12 (ClickHouse): Nearest buildings to trip pickups (KNN join)\nWITH trip_sampled AS (\n   SELECT t_tripkey, readWKBPoint(t_pickuploc) AS pt\n   FROM trip\n),\nbuildings AS (\n   SELECT b_buildingkey, readWKBPolygon(b_boundary) AS boundary\n   FROM building\n)\nSELECT\n   ranked.t_tripkey,\n   AVG(ranked.dist) AS avg_distance_to_5_nearest\nFROM (\n   SELECT\n       t.t_tripkey,\n       polygonsDistanceCartesian(b.boundary, [[t.pt]]) AS dist,\n       row_number() OVER (PARTITION BY t.t_tripkey ORDER BY dist ASC) AS rn\n   FROM trip_sampled t\n   CROSS JOIN buildings b\n) ranked\nWHERE rn <= 5\nGROUP BY t_tripkey\nORDER BY avg_distance_to_5_nearest DESC, t_tripkey ASC\nLIMIT 100;)"
   }
 ]

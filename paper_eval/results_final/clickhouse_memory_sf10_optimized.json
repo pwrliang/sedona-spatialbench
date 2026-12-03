@@ -1,35 +1,35 @@
 {
   "engine": "clickhouse",
   "scale_factor": 10.0,
-  "mode": "optimized",
-  "timestamp": "2026-11-20T03:24:18.672731+00:00",
+  "mode": "default",
+  "timestamp": "2026-12-02T18:17:14.151014+00:00",
   "parquet_size_gib": 3.59,
   "results": [
     {
       "query": "q4",
       "status": "success",
-      "running_time_s": 17.07,
-      "peak_rss_mib": 274.43,
-      "peak_rss_gib": 0.268,
-      "peak_vmpeak_gib": 1.678,
+      "running_time_s": 226.69,
+      "peak_rss_mib": 19681.28,
+      "peak_rss_gib": 19.22,
+      "peak_vmpeak_gib": 48.807,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 914,
+      "major_page_faults": 14,
       "error_message": null,
-      "memory_amplification": 0.07
+      "memory_amplification": 5.35
     },
     {
       "query": "q12",
       "status": "success",
-      "running_time_s": 0.23,
-      "peak_rss_mib": 168.12,
-      "peak_rss_gib": 0.164,
-      "peak_vmpeak_gib": 0.794,
+      "running_time_s": 79.85,
+      "peak_rss_mib": 18767.55,
+      "peak_rss_gib": 18.328,
+      "peak_vmpeak_gib": 26.786,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 0,
+      "major_page_faults": 18,
       "error_message": null,
-      "memory_amplification": 0.05
+      "memory_amplification": 5.1
     }
   ]
 }

@@ -123,7 +123,7 @@ ENGINE_LABELS = {
     "duckdb": "DuckDB",
     "sedonadb": "SedonaDB",
     "clickhouse": "ClickHouse",
-    "spatial_polars": "Polaris (Spatial Polars)",
+    "spatial_polars": "Polars",
     "geopandas": "GeoPandas",
     "dask_geopandas": "Dask-GeoPandas",
     "spatialite": "SpatiaLite",

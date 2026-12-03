@@ -2,34 +2,34 @@
   "engine": "duckdb",
   "scale_factor": 10.0,
   "mode": "optimized",
-  "timestamp": "2026-11-20T03:24:01.368530+00:00",
+  "timestamp": "2026-12-02T15:19:52.914413+00:00",
   "parquet_size_gib": 3.59,
   "results": [
     {
       "query": "q4",
       "status": "success",
-      "running_time_s": 0.71,
-      "peak_rss_mib": 2917.79,
-      "peak_rss_gib": 2.849,
-      "peak_vmpeak_gib": 8.615,
+      "running_time_s": 1.76,
+      "peak_rss_mib": 4189.67,
+      "peak_rss_gib": 4.091,
+      "peak_vmpeak_gib": 15.83,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
       "major_page_faults": 0,
       "error_message": null,
-      "memory_amplification": 0.79
+      "memory_amplification": 1.14
     },
     {
       "query": "q12",
-      "status": "success",
-      "running_time_s": 1260.89,
-      "peak_rss_mib": 49713.07,
-      "peak_rss_gib": 48.548,
-      "peak_vmpeak_gib": 58.343,
+      "status": "timeout",
+      "running_time_s": 1800.05,
+      "peak_rss_mib": 11591.73,
+      "peak_rss_gib": 11.32,
+      "peak_vmpeak_gib": 25.292,
       "disk_spill_bytes": 0,
       "disk_spill_gib": 0.0,
-      "major_page_faults": 389,
-      "error_message": null,
-      "memory_amplification": 13.51
+      "major_page_faults": 20,
+      "error_message": "Query exceeded 1800s limit",
+      "memory_amplification": 3.15
     }
   ]
 }

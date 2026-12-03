@@ -89,9 +89,9 @@ for ax, (q, title) in zip(axes, queries):
             all_labels[eng] = engine_names[eng]
 
     ax.set_yscale('log')
-    ax.set_ylim(1.2, 1300)
-    ax.set_yticks([2, 10, 100, 500])
-    ax.set_yticklabels(['2', '10', '100', '500'], fontsize=6.2)
+    ax.set_ylim(0.7, 1300)
+    ax.set_yticks([1, 10, 100, 500])
+    ax.set_yticklabels(['1', '10', '100', '500'], fontsize=6.2)
     ax.set_xticks(range(len(nodes)))
     ax.set_xticklabels([str(n) for n in nodes], fontsize=6.2, fontweight='bold')
     ax.set_xlabel(f'Number of Nodes\n{title}', fontsize=6.8, fontweight='bold', labelpad=2)
