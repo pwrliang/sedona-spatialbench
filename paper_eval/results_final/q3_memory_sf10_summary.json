@@ -1,0 +1,72 @@
+{
+  "sedonadb": {
+    "query": "q3",
+    "status": "success",
+    "running_time_s": 29.25,
+    "peak_rss_mib": 2730.46,
+    "peak_rss_gib": 2.666,
+    "peak_vmpeak_gib": 9.715,
+    "disk_spill_bytes": 0,
+    "disk_spill_gib": 0.0,
+    "major_page_faults": 2704,
+    "error_message": null,
+    "memory_amplification": 0.74
+  },
+  "duckdb": {
+    "query": "q3",
+    "status": "success",
+    "running_time_s": 3.7,
+    "peak_rss_mib": 2518.24,
+    "peak_rss_gib": 2.459,
+    "peak_vmpeak_gib": 12.229,
+    "disk_spill_bytes": 0,
+    "disk_spill_gib": 0.0,
+    "major_page_faults": 593,
+    "error_message": null,
+    "memory_amplification": 0.68
+  },
+  "clickhouse": {
+    "query": "q3",
+    "status": "success",
+    "running_time_s": 3.56,
+    "peak_rss_mib": 1893.68,
+    "peak_rss_gib": 1.849,
+    "peak_vmpeak_gib": 5.888,
+    "disk_spill_bytes": 0,
+    "disk_spill_gib": 0.0,
+    "major_page_faults": 1456,
+    "error_message": null,
+    "memory_amplification": 0.51
+  },
+  "spatial_polars": {
+    "query": "q3",
+    "status": "success",
+    "running_time_s": 66.74,
+    "peak_rss_mib": 5444.4,
+    "peak_rss_gib": 5.317,
+    "peak_vmpeak_gib": 17.665,
+    "disk_spill_bytes": 0,
+    "disk_spill_gib": 0.0,
+    "major_page_faults": 2301,
+    "error_message": null,
+    "memory_amplification": 1.48
+  },
+  "geopandas": {
+    "query": "q3",
+    "status": "success",
+    "running_time_s": 120.78,
+    "peak_rss_mib": 55008.31,
+    "peak_rss_gib": 53.719,
+    "peak_vmpeak_gib": 68.648,
+    "disk_spill_bytes": 0,
+    "disk_spill_gib": 0.0,
+    "major_page_faults": 161914,
+    "error_message": null,
+    "memory_amplification": 14.95
+  },
+  "postgis": {
+    "query": "q3",
+    "status": "success",
+    "peak_rss_gib": 0.602
+  }
+}
