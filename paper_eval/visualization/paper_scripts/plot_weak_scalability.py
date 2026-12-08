@@ -67,10 +67,10 @@ for ax, (q, title, ylim, yticks, yticklabels) in zip(axes.flatten(), queries):
 
     l1 = _plot_eb(sedona_y, sedona_e, "o", "#FF5722", "Apache Sedona")
     l2 = _plot_eb(trino_y, [0.0]*len(nodes), "s", "#DD00A1", "Trino")
-    l3 = _plot_eb(asterix_y, asterix_e, "v", "#C82333", "AsterixDB")
+    l3 = _plot_eb(asterix_y, asterix_e, "v", "#C82333", "Apache AsterixDB")
     all_handles["Apache Sedona"] = l1
     all_handles["Trino"] = l2
-    all_handles["AsterixDB"] = l3
+    all_handles["Apache AsterixDB"] = l3
 
     ax.set_yscale("log")
     ax.set_ylim(*ylim)
@@ -90,8 +90,8 @@ for ax in axes[1, :]:
 axes[0, 0].set_ylabel("Time (s, log)", fontsize=5.4, fontweight="bold", labelpad=1)
 axes[1, 0].set_ylabel("Time (s, log)", fontsize=5.4, fontweight="bold", labelpad=1)
 
-fig.legend([all_handles["Apache Sedona"], all_handles["Trino"], all_handles["AsterixDB"]],
-           ["Apache Sedona", "Trino", "AsterixDB"],
+fig.legend([all_handles["Apache Sedona"], all_handles["Trino"], all_handles["Apache AsterixDB"]],
+           ["Apache Sedona", "Trino", "Apache AsterixDB"],
            loc="upper center", bbox_to_anchor=(0.5, 1.05), ncol=3,
            fontsize=5.6, frameon=True, handletextpad=0.2, columnspacing=0.8)
 

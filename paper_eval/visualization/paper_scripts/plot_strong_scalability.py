@@ -8,7 +8,7 @@ engine_names = {
     'trino': 'Trino',
     'geomesa': 'GeoMesa',
     'clickhouse': 'ClickHouse',
-    'asterixdb': 'AsterixDB'
+    'asterixdb': 'Apache AsterixDB'
 }
 colors = {
     'sedona': '#FF5722',     # Apache Sedona Deep Orange

@@ -117,7 +117,7 @@ ENGINE_LABELS = {
     "trino_cluster": "Trino (Cluster)",
     "geomesa_cluster": "GeoMesa (Cluster)",
     "clickhouse_cluster": "ClickHouse (Cluster)",
-    "asterixdb_cluster": "AsterixDB (Cluster)",
+    "asterixdb_cluster": "Apache AsterixDB (Cluster)",
     "postgis": "PostGIS (Indexed)",
     "postgis_noindex": "PostGIS (No Index)",
     "duckdb": "DuckDB",
@@ -588,7 +588,7 @@ def plot_category_breakdown(data, output_pdf: str, output_png: str, sf: str):
         ax.set_ylim(0.002, 85.0)
         ylabel_fs, xtick_fs, ytick_fs, legend_fs = 10.8, 9.8, 10.5, 9.2
     else:
-        ax.set_ylim(0.03, 9.5)
+        ax.set_ylim(0.01, 60.0)
         ylabel_fs, xtick_fs, ytick_fs, legend_fs = 13.5, 11.2, 12.5, 11.2
     ax.set_ylabel("Overall Score (log)", fontsize=ylabel_fs, fontweight="bold")
     ax.set_xticks(x)
