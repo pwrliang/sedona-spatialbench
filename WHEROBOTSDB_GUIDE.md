@@ -4,6 +4,23 @@ This repo (`sedona-spatialbench`) already contains all SQL queries, data-generat
 
 ---
 
+## 0. Quick Setup (Fresh Clone)
+
+```bash
+# 1. Clone the evaluation branch
+git clone -b vldb2027-eval https://github.com/pwrliang/sedona-spatialbench.git
+cd sedona-spatialbench
+
+# 2. Build spatialbench-cli (needed for weak-scaling SF=400 & synthetic distributions)
+cargo build --release   # produces target/release/spatialbench-cli
+
+# 3. Standard SF=100 Parquet dataset (or generate via spatialbench-cli --scale-factor 100)
+#    https://huggingface.co/datasets/apache-sedona/spatialbench (v0.1.0)
+```
+Install Python 3 + your WherobotsDB / PySpark client SDK (`pip install pyspark` or WherobotsDB runtime).
+
+---
+
 ## 1. What to Replace
 Replace **distributed Apache Sedona** across all 4 distributed experiments (single-node/HPC `SedonaDB 0.5.0` is separate and stays untouched):
 
@@ -18,7 +35,7 @@ Replace **distributed Apache Sedona** across all 4 distributed experiments (sing
 
 ## 2. How to Adapt the Repo Scripts for WherobotsDB
 
-1. **Swap the Spark/Sedona session:** In each runner above, replace `SedonaContext.create(...)` with your WherobotsDB session/runtime connection (keeping raw Parquet views registered as `trip`, `zone`, `building`, `customer`, `driver`, `vehicle`).
+1. **Swap the Spark/Sedona session & paths:** In each runner above, replace `SedonaContext.create(...)` with your WherobotsDB session/runtime connection (keeping raw Parquet views registered as `trip`, `zone`, `building`, `customer`, `driver`, `vehicle`). Note that `remote_weak_scaling.py` and `remote_sedona_dist_5run.py` contain hardcoded `/home/ubuntu`, `spark://master:7077`, and `hdfs://master:9000/data/...` paths from our AWS setup — replace those with your local repo path and S3/HDFS URI.
 2. **Reuse the exact queries verbatim:** All 12 SQL queries (`Q1–Q12`) are already defined in `paper_eval/cluster/runners/run_sedona_cluster.py` (`QUERIES`) and `paper_eval/cluster/runners/canonical_queries.py`. Do not modify query semantics.
 3. **Reuse data generation:**
    - Standard `SF=100` Parquet: Hugging Face `apache-sedona/spatialbench` (`v0.1.0`) or `spatialbench-cli --scale-factor 100 --format parquet`.
