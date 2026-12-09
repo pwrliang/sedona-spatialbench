@@ -26,7 +26,45 @@ Replace **distributed Apache Sedona** across all 4 distributed experiments (sing
 
 ---
 
-## 3. Protocol & Hardware Parity Checklist
+## 3. Example Commands (After Swapping Session to WherobotsDB)
+
+> **Note:** Always pass `--timeout 1800` explicitly (some legacy scripts default to `600` or `900`).
+
+```bash
+# Exp 1a & 1b — 64-Node SF=100 (Table 4, Fig. 5, Table 5, Sec. 6.3.3–6.3.4)
+python3 paper_eval/cluster/runners/run_sedona_cluster.py \
+    --data-dir <s3_or_hdfs>/sf100 --sf 100 --queries all \
+    --warmup 1 --runs 5 --timeout 1800 --setting optimized \
+    --executor-cores 8 --executor-memory 26g --driver-memory 16g \
+    --output ./wherobotsdb_cluster_sf100_optimized.json
+
+python3 paper_eval/cluster/runners/run_sedona_cluster.py \
+    --data-dir <s3_or_hdfs>/sf100 --sf 100 --queries all \
+    --warmup 1 --runs 5 --timeout 1800 --setting default \
+    --output ./wherobotsdb_cluster_sf100_default.json
+
+# Exp 2 — Strong Scaling (Fig. 6, repeat for N in 1 2 4 8 16 32 64)
+for N in 1 2 4 8 16 32 64; do
+  python3 paper_eval/cluster/runners/run_sedona_scalability.py \
+      --nodes $N --data-dir <s3_or_hdfs>/sf100 --queries q1,q3,q4,q5,q7 \
+      --warmup 1 --runs 5 --timeout 1800 \
+      --executor-cores 8 --executor-memory 26g \
+      --output-dir ./wherobotsdb_strong_scaling
+done
+
+# Exp 3 — Weak Scaling (Fig. 7, 1..64 workers, SF=6.25/worker up to SF=400)
+python3 paper_eval/advanced_thrusts/thrust1_weak_scaling/remote_weak_scaling.py \
+    --engine sedona --nodes 1,2,4,8,16,32,64 \
+    --warmup 1 --runs 5 --timeout 1800
+
+# Exp 4 — Distribution Sensitivity (Figs. 8b & 9b, 64 workers, Q2 & Q6 across 5 distributions)
+# Update DISTS paths and OUT_FILE at the top of remote_sedona_dist_5run.py (TIMEOUT=1800), then:
+python3 paper_eval/cluster/runners/remote_sedona_dist_5run.py
+```
+
+---
+
+## 4. Protocol & Hardware Parity Checklist
 
 - **Hardware parity:** 1 coordinator + up to 64 workers equivalent to AWS `m7i.2xlarge` (8 vCPUs, 32 GB RAM/worker; 512 vCPUs / 2,048 GB RAM at 64N) over standard Parquet (no pre-built spatial indexes or pre-computed results).
 - **Runs & stats:** **1 untimed warmup run** (`warmup_time`) + **5 timed runs** (`run_times`, `mean`, sample `std_dev`). Full result materialization (`collect()`) required.
@@ -35,7 +73,7 @@ Replace **distributed Apache Sedona** across all 4 distributed experiments (sing
 
 ---
 
-## 4. What to Return
+## 5. What to Return
 
 Keep the exact JSON output formats produced by the Sedona runners above (reference examples are in `paper_eval/results_final/sedona_cluster_sf100_optimized.json`, `weak_scalability_sedona_64n.json`, and `sedona_dist_sens_sf100.json`), plus a short `wherobotsdb_metadata.json` noting:
 - WherobotsDB version & Spark version
