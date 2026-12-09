@@ -28,7 +28,7 @@ This guide enables any researcher or coding agent to reproduce **every table (Ta
 ## 2. Execution Protocol & Hygiene Rules (Section 5.4)
 
 1. **1 warmup + 5 timed runs:** Every query executes 1 uncached warmup run (`warmup_time`, used in Sections 6.1.4 & 6.3.4) followed by 5 timed runs (`mean ± std_dev`).
-2. **Timeouts:** `1,800s` (30 min) for single-node/HPC; `900s` (15 min) for 64-node distributed queries (`1,800s` for Sedona `diagonal` Q6).
+2. **Timeouts:** `1,800s` (30 min) uniform timeout across all single-node, HPC, and distributed queries.
 3. **Critical Single-Node Memory Hygiene:** Keep PostgreSQL 12 **STOPPED** while running `sedonadb`, `duckdb`, `spatial_polars`, `geopandas`, and `clickhouse` (idle PostgreSQL holds ~9.8 GiB `shared_buffers`, which causes OOM on Polars Q11 and GeoPandas Q2/Q3). Start PostgreSQL only for `postgis_noindex` and `postgis`, then stop it afterward. `paper_eval/single_node/run_single_node_table3.py` enforces this automatically alongside an orphan-process cleanup barrier between engines.
 4. **AWS Cost Hygiene:** Always verify all 65 AWS EC2 instances are `stopped` after any cluster run.
 

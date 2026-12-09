@@ -37,8 +37,8 @@ To ensure fair comparison with the other 4 distributed engines (Trino 484, GeoMe
 1. **1 Warmup + 5 Timed Runs:** For every query, execute **1 untimed cold/warmup run** (record as `warmup_time`, used in Section 6.3.4 Cold-Start vs. Warmed-Up analysis), followed immediately by **5 timed runs** (`run_times`). Report arithmetic `mean` and sample standard deviation (`std_dev`, `ddof=1`).
 2. **Materialization Rule:** Every query **must materialize all output rows** (e.g., `df.collect()` or counting/fetching the full result set on the driver) — do not time lazy plan creation.
 3. **Hard Timeout:**
-   - **900s (15 min)** per query for 64-node runs and scaling runs (**1,800s** for `diagonal` Q6 in Exp 4).
-   - If the warmup or any timed run exceeds the timeout or fails (OOM/stage error), abort that query immediately and record `"status": "TLE"` or `"status": "FAILED"` with the error message.
+   - **1,800s (30 min)** per query across all experiments (Table 4, strong scaling, weak scaling, and distribution sensitivity).
+   - If the warmup or any timed run exceeds the 30-minute timeout or fails (OOM/stage error), abort that query immediately and record `"status": "TLE"` or `"status": "FAILED"` with the error message.
 4. **No Precomputation:** Register raw Parquet tables as temporary views (`trip`, `zone`, `building`, `customer`, `driver`, `vehicle`) directly before running. Do not persist query results or pre-built indexes across queries.
 5. **Mandatory Row-Count Verification (`SF = 100` H-Thomas):** Verify every completed query matches these exact ground-truth outputs:
 
