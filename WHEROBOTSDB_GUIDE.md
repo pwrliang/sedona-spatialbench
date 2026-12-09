@@ -1,6 +1,6 @@
-# WherobotsDB Evaluation Guide (Replacing Apache Sedona)
+# WherobotsDB Evaluation Guide (Additional Distributed Engine)
 
-This repo (`sedona-spatialbench`) already contains all SQL queries, data-generation configs, and cluster runners used for **Apache Sedona** (`sedona_cluster`). Because **WherobotsDB** uses the same Spatial SQL grammar as Apache Sedona, you only need to point these existing scripts at your WherobotsDB cluster / runtime and save the JSON outputs.
+This repo (`sedona-spatialbench`) contains all SQL queries, data-generation configs, and cluster runners used for our distributed evaluation. Because **WherobotsDB** uses the same Spatial SQL grammar as Apache Sedona, you can reuse the existing Sedona scripts, point them at your WherobotsDB cluster / runtime, and save the JSON outputs to include **WherobotsDB as an additional distributed engine** in the paper.
 
 ---
 
@@ -21,8 +21,8 @@ Install Python 3 + your WherobotsDB / PySpark client SDK (`pip install pyspark` 
 
 ---
 
-## 1. What to Replace
-Replace **distributed Apache Sedona** across all 4 distributed experiments (single-node/HPC `SedonaDB 0.5.0` is separate and stays untouched):
+## 1. Experiments to Run
+Run **WherobotsDB** across all 4 distributed experiments (reusing the existing Apache Sedona runner scripts):
 
 | Exp | Paper Artifact | Existing Sedona Script in This Repo | Queries & Scale | Output File(s) to Return |
 |---|---|---|---|---|
