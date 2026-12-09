@@ -26,7 +26,7 @@ Run **WherobotsDB** across all 4 distributed experiments (reusing the existing A
 
 | Exp | Paper Artifact | Existing Sedona Script in This Repo | Queries & Scale | Output File(s) to Return |
 |---|---|---|---|---|
-| **1** | **Table 4, Fig. 5, Table 5, Sec. 6.3.3–6.3.4** | `paper_eval/cluster/runners/run_sedona_cluster.py` | `Q1–Q12`, 64 workers, `SF=100` (`default` + `optimized`) | `wherobotsdb_cluster_sf100_{default,optimized}.json` |
+| **1** | **Table 4, Fig. 5, Table 5, Sec. 6.3.4** | `paper_eval/cluster/runners/run_sedona_cluster.py` | `Q1–Q12`, 64 workers, `SF=100` | `wherobotsdb_cluster_sf100_optimized.json` |
 | **2** | **Fig. 6** (Strong Scaling) | `paper_eval/cluster/runners/run_sedona_scalability.py` | `Q1, Q3, Q4, Q5, Q7`, `1,2,4,8,16,32,64` workers, `SF=100` | `wherobotsdb_cluster_sf100_nodes_{1,2,4,8,16,32,64}.json` |
 | **3** | **Fig. 7** (Weak Scaling) | `paper_eval/advanced_thrusts/thrust1_weak_scaling/remote_weak_scaling.py` | `Q1, Q3, Q4, Q5, Q6, Q7`, `1..64` workers, `SF=6.25/worker` (`Trip`) + `SF=100` (dims) | `weak_scalability_wherobotsdb_64n.json` |
 | **4** | **Figs. 8(b) & 9(b)** (Dist. Sensitivity) | `paper_eval/cluster/runners/remote_sedona_dist_5run.py` | `Q2, Q6`, 64 workers, `SF=100` across 5 distributions (`uniform`, `normal`, `diagonal`, `sierpinski`, `hierarchicalthomas`) | `wherobotsdb_dist_sens_sf100.json` |
@@ -48,17 +48,12 @@ Run **WherobotsDB** across all 4 distributed experiments (reusing the existing A
 > **Note:** Always pass `--timeout 1800` explicitly (some legacy scripts default to `600` or `900`).
 
 ```bash
-# Exp 1a & 1b — 64-Node SF=100 (Table 4, Fig. 5, Table 5, Sec. 6.3.3–6.3.4)
+# Exp 1 — 64-Node SF=100 (Table 4, Fig. 5, Table 5, Sec. 6.3.4)
 python3 paper_eval/cluster/runners/run_sedona_cluster.py \
     --data-dir <s3_or_hdfs>/sf100 --sf 100 --queries all \
     --warmup 1 --runs 5 --timeout 1800 --setting optimized \
     --executor-cores 8 --executor-memory 26g --driver-memory 16g \
     --output ./wherobotsdb_cluster_sf100_optimized.json
-
-python3 paper_eval/cluster/runners/run_sedona_cluster.py \
-    --data-dir <s3_or_hdfs>/sf100 --sf 100 --queries all \
-    --warmup 1 --runs 5 --timeout 1800 --setting default \
-    --output ./wherobotsdb_cluster_sf100_default.json
 
 # Exp 2 — Strong Scaling (Fig. 6, repeat for N in 1 2 4 8 16 32 64)
 for N in 1 2 4 8 16 32 64; do
@@ -95,4 +90,4 @@ python3 paper_eval/cluster/runners/remote_sedona_dist_5run.py
 Keep the exact JSON output formats produced by the Sedona runners above (reference examples are in `paper_eval/results_final/sedona_cluster_sf100_optimized.json`, `weak_scalability_sedona_64n.json`, and `sedona_dist_sens_sf100.json`), plus a short `wherobotsdb_metadata.json` noting:
 - WherobotsDB version & Spark version
 - Worker instance type / cluster size / storage backend
-- Exact `default` vs. `optimized` configuration settings
+- Runtime / configuration settings used (WherobotsDB runs in its single standard managed/optimized mode; no separate `default` run is needed)
