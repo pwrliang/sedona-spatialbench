@@ -13,8 +13,8 @@ hatches = ["..", "xx", "++", "**", "--", "//"]
 # multi-threaded engines (DuckDB, SedonaDB, ClickHouse, Polars, GeoPandas) and deduplicates
 # shared buffer pools across parallel worker processes for multi-process engines (PostGIS).
 # Both Q3 and Q4 completed across all 6/6 single-node engines in Table 3.
-q3_pss = [2.67, 2.46, 1.85, 5.32, 53.72, 0.60]
-q4_pss = [5.87, 4.09, 19.22, 30.95, 41.19, 19.42]
+q3_pss = [2.67, 2.46, 1.85, 5.32, 53.72, 0.41]
+q4_pss = [5.87, 4.09, 19.22, 30.95, 41.19, 2.75]
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(3.65, 1.95), sharey=True)
 y = np.arange(len(engines))[::-1] # SedonaDB at the top

@@ -1,0 +1,11 @@
+{
+  "pg_version": "PostgreSQL 19.0 on x86_64-conda-linux-gnu, compiled by x86_64-conda-linux-gnu-cc (conda-forge gcc 15.3.0-7) 15.3.0, 64-bit",
+  "postgis_full_version": "POSTGIS=\"3.7.0 5cfaed7\" [EXTENSION] PGSQL=\"190\" GEOS=\"3.15.1-CAPI-1.21.2\" PROJ=\"9.9.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/home/geng.161/.local/share/proj DATABASE_PATH=/local/storage/liang/.anaconda3/envs/postgis37/share/proj/proj.db\" (compiled against PROJ 9.9.0) LIBXML=\"2.15.4\" LIBJSON=\"0.19\" LIBPROTOBUF=\"1.5.2\" WAGYU=\"0.5.0 (Internal)\"",
+  "benchmark_meta": {
+    "idx_building_geom": "0.37",
+    "idx_zone_geom": "1.82",
+    "idx_trip_pickuploc": "98.63",
+    "idx_trip_dropoffloc": "78.84",
+    "data_sig": "/local/storage/liang/sf10/trip"
+  }
+}

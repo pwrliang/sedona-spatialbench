@@ -8,7 +8,7 @@ This guide enables any researcher or coding agent to reproduce **every table (Ta
 
 | Engine | Tier | Exact Version | Mode Reported in Paper |
 |---|---|---|---|
-| **PostGIS** | Single Node (ENV 1) | `3.0 (PG 12)` | `optimized` (No-Index & GiST-Indexed) |
+| **PostGIS** | Single Node (ENV 1) | `3.7 (PG 19)` | `optimized` (No-Index & GiST-Indexed) |
 | **SedonaDB** | Single Node (ENV 1) & HPC (ENV 3) | `0.5.0` | `optimized` (24T workstation / 96C HPC) |
 | **DuckDB** | Single Node (ENV 1) | `2.0.1` | `optimized` (24T, 48 GB memory limit) |
 | **ClickHouse** | Single Node (ENV 1) & Cluster (ENV 2) | `26.12.1` | `default` (single-node) / `optimized` (64N) |
