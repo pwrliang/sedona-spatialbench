@@ -24,34 +24,38 @@
 //! See the documentation on [`Cli`] for more information on the command line
 mod csv;
 mod generate;
+mod geography;
 mod output_plan;
 mod parquet;
 mod plan;
 mod runner;
 mod s3_writer;
+mod sort;
 mod spatial_config_file;
 mod statistics;
 mod tbl;
 mod zone;
 
 use crate::generate::Sink;
+use crate::geography::GeographyStatsFactory;
 use crate::output_plan::OutputPlanGenerator;
 use crate::parquet::*;
 use crate::plan::{GenerationPlan, DEFAULT_PARQUET_ROW_GROUP_BYTES};
 use crate::spatial_config_file::parse_yaml;
 use crate::statistics::WriteStatistics;
 use ::parquet::basic::Compression;
+use ::parquet::geospatial::accumulator::init_geo_stats_accumulator_factory;
 use clap::builder::TypedValueParser;
 use clap::{Parser, ValueEnum};
 use log::{debug, info, LevelFilter};
 use spatialbench::distribution::Distributions;
 use spatialbench::spatial::overrides::{set_overrides, SpatialOverrides};
-use spatialbench::text::TextPool;
 use std::fmt::Display;
 use std::fs::{self, File};
 use std::io::{self, BufWriter, Stdout, Write};
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 use std::time::Instant;
 
 #[derive(Parser)]
@@ -137,6 +141,45 @@ struct Cli {
     /// Typical values range from 10MB to 100MB.
     #[arg(long, default_value_t = DEFAULT_PARQUET_ROW_GROUP_BYTES)]
     parquet_row_group_bytes: i64,
+
+    /// Row order of the trip, building and zone tables in Parquet output
+    ///
+    /// `hilbert` orders each of these tables across all of its files by the
+    /// Hilbert curve position of its geometry (the trip pickup point and the
+    /// center of each building and zone bounding box), then by primary key.
+    /// Each file then covers one area, and each row group a part of it.
+    ///
+    /// With `hilbert`, `--parts K --part b` writes the b-th of K ranges in
+    /// sort order, and when neither `--parts` nor `--mb-per-file` is given,
+    /// each of these tables is split into files of about 256 MB. With
+    /// `--stdout`, trip and building are written as one file each. The other
+    /// tables keep primary key order.
+    ///
+    /// Sorting the trip table needs temporary disk space, 12 bytes for each row
+    /// that the run writes. The temporary file is next to the output files, or
+    /// in the system's temporary directory for S3 and `--stdout` output, where
+    /// `TMPDIR` can change its location.
+    ///
+    /// Write sorted tables to a new, empty directory. Sorted and unsorted files
+    /// can have the same names, and files that already exist are skipped.
+    #[arg(long, default_value = "none")]
+    sort: SortOrder,
+
+    /// Write GeoParquet 2.0 files
+    ///
+    /// Geometry columns use the Parquet `GEOMETRY` logical type, with bounding
+    /// box and geometry type statistics, and each file carries GeoParquet `geo`
+    /// metadata. With `--geoparquet=geography`, they use the `GEOGRAPHY` logical
+    /// type and hold the same values. Without this flag, geometry columns are
+    /// plain binary WKB, which every Parquet reader can load.
+    #[arg(
+        long,
+        value_name = "TYPE",
+        num_args = 0..=1,
+        require_equals = true,
+        default_missing_value = "geometry"
+    )]
+    geoparquet: Option<GeoType>,
 }
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -234,10 +277,20 @@ enum OutputFormat {
     Parquet,
 }
 
+#[derive(Debug, Copy, Clone, PartialEq, Eq, ValueEnum)]
+enum SortOrder {
+    /// Primary key order
+    None,
+    /// Hilbert curve order of the geometry, across all files of a table
+    Hilbert,
+}
+
 #[tokio::main]
 async fn main() -> io::Result<()> {
     // Parse command line arguments
     let cli = Cli::parse();
+    // All Parquet writers of the process use this factory.
+    init_geo_stats_accumulator_factory(Arc::new(GeographyStatsFactory))?;
     cli.main().await
 }
 
@@ -325,6 +378,22 @@ impl Cli {
                     "Warning: Parquet row group size option set but not generating Parquet files"
                 );
             }
+            if self.geoparquet.is_some() {
+                eprintln!("Warning: --geoparquet option set but not generating Parquet files");
+            }
+        }
+
+        if self.sort != SortOrder::None && self.format != OutputFormat::Parquet {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "The --sort option requires --format parquet",
+            ));
+        }
+        if let (SortOrder::Hilbert, Some(parts @ ..=0)) = (self.sort, self.parts) {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                format!("Invalid --parts. Expected a number greater than zero, got {parts}"),
+            ));
         }
 
         // Determine what files to generate
@@ -333,13 +402,22 @@ impl Cli {
             self.scale_factor,
             self.parquet_compression,
             self.parquet_row_group_bytes,
+            self.geoparquet,
             self.stdout,
             self.output_dir.clone(),
         );
 
+        let mut sorted_tables = Vec::new();
         for table in tables {
             if table == Table::Zone {
                 self.generate_zone().await?
+            } else if self.sort == SortOrder::Hilbert && sort::is_sorted(table) {
+                sorted_tables.push(output_plan_generator.generate_sorted_plans(
+                    table,
+                    self.part,
+                    self.parts,
+                    self.mb_per_file,
+                )?);
             } else {
                 output_plan_generator.generate_plans(
                     table,
@@ -351,18 +429,21 @@ impl Cli {
         }
         let output_plans = output_plan_generator.build();
 
-        // force the creation of the distributions and text pool to so it doesn't
-        // get charged to the first table
+        // force the creation of the distributions so they don't get charged to
+        // the first table. The text pool generates its text on first use, and
+        // only the vehicle table reads it.
         let start = Instant::now();
-        debug!("Creating distributions and text pool");
+        debug!("Creating distributions");
         Distributions::static_default();
-        TextPool::get_or_init_default();
         let elapsed = start.elapsed();
-        info!("Created static distributions and text pools in {elapsed:?}");
+        info!("Created static distributions in {elapsed:?}");
 
         // Run
         let runner = runner::PlanRunner::new(output_plans, self.num_threads);
         runner.run().await?;
+        for sorted_table in sorted_tables {
+            sort::write_sorted_table(sorted_table, self.num_threads).await?;
+        }
         info!("Generation complete!");
         Ok(())
     }
@@ -383,6 +464,8 @@ impl Cli {
             self.mb_per_file,
             self.parquet_row_group_bytes,
             self.parquet_compression,
+            self.sort == SortOrder::Hilbert,
+            self.geoparquet,
         )
         .await
     }

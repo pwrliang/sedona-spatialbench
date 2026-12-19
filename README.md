@@ -44,6 +44,14 @@ You can print the queries in your dialect of choice using the following command:
 ./spatialbench-queries/print_queries.py <dialect>
 ```
 
+The queries read the default output, which stores geometry columns as WKB. If you generated the data with
+`--geoparquet`, add the same flag to print queries that read native geometry columns:
+```bash
+./spatialbench-queries/print_queries.py <dialect> --geoparquet
+```
+`print_geography_queries.py` prints the geography queries, and takes the same flag for data generated with
+`--geoparquet=geography`.
+
 ## Automated Benchmarks
 
 SpatialBench includes an automated benchmark framework that runs on GitHub Actions to verify that all queries are fully runnable across supported engines.
@@ -169,7 +177,11 @@ hf download apache-sedona/spatialbench --repo-type dataset \
   --include "v0.1.0/sf1/**" --local-dir spatialbench-data
 ```
 
-The tables land under `spatialbench-data/v0.1.0/sf1/`. This is the same data the automated benchmark uses. Or generate it yourself with the CLI:
+The tables land under `spatialbench-data/v0.1.0/sf1/`. This is the same data the automated benchmark uses.
+
+The v0.1.0 data is data version 1 (`spatialbench::DATA_VERSION`). The CLI generates data version 2, which changes the trip and building tables, so at SF1 every query except Q9 gives different results on data from the CLI.
+
+Or generate it yourself with the CLI:
 
 #### Generate All Tables (Scale Factor 1)
 
@@ -189,6 +201,12 @@ spatialbench-cli -s 1 --format=parquet --tables trip,building --output-dir sf1-p
 spatialbench-cli -s 10 --tables trip,building --parts 4
 ```
 
+#### Zone Table Parts
+
+For the zone table, prefer one `--parts N` run over separate `--part` runs. Each `--part` run reads and holds the whole zone table, so separate runs repeat that work.
+
+Zone tables built from separate `--part` runs with version 0.2.0 or earlier hold different rows from the full table, so generate them again. Write them to a new, empty directory, because the generator skips files that already exist. The benchmark runner also reads a `zone/` directory before it looks for `zone.parquet`, so leftover part files would still be used.
+
 #### Generate Multiple Parquet Files of Similar Size
 
 The generator cli itself supports generating multiple files via the `--parts` and `--part` flags. However, if you want
@@ -200,6 +218,35 @@ This is how data was generated for the benchmark results cited in the SedonaDB l
 spatialbench-cli --scale-factor 1 --mb-per-file 256 --output-dir sf1-parquet
 spatialbench-cli --scale-factor 10 --mb-per-file 256 --output-dir sf10-parquet
 ```
+
+#### Sort Spatial Tables by Location
+
+With `--sort hilbert`, the trip, building and zone tables are ordered by the Hilbert curve position of their geometry, across all of their files. Each file and row group then covers a compact area. File `b` of `K` holds the `b`-th range in this order, so `--parts K --part b` still writes one file. When neither `--parts` nor `--mb-per-file` is given, each sorted table is split into files of about 256 MB. With `--stdout`, trip and building are written as one file each. This option is only available for Parquet output.
+
+Add `--geoparquet` to also write a bounding box for each row group, which lets readers skip the row groups outside the area of a query.
+
+Sorting the trip table needs temporary disk space, 12 bytes for each row that the run writes. The temporary file is next to the output files, or in the system's temporary directory for S3 and `--stdout` output, where `TMPDIR` can change its location.
+
+Write sorted tables to a new, empty directory. Sorted and unsorted files can have the same names, and the generator skips files that already exist.
+
+```bash
+spatialbench-cli --scale-factor 10 --sort hilbert --output-dir sf10-sorted
+```
+
+#### Write GeoParquet 2.0
+
+By default, the geometry columns (`t_pickuploc`, `t_dropoffloc`, `b_boundary`, `z_boundary`) are plain binary WKB,
+which every Parquet reader can load. The `--geoparquet` flag writes [GeoParquet 2.0](https://geoparquet.org) instead:
+the geometry columns use the Parquet `GEOMETRY` logical type, with bounding box and geometry type statistics for each
+row group, and each file carries GeoParquet `geo` metadata. Readers that support the Parquet `GEOMETRY` type or
+GeoParquet see geometry columns in longitude and latitude. Other readers should read the columns as binary.
+
+```bash
+spatialbench-cli -s 1 --tables trip,building,zone --geoparquet --output-dir sf1-geoparquet
+```
+
+`--geoparquet=geography` writes the same rows with the Parquet `GEOGRAPHY` logical type, where edges are great circles on
+a sphere. Some engines read `GEOGRAPHY` columns as planar geometry, so check how your engine reads them.
 
 #### Generate Data Directly to S3
 

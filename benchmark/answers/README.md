@@ -60,6 +60,9 @@ number of zones touched by 1000 trips) but is not capped at 100.
 
 ## How they are generated
 
+- **Data version 1:** the answers are for the Hugging Face v0.1.0 data, which the benchmark
+  downloads. Data version 2 (`spatialbench::DATA_VERSION`) changes the trip and building
+  tables, so the answers need regenerating when version 2 data is published.
 - **SedonaDB is the reference oracle** — the answers are the output of the canonical
   SedonaDB dialect on the SpatialBench dataset, produced by the benchmark run in CI (the
   `--result-dir` dumps), not on a local machine.
@@ -94,6 +97,8 @@ Columns are compared by position (engines name columns differently, e.g.
 - Integer keys, strings, and timestamps: exact match.
 - Floats (distances, areas, IoU, seconds): relative + absolute tolerance
   (`rtol=1e-6`, `atol=1e-9`) to absorb cross-engine floating-point differences.
+  IoU uses `atol=1e-5`, because it is a ratio of small lon/lat areas and engines
+  compute those areas with different rounding.
 - The final row may legitimately differ across engines when a float metric ties near
   the `LIMIT` boundary; a within-tolerance boundary difference is treated as a pass.
 
