@@ -8,7 +8,7 @@
       "version": "26.12.1.1410",
       "scale_factor": 10.0,
       "timestamp": "2026-12-02T20:05:18.016002+00:00",
-      "total_time": 2011.18,
+      "total_time": 2012.38,
       "results": [
         {
           "query": "q1",
@@ -48,21 +48,21 @@
         },
         {
           "query": "q3",
-          "time_seconds": 0.528,
+          "time_seconds": 1.73,
           "row_count": 79,
           "status": "success",
           "error_message": null,
-          "warmup_time": 7.25,
+          "warmup_time": 2.1,
           "run_times": [
-            0.53,
-            0.56,
-            0.53,
-            0.54,
-            0.48
+            1.78,
+            1.74,
+            1.75,
+            1.69,
+            1.69
           ],
-          "std_dev": 0.0295,
-          "min_time": 0.48,
-          "max_time": 0.56
+          "std_dev": 0.0394,
+          "min_time": 1.69,
+          "max_time": 1.78
         },
         {
           "query": "q4",

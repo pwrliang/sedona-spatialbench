@@ -519,8 +519,10 @@ SELECT
    AVG(dateDiff('second', t.t_pickuptime, t.t_dropofftime)) AS avg_duration,
    AVG(t.t_fare) AS avg_fare
 FROM trip t
-WHERE readWKBPoint(t.t_pickuploc).1 BETWEEN -111.9510 AND -111.5710
-  AND readWKBPoint(t.t_pickuploc).2 BETWEEN 34.6897 AND 35.0497
+WHERE polygonsDistanceCartesian(
+    [[(-111.9060, 34.7347), (-111.6160, 34.7347), (-111.6160, 35.0047), (-111.9060, 35.0047), (-111.9060, 34.7347)]],
+    [[readWKBPoint(t.t_pickuploc)]]
+) <= 0.045
 GROUP BY pickup_month
 ORDER BY pickup_month
 """
